@@ -17,48 +17,78 @@ const pasos = [
 ];
 ---
 <Base pagina="inicio">
-  <!-- Bloque 1 · Portada: "MEJOR" se entrelaza con la modelo (relleno detrás, contorno delante) -->
+  <!-- Bloque 1 · Portada -->
   <section class="hero on-dark relative isolate overflow-hidden bg-navy text-white">
-    <Rings corner="tr" size={15} class="-z-10 opacity-60 md:!h-[30rem] md:!w-[30rem]" />
-    <Rings corner="bl" size={18} class="-z-10 opacity-40" />
     <div class="wrap">
-      <p class="hero-in hero-eyebrow text-[0.95rem] font-medium text-lime-soft" style="--d:0ms">Carrera de Economía · FCEE · UAGRM</p>
-      <div class="hero-stage relative">
-        <!-- Contorno de "MEJOR" sobre la silueta unida de cada letra (el trazo CSS dibuja cada pieza del glifo por separado) -->
-        <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
-          <filter id="contorno-mejor" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
-            <feMorphology in="SourceAlpha" operator="dilate" radius="4.5" result="grueso" />
-            <feComposite in="grueso" in2="SourceAlpha" operator="out" result="anillo" />
-            <feFlood flood-color="#A1C945" />
-            <feComposite in2="anillo" operator="in" />
-          </filter>
-        </svg>
-        <div class="hero-title grid">
-          <p class="hero-in hero-back" aria-hidden="true" style="--d:80ms">
-            <span class="l1">Economía,</span> <span class="l2">tu</span> <span class="l3">mejor</span> <span class="l4">opción.</span>
-          </p>
-          <h1 class="hero-in hero-front" style="--d:80ms">
-            <span class="l1">Economía,</span> <span class="l2">tu</span> <span class="l3">mejor</span> <span class="l4">opción.</span>
+      <p class="hero-in flex items-center gap-3 whitespace-nowrap pt-8 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-lime-soft min-[400px]:text-[0.8rem] md:pt-14 md:text-[0.9rem] md:tracking-[0.14em]" style="--d:0ms">
+        <span class="h-[2px] w-6 flex-none bg-lime md:w-8" aria-hidden="true"></span>Carrera de Economía · FCEE · UAGRM
+      </p>
+      <div class="hero-grid">
+        <div class="hero-text relative z-10">
+          <h1 class="hero-in hero-h1 font-extrabold" style="--d:80ms">
+            Economía, <span class="text-lime md:block md:whitespace-nowrap">tu mejor opción.</span>
           </h1>
-        </div>
-        <Modelo
-          nombre="modelo-1518" w800={483} eager
-          alt="Estudiante de Economía sonriendo, con su mochila al hombro"
-          sizes="(min-width: 768px) 28rem, 82vw"
-          class="hero-model"
-        />
-        <div class="hero-fade" aria-hidden="true"></div>
-        <div class="hero-copy relative">
-          <p class="hero-in max-w-[34ch] text-[1.1rem] leading-relaxed text-mist sm:text-xl" style="--d:200ms">
-            Aprende a leer datos y a convertirlos en decisiones que mueven empresas, campos y mercados.
-          </p>
-          <div class="hero-in mt-7 flex flex-col gap-3 sm:flex-row md:flex-col md:items-start" style="--d:280ms">
-            <a href="/elegir#test" class="btn btn-lime">¿Es para vos? Haz el test <Icon name="arrow" /></a>
-            <a href="/ingreso" class="btn btn-ghost-dark">Cómo entrar</a>
+          <div class="hero-desk">
+            <p class="hero-in mt-6 max-w-[38ch] text-xl leading-relaxed text-mist" style="--d:180ms">
+              Aprende a leer datos y a convertirlos en decisiones que mueven empresas, campos y mercados.
+            </p>
+            <div class="hero-in mt-8 flex flex-wrap gap-3" style="--d:260ms">
+              <a href="/elegir#test" class="btn btn-lime">¿Es para vos? Haz el test <Icon name="arrow" /></a>
+              <a href="/ingreso" class="btn btn-ghost-dark">Cómo entrar</a>
+            </div>
           </div>
+        </div>
+
+        <div class="hero-fig" aria-hidden="false">
+          <div class="hero-circ">
+            <span class="halo halo-a" aria-hidden="true"></span>
+            <span class="halo halo-b" aria-hidden="true"></span>
+            <span class="disc" aria-hidden="true"></span>
+          </div>
+          <svg class="hero-chart" viewBox="0 0 300 120" fill="none" aria-hidden="true">
+            <polyline points="0,110 90,70 150,88 300,10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="150" cy="88" r="5" fill="currentColor" />
+          </svg>
+          <Modelo
+            nombre="modelo-1518" w800={483} eager
+            alt="Estudiante de Economía sonriendo, con su mochila al hombro"
+            sizes="(min-width: 768px) 22rem, 48vw"
+            class="hero-model"
+          />
+          <img src="/brand/sello-economia-160.webp" srcset="/brand/sello-economia-160.webp 160w, /brand/sello-economia-320.webp 320w" sizes="8rem" width="160" height="160" alt="" class="hero-sello" decoding="async" />
+        </div>
+      </div>
+
+      <!-- En móvil la bajada y los botones van debajo del par título + modelo -->
+      <div class="hero-mob pb-10">
+        <p class="hero-in text-[1.1rem] leading-relaxed text-mist" style="--d:180ms">
+          Aprende a leer datos y a convertirlos en decisiones que mueven empresas, campos y mercados.
+        </p>
+        <div class="hero-in mt-6 flex flex-col gap-3 sm:flex-row" style="--d:260ms">
+          <a href="/elegir#test" class="btn btn-lime">¿Es para vos? Haz el test <Icon name="arrow" /></a>
+          <a href="/ingreso" class="btn btn-ghost-dark">Cómo entrar</a>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- Franja de datos de la carrera -->
+  <section class="border-b border-navy/8 bg-paper">
+    <ul class="wrap grid gap-5 py-7 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-navy/12">
+      {[
+        ['9 semestres', '4 años y medio', 'M3 9l9-5 9 5-9 5-9-5zm4 2.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5'],
+        ['45 materias', 'Plan de estudios', 'M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5V5.5zM12 6v13.5'],
+        ['Acreditación MERCOSUR', 'Sistema ARCU-SUR', 'M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm-3.5 11L7 21l5-2.5L17 21l-1.5-7'],
+      ].map(([t, d, path]) => (
+        <li class="flex items-center gap-4 sm:justify-center sm:px-4">
+          <svg viewBox="0 0 24 24" class="h-8 w-8 flex-none text-green" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={path} /></svg>
+          <div class="leading-tight">
+            <p class="text-lg font-bold text-navy">{t}</p>
+            <p class="text-[0.95rem] text-slate">{d}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <!-- Bloque 2 · Qué hace un economista -->
@@ -234,80 +264,51 @@ const pasos = [
 
 <style>
   /*
-   * Portada. Móvil: todo en vw para que "MEJOR" caiga siempre a la altura del pecho de la modelo.
-   * Capas: MEJOR relleno (detrás) < modelo < MEJOR en contorno y textos (delante).
-   * Ningún contenedor intermedio crea contexto de apilamiento; solo las hojas animan.
+   * Portada: título a la izquierda, la modelo en un círculo lima a la derecha.
+   * En móvil el título y la modelo van lado a lado; la bajada y los botones, debajo.
    */
-  .hero-eyebrow { padding-top: 1.25rem; position: relative; z-index: 3; }
-  .hero-stage { padding-top: 26vw; padding-bottom: 2rem; min-height: 140vw; }
-  .hero-title > * { grid-area: 1 / 1; margin: 0; font-weight: 800; letter-spacing: -0.035em; }
-  .hero-title span { display: block; }
-  .hero-title .l1 { font-size: 12.5vw; line-height: 1; }
-  .hero-title .l2 { font-size: 8vw; line-height: 1; margin-top: 0.1em; }
-  .hero-title .l3 { font-size: 26vw; line-height: 0.82; text-transform: uppercase; letter-spacing: -0.045em; margin-left: -0.04em; }
-  .hero-title .l4 { font-size: 12.5vw; line-height: 1; }
-  .hero-back { position: relative; z-index: 0; }
-  .hero-back .l1, .hero-back .l2 { visibility: hidden; }
-  .hero-back .l3 { color: var(--color-lime); }
-  .hero-back .l4 { visibility: hidden; }
-  .hero-front { position: relative; z-index: 2; }
-  .hero-front .l2 { color: var(--color-lime-soft); }
-  /* En móvil MEJOR va sólido por delante, con sombra para separarlo del pecho blanco de la modelo */
-  .hero-front .l3 { color: var(--color-lime); text-shadow: 0 4px 0 rgb(16 34 58 / 0.35), 0 10px 28px rgb(16 34 58 / 0.6); }
-  .hero-front .l1, .hero-front .l4 { text-shadow: 0 2px 18px rgb(16 34 58 / 0.55); }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 0.5rem; }
+  .hero-h1 { font-size: 10.4vw; line-height: 0.98; letter-spacing: -0.04em; text-shadow: 0 2px 18px rgb(16 34 58 / 0.45); }
+  .hero-desk { display: none; }
+  .hero-fig { --c: 42vw; position: relative; height: 80vw; margin-right: -1.25rem; }
+  .hero-circ { position: absolute; left: 50%; bottom: 9%; width: var(--c); aspect-ratio: 1; transform: translateX(-50%); }
+  .hero-circ .disc { position: absolute; inset: 0; border-radius: 50%; background: var(--color-lime); }
+  .hero-circ .halo { position: absolute; border-radius: 50%; }
+  .hero-circ .halo-a { inset: -9%; border: 1px solid rgb(255 255 255 / 0.16); }
+  .hero-circ .halo-b { inset: -19%; border: 1px solid rgb(161 201 69 / 0.28); }
+  .hero-chart { position: absolute; left: -12%; bottom: 14%; width: 62%; color: rgb(161 201 69 / 0.75); }
   :global(.hero-model) {
-    position: absolute; z-index: 1; top: 0; left: 35vw;
-    height: 134vw; width: auto; max-width: none;
+    position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 99%); mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
   }
-  .hero-fade {
-    position: absolute; z-index: 1; left: -1.25rem; right: -1.25rem; top: 88vw; bottom: 0;
-    background: linear-gradient(to bottom, rgb(25 50 81 / 0), rgb(25 50 81 / 0.88) 20vw, #193251 40vw);
+  .hero-sello {
+    position: absolute; right: 0; top: 14%; width: calc(var(--c) * 0.34); height: auto; border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--color-lime), 0 10px 24px -8px rgb(16 34 58 / 0.6);
   }
-  .hero-copy { z-index: 2; margin-top: 5vw; }
 
-  /*
-   * Escritorio: "Economía," arriba de la bajada a la izquierda; "MEJOR" con la modelo al medio,
-   * "tu" a su izquierda y "opción." a su derecha. Todo medido en --k para que no se desarme.
-   * --gx es donde empieza "MEJOR": el sobrante de ancho se reparte a ambos lados del grupo.
-   */
   @media (min-width: 768px) {
-    .hero { --k: clamp(0.55rem, min(calc((min(100vw, 72rem) - 4rem) / 81), 1.55svh), 1rem); }
-    .hero-stage { --gx: calc(var(--k) * 31 + (100% - var(--k) * 81) / 2); padding: 0; min-height: 0; height: calc(var(--k) * 46); }
-    .hero-eyebrow { padding-top: 2.25rem; }
-    .hero-title { position: absolute; inset: 0; display: block; }
-    .hero-title > * { position: absolute; inset: 0; }
-    .hero-title span { position: absolute; white-space: nowrap; margin: 0; }
-    .hero-title .l1 { left: 0; top: calc(var(--k) * 10.6); font-size: calc(var(--k) * 5.6); }
-    .hero-title .l2 { left: calc(var(--gx) + var(--k) * 0.6); top: calc(var(--k) * 11.2); font-size: calc(var(--k) * 5); }
-    .hero-title .l3 { left: var(--gx); top: calc(var(--k) * 16); font-size: calc(var(--k) * 13.5); margin-left: 0; }
-    .hero-title .l4 { left: calc(var(--gx) + var(--k) * 32.5); top: calc(var(--k) * 27.4); font-size: calc(var(--k) * 4.8); }
-    /* Contorno sobre la modelo: trazo más grueso y sombra que sigue al trazo (no al relleno) para que se lea la letra entera */
-    .hero-front .l3 {
-      color: var(--color-lime); text-shadow: none;
-      filter: url(#contorno-mejor) drop-shadow(0 0 1.5px rgb(16 34 58 / 0.9)) drop-shadow(0 2px 6px rgb(16 34 58 / 0.6));
-      /* El contorno solo existe sobre la silueta de la modelo (su recorte hace de máscara): fuera de ella se ve la letra rellena */
-      -webkit-mask: url('/img/modelos/modelo-1518-800.webp') no-repeat calc(var(--k) * 5.5) calc(var(--k) * -16) / auto calc(var(--k) * 46);
-      mask: url('/img/modelos/modelo-1518-800.webp') no-repeat calc(var(--k) * 5.5) calc(var(--k) * -16) / auto calc(var(--k) * 46);
-    }
-    :global(.hero-model) { top: 0; left: calc(var(--gx) + var(--k) * 5.5); height: calc(var(--k) * 46); }
-    .hero-fade { display: none; }
-    .hero-copy { position: absolute; left: 0; top: calc(var(--k) * 19.5); margin: 0; width: calc(var(--k) * 27); }
-  }
-
-  /* Tableta: no cabe la bajada al costado; baja debajo de la modelo, que se funde con el fondo */
-  @media (min-width: 768px) and (max-width: 1023px) {
-    .hero-stage { height: auto; padding: calc(var(--k) * 46) 0 3.5rem; }
-    .hero-fade { display: block; left: -2rem; right: -2rem; top: calc(var(--k) * 34); background: linear-gradient(to bottom, rgb(25 50 81 / 0), #193251 calc(var(--k) * 12)); }
-    .hero-copy { position: relative; top: auto; width: auto; margin-top: -1rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
-    .hero-copy > div { margin-top: 0; }
+    .hero-grid { grid-template-columns: 1.1fr 0.9fr; align-items: end; gap: 2rem; }
+    .hero-text { padding-bottom: 5.5rem; }
+    .hero-h1 { font-size: clamp(3rem, 5.6vw, 5.8rem); line-height: 0.95; margin-top: 1.25rem; text-shadow: none; }
+    .hero-desk { display: block; }
+    .hero-mob { display: none; }
+    .hero-fig { --c: min(31rem, 38vw); height: calc(var(--c) * 1.22); margin-right: 0; }
+    .hero-circ { bottom: calc(var(--c) * -0.06); }
+    :global(.hero-model) { height: calc(var(--c) * 1.16); -webkit-mask-image: none; mask-image: none; }
+    .hero-sello { right: calc(var(--c) * -0.04); top: calc(var(--c) * 0.22); }
+    .hero-chart { left: -30%; bottom: 8%; width: 55%; }
   }
 
   /* Momento de entrada: texto en cascada, la modelo sube desde el borde */
   @media (prefers-reduced-motion: no-preference) {
     .hero-in { animation: hero-in 900ms var(--ease-out-expo) both; animation-delay: var(--d); }
     :global(.hero-model) { animation: hero-model 1200ms var(--ease-out-expo) 150ms both; }
+    .hero-circ { animation: circ-in 1200ms var(--ease-out-expo) 60ms both; }
+    .hero-sello { animation: sello-in 900ms var(--ease-out-expo) 650ms both; }
     @keyframes hero-in { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
-    @keyframes hero-model { from { opacity: 0; transform: translateY(10%); } }
+    @keyframes hero-model { from { opacity: 0; transform: translate(-50%, 10%); } }
+    @keyframes circ-in { from { opacity: 0; transform: translateX(-50%) scale(0.8); } }
+    @keyframes sello-in { from { opacity: 0; transform: scale(0.5) rotate(-40deg); } }
   }
 
   /* La línea de los pasos se llena al hacer scroll */
