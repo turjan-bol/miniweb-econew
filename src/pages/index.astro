@@ -272,7 +272,14 @@ const pasos = [
     .hero-title .l2 { left: calc(var(--gx) + var(--k) * 0.6); top: calc(var(--k) * 11.2); font-size: calc(var(--k) * 5); }
     .hero-title .l3 { left: var(--gx); top: calc(var(--k) * 16); font-size: calc(var(--k) * 13.5); margin-left: 0; }
     .hero-title .l4 { left: calc(var(--gx) + var(--k) * 32.5); top: calc(var(--k) * 27.4); font-size: calc(var(--k) * 4.8); }
-    .hero-front .l3 { color: transparent; -webkit-text-stroke: 3px var(--color-lime); text-shadow: none; }
+    /* Contorno sobre la modelo: trazo más grueso y sombra que sigue al trazo (no al relleno) para que se lea la letra entera */
+    .hero-front .l3 {
+      color: transparent; -webkit-text-stroke: calc(var(--k) * 0.32) var(--color-lime); text-shadow: none;
+      filter: drop-shadow(0 1px 1px rgb(16 34 58 / 0.85)) drop-shadow(0 3px 8px rgb(16 34 58 / 0.55));
+      /* El contorno solo existe sobre la silueta de la modelo (su recorte hace de máscara): fuera de ella se ve la letra rellena */
+      -webkit-mask: url('/img/modelos/modelo-1518-800.webp') no-repeat calc(var(--k) * 5.5) calc(var(--k) * -16) / auto calc(var(--k) * 46);
+      mask: url('/img/modelos/modelo-1518-800.webp') no-repeat calc(var(--k) * 5.5) calc(var(--k) * -16) / auto calc(var(--k) * 46);
+    }
     :global(.hero-model) { top: 0; left: calc(var(--gx) + var(--k) * 5.5); height: calc(var(--k) * 46); }
     .hero-fade { display: none; }
     .hero-copy { position: absolute; left: 0; top: calc(var(--k) * 19.5); margin: 0; width: calc(var(--k) * 27); }
