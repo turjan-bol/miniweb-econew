@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { contacto, cupFecha, type Pagina } from '../lib/site';
+interface Props { pagina: Pagina; }
+const { pagina } = Astro.props;
+const fecha = cupFecha();
+---
+<div class="flex items-start gap-4 rounded-[1.4rem] bg-white/8 p-5 ring-1 ring-white/15 sm:items-center">
+  <span class="grid h-11 w-11 flex-none place-items-center rounded-full bg-lime text-navy"><Icon name="calendar" class="h-5 w-5" /></span>
+  <p class="text-[1.05rem] leading-snug text-white">
+    {fecha ? (
+      <><strong class="font-bold">{contacto.cup.nombre}: {fecha}.</strong> <a href={contacto.grupo_admision} target="_blank" rel="noopener" class="font-semibold text-lime underline" data-ev="grupo_click" data-origen={pagina}>Únete al grupo de Admisión FCEE</a>.</>
+    ) : (
+      <><strong class="font-bold">{contacto.cup.nombre}: {contacto.cup.texto_sin_fecha}.</strong> <a href={contacto.grupo_admision} target="_blank" rel="noopener" class="font-semibold text-lime underline" data-ev="grupo_click" data-origen={pagina}>Únete al grupo de Admisión FCEE</a> para enterarte primero.</>
+    )}
+  </p>
+</div>

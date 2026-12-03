@@ -1,0 +1,381 @@
+{
+  "fuente": "Malla curricular oficial, plan 108-5, noviembre 2025",
+  "semestres": [
+    {
+      "numero": 1,
+      "hito": null,
+      "materias": [
+        {
+          "sigla": "ADM100",
+          "nombre": "Administración I",
+          "prerrequisitos": []
+        },
+        {
+          "sigla": "CPA100",
+          "nombre": "Contabilidad I",
+          "prerrequisitos": []
+        },
+        {
+          "sigla": "ECO100",
+          "nombre": "Economía General",
+          "prerrequisitos": []
+        },
+        {
+          "sigla": "INV100",
+          "nombre": "Lenguaje y Estrategias de Aprendizaje",
+          "prerrequisitos": []
+        },
+        {
+          "sigla": "MAT100",
+          "nombre": "Cálculo Diferencial",
+          "prerrequisitos": []
+        },
+        {
+          "sigla": "MAT101",
+          "nombre": "Álgebra",
+          "prerrequisitos": []
+        }
+      ],
+      "prerrequisito_comun": "Aprobar la admisión (CUP, PSA o ingreso directo)"
+    },
+    {
+      "numero": 2,
+      "hito": null,
+      "materias": [
+        {
+          "sigla": "ADM150",
+          "nombre": "Administración II",
+          "prerrequisitos": [
+            "ADM100"
+          ]
+        },
+        {
+          "sigla": "CPA150",
+          "nombre": "Contabilidad II",
+          "prerrequisitos": [
+            "CPA100"
+          ]
+        },
+        {
+          "sigla": "ECO150",
+          "nombre": "Microeconomía I",
+          "prerrequisitos": [
+            "MAT100",
+            "MAT101"
+          ]
+        },
+        {
+          "sigla": "INV150",
+          "nombre": "Metodología y Técnicas de Investigación",
+          "prerrequisitos": [
+            "INV100"
+          ]
+        },
+        {
+          "sigla": "MAT150",
+          "nombre": "Cálculo Integral y Ecuaciones Diferenciales",
+          "prerrequisitos": [
+            "MAT100",
+            "MAT101"
+          ]
+        },
+        {
+          "sigla": "MAT151",
+          "nombre": "Matemática Financiera",
+          "prerrequisitos": [
+            "ECO100",
+            "MAT100"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "hito": null,
+      "materias": [
+        {
+          "sigla": "ECO215",
+          "nombre": "Contabilidad Nacional",
+          "prerrequisitos": [
+            "ECO150"
+          ]
+        },
+        {
+          "sigla": "ECO220",
+          "nombre": "Geografía Económica y Demografía",
+          "prerrequisitos": [
+            "MAT151"
+          ]
+        },
+        {
+          "sigla": "MAT210",
+          "nombre": "Estadística Descriptiva",
+          "prerrequisitos": [
+            "INV150",
+            "MAT150"
+          ]
+        },
+        {
+          "sigla": "CJS200",
+          "nombre": "Legislación Empresarial",
+          "prerrequisitos": [
+            "ADM150",
+            "CPA150"
+          ]
+        },
+        {
+          "sigla": "ECO200",
+          "nombre": "Microeconomía II",
+          "prerrequisitos": [
+            "ECO150"
+          ]
+        },
+        {
+          "sigla": "ECO210",
+          "nombre": "Macroeconomía I",
+          "prerrequisitos": [
+            "ECO150",
+            "MAT150"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "hito": "Al vencer este semestre obtenés el título de Técnico Medio y podés empezar tu pasantía preprofesional.",
+      "materias": [
+        {
+          "sigla": "MAT250",
+          "nombre": "Investigación Operativa",
+          "prerrequisitos": [
+            "MAT210"
+          ]
+        },
+        {
+          "sigla": "FIN250",
+          "nombre": "Finanzas Empresariales",
+          "prerrequisitos": [
+            "CJS200"
+          ]
+        },
+        {
+          "sigla": "MAT260",
+          "nombre": "Estadística Inferencial",
+          "prerrequisitos": [
+            "MAT210"
+          ]
+        },
+        {
+          "sigla": "ECO260",
+          "nombre": "Economía Política",
+          "prerrequisitos": [
+            "ECO210"
+          ]
+        },
+        {
+          "sigla": "ECO270",
+          "nombre": "Macroeconomía II",
+          "prerrequisitos": [
+            "ECO210",
+            "ECO215"
+          ]
+        },
+        {
+          "sigla": "ECO280",
+          "nombre": "Historia Económica I",
+          "prerrequisitos": [
+            "ECO210",
+            "ECO200"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "hito": null,
+      "materias": [
+        {
+          "sigla": "ECO300",
+          "nombre": "Economía de la Empresa",
+          "prerrequisitos": [
+            "FIN250",
+            "MAT250"
+          ]
+        },
+        {
+          "sigla": "ECO310",
+          "nombre": "Economía Monetaria",
+          "prerrequisitos": [
+            "ECO270"
+          ]
+        },
+        {
+          "sigla": "ECO320",
+          "nombre": "Historia Económica II",
+          "prerrequisitos": [
+            "ECO280"
+          ]
+        },
+        {
+          "sigla": "ECO330",
+          "nombre": "Economía Fiscal",
+          "prerrequisitos": [
+            "ECO270"
+          ]
+        },
+        {
+          "sigla": "ECO340",
+          "nombre": "Econometría I",
+          "prerrequisitos": [
+            "MAT260"
+          ]
+        },
+        {
+          "sigla": "MAT300",
+          "nombre": "Muestreo",
+          "prerrequisitos": [
+            "MAT260"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "hito": "Al vencer este semestre obtenés el título de Técnico Superior y podés sumarte a Ekos, la empresa junior de la carrera.",
+      "materias": [
+        {
+          "sigla": "ECO350",
+          "nombre": "Historia del Pensamiento Económico",
+          "prerrequisitos": [
+            "ECO320"
+          ]
+        },
+        {
+          "sigla": "ECO360",
+          "nombre": "Econometría II",
+          "prerrequisitos": [
+            "ECO340"
+          ]
+        },
+        {
+          "sigla": "ECO370",
+          "nombre": "Planificación Económica",
+          "prerrequisitos": [
+            "MAT300"
+          ]
+        },
+        {
+          "sigla": "ECO380",
+          "nombre": "Economía del Sector Público",
+          "prerrequisitos": [
+            "ECO310",
+            "ECO330"
+          ]
+        },
+        {
+          "sigla": "ECO390",
+          "nombre": "Economía Rural y Agropecuaria",
+          "prerrequisitos": [
+            "ECO300"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "hito": null,
+      "materias": [
+        {
+          "sigla": "ECO400",
+          "nombre": "Economía Internacional",
+          "prerrequisitos": [
+            "ECO360"
+          ]
+        },
+        {
+          "sigla": "ECO410",
+          "nombre": "Elaboración de Proyectos",
+          "prerrequisitos": [
+            "ECO370"
+          ]
+        },
+        {
+          "sigla": "ECO420",
+          "nombre": "Crecimiento y Desarrollo Económico",
+          "prerrequisitos": [
+            "ECO380"
+          ]
+        },
+        {
+          "sigla": "ECO430",
+          "nombre": "Ciencia Política",
+          "prerrequisitos": [
+            "ECO350"
+          ]
+        },
+        {
+          "sigla": "ELE400",
+          "nombre": "Electiva I",
+          "prerrequisitos": [
+            "ECO350",
+            "ECO370",
+            "ECO380",
+            "ECO390",
+            "ECO360"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "hito": null,
+      "materias": [
+        {
+          "sigla": "ECO450",
+          "nombre": "Política Económica",
+          "prerrequisitos": [
+            "ECO430"
+          ]
+        },
+        {
+          "sigla": "ECO460",
+          "nombre": "Economía Nacional y Regional",
+          "prerrequisitos": [
+            "ECO400"
+          ]
+        },
+        {
+          "sigla": "ECO470",
+          "nombre": "Evaluación de Proyectos",
+          "prerrequisitos": [
+            "ECO410"
+          ]
+        },
+        {
+          "sigla": "ECO480",
+          "nombre": "Proyecto de Investigación",
+          "prerrequisitos": [
+            "ECO400",
+            "ECO410",
+            "ECO420",
+            "ECO430",
+            "ELE400"
+          ]
+        },
+        {
+          "sigla": "ELE450",
+          "nombre": "Electiva II",
+          "prerrequisitos": [
+            "ECO430",
+            "ECO400"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "hito": "Modalidad de graduación: elegís cómo titularte entre seis opciones y obtenés la Licenciatura en Economía.",
+      "materias": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+---
+/** Modelo recortada (WebP transparente) con srcset 800/1600. */
+interface Props {
+  nombre: string;
+  alt?: string;
+  eager?: boolean;
+  sizes?: string;
+  class?: string;
+  w800: number; // ancho real de la versión 800
+}
+const { nombre, alt = '', eager = false, sizes = '(min-width: 1024px) 34rem, 80vw', class: cls = '', w800 } = Astro.props;
+const h = nombre.startsWith('grupal') ? 800 : 800;
+---
+<img
+  src={`/img/modelos/${nombre}-800.webp`}
+  srcset={`/img/modelos/${nombre}-800.webp ${w800}w, /img/modelos/${nombre}-${nombre.startsWith('grupal') ? 1200 : 1600}.webp ${w800 * (nombre.startsWith('grupal') ? 1.5 : 2)}w`}
+  sizes={sizes}
+  width={w800}
+  height={h}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding={eager ? 'sync' : 'async'}
+  class={cls}
+/>

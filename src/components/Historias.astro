@@ -1,0 +1,30 @@
+---
+import egresados from '../../data/egresados.json';
+import sectores from '../../data/sectores.json';
+interface Props { tone?: 'dark' | 'light'; }
+const { tone = 'light' } = Astro.props;
+const nombreSector = (id: string) => sectores.sectores.find((s) => s.id === id)?.nombre ?? '';
+const dark = tone === 'dark';
+---
+{egresados.publicar && (
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {egresados.egresados.map((e, i) => (
+      <li
+        data-reveal style={`--d:${i * 80}ms`}
+        class={`relative flex flex-col overflow-hidden rounded-[1.6rem] p-6 sm:p-7 ${dark ? 'bg-navy-soft text-white' : 'bg-white text-ink shadow-[0_18px_40px_-28px_rgb(25_50_81/0.55)] ring-1 ring-navy/8'}`}
+      >
+        <span class={`self-start rounded-full px-3 py-1 text-sm font-semibold ${dark ? 'bg-lime/15 text-lime-soft' : 'bg-lime/25 text-green-deep'}`}>{nombreSector(e.sector)}</span>
+        <p class={`mt-5 text-[1.08rem] leading-relaxed ${dark ? 'text-mist' : 'text-slate'}`}>{e.texto}</p>
+        <div class="mt-6 flex items-center gap-3 pt-1">
+          <span aria-hidden="true" class={`grid h-12 w-12 flex-none place-items-center rounded-full text-lg font-extrabold ${dark ? 'bg-lime text-navy' : 'bg-navy text-lime'}`}>
+            {e.nombre.split(' ').map((p) => p[0]).join('')}
+          </span>
+          <div class="leading-tight">
+            <p class="text-lg font-bold">{e.nombre}</p>
+            <p class={`text-[0.95rem] ${dark ? 'text-mist' : 'text-slate'}`}>{e.cargo}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

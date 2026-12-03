@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Rings from '../../components/Rings.astro';
+import Icon from '../../components/Icon.astro';
+import { contacto, waCarrera, waAdmision, MENSAJES } from '../../lib/site';
+---
+<Base pagina="familias" title="Para familias" description="Lo que conviene saber sobre la Carrera de Economía de la UAGRM para madres, padres y tutores.">
+  <section class="on-dark relative isolate overflow-hidden bg-navy text-white">
+    <img
+      src="/img/ambiente/grupal-campus-cinco-1200.webp"
+      srcset="/img/ambiente/grupal-campus-cinco-1200.webp 1200w, /img/ambiente/grupal-campus-cinco-1920.webp 1740w"
+      sizes="100vw" width="1740" height="1098" alt="" fetchpriority="high"
+      class="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_40%]"
+    />
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(25_50_81/0.5)_0%,rgb(25_50_81/0.93)_60%,#193251_100%)]"></div>
+    <div class="wrap pb-14 pt-40 md:pb-20 md:pt-60">
+      <h1 class="max-w-[16ch] text-[clamp(2.4rem,9vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.035em]">Para madres, padres y tutores.</h1>
+      <p class="mt-6 max-w-[48ch] text-xl leading-relaxed text-mist">Elegir carrera es una decisión de familia. Esto es lo que conviene saber sobre la Carrera de Economía de la UAGRM.</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-24">
+    <div class="wrap grid max-w-5xl gap-14">
+      <div class="grid gap-4 md:grid-cols-[16rem_1fr] md:gap-12">
+        <h2 class="text-2xl font-extrabold tracking-tight text-navy">Una carrera con respaldo</h2>
+        <ul class="flex flex-col gap-4 text-lg leading-relaxed text-ink">
+          <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 flex-none text-green" />Forma economistas desde 1970, en la universidad pública de Santa Cruz.</li>
+          <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 flex-none text-green" />Es la única carrera de la Facultad de Ciencias Económicas y Empresariales con acreditación ARCU-SUR del MERCOSUR, lo que permite el reconocimiento del título en los países del bloque.</li>
+          <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 flex-none text-green" />Dura nueve semestres y otorga la Licenciatura en Economía.</li>
+        </ul>
+      </div>
+      <div class="grid gap-4 border-t border-navy/12 pt-12 md:grid-cols-[16rem_1fr] md:gap-12">
+        <h2 class="text-2xl font-extrabold tracking-tight text-navy">Avances concretos durante la carrera</h2>
+        <ul class="flex flex-col gap-4 text-lg leading-relaxed text-ink">
+          <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 flex-none text-green" />Al vencer el 4to semestre, el estudiante obtiene el título de Técnico Medio y puede iniciar prácticas preprofesionales.</li>
+          <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 flex-none text-green" />Al vencer el 6to semestre, obtiene el título de Técnico Superior y puede participar en Ekos, la empresa junior que presta consultoría a empresas de Santa Cruz.</li>
+          <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 flex-none text-green" />Puede postular a intercambios académicos en universidades de los países del MERCOSUR mediante el programa MARCA.</li>
+        </ul>
+      </div>
+      <div class="grid gap-4 border-t border-navy/12 pt-12 md:grid-cols-[16rem_1fr] md:gap-12">
+        <h2 class="text-2xl font-extrabold tracking-tight text-navy">Un campo laboral amplio</h2>
+        <p class="text-lg leading-relaxed text-ink">Los economistas trabajan en empresas, emprendimientos propios, el sector agropecuario, áreas comerciales, comercio exterior, banca y finanzas, y el sector público. La formación combina economía, matemática, finanzas, administración y proyectos.</p>
+      </div>
+      <div class="grid gap-4 border-t border-navy/12 pt-12 md:grid-cols-[16rem_1fr] md:gap-12">
+        <h2 class="text-2xl font-extrabold tracking-tight text-navy">Lo que exige</h2>
+        <p class="text-lg leading-relaxed text-ink">La carrera tiene una carga cuantitativa importante desde el primer año. Para titularse, además, el estudiante debe acreditar prácticas preprofesionales, un idioma extranjero y manejo de software estadístico.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-dark relative overflow-hidden bg-navy py-16 text-white md:py-24">
+    <Rings corner="br" size={20} class="opacity-50" />
+    <div class="wrap relative max-w-5xl">
+      <h2 class="text-h2 font-extrabold">Contacto</h2>
+      <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-[1.4rem] bg-white/8 p-6 ring-1 ring-white/15">
+          <dt class="text-mist">Consultas sobre la carrera</dt>
+          <dd class="mt-1 text-2xl font-extrabold">WhatsApp {contacto.whatsapp_carrera_visible}</dd>
+        </div>
+        <div class="rounded-[1.4rem] bg-white/8 p-6 ring-1 ring-white/15">
+          <dt class="text-mist">Consultas sobre inscripción y admisión</dt>
+          <dd class="mt-1 text-2xl font-extrabold">Admisión FCEE, <a href={waAdmision()} target="_blank" rel="noopener" class="whitespace-nowrap text-lime underline" data-ev="whatsapp_click" data-origen="familias" data-destino="admision">WhatsApp {contacto.whatsapp_admision_visible}</a></dd>
+        </div>
+      </dl>
+      <a href={waCarrera(MENSAJES.familias)} target="_blank" rel="noopener" class="btn btn-lime mt-8" data-ev="whatsapp_click" data-origen="familias" data-destino="carrera"><Icon name="whatsapp" />Escribir a la carrera</a>
+    </div>
+  </section>
+</Base>

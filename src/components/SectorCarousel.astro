@@ -1,0 +1,174 @@
+---
+/**
+ * Carrusel infinito de los 7 sectores (orden fijo de data/sectores.json).
+ * Pista con clones a cada lado: al pasar del último vuelve al primero sin corte, en ambos sentidos.
+ * Se desliza con el dedo, avanza solo cada pocos segundos y se pausa al tocarlo.
+ */
+import data from '../../data/sectores.json';
+import VideoShort from './VideoShort.astro';
+import Icon from './Icon.astro';
+const S = data.sectores;
+const CLONES = 2;
+const track = [...S.slice(-CLONES), ...S, ...S.slice(0, CLONES)];
+---
+<div class="sc relative" data-sc data-n={S.length} data-clones={CLONES} role="region" aria-roledescription="carrusel" aria-label="Sectores donde trabaja un economista">
+  <div class="sc-viewport overflow-hidden" data-viewport>
+    <ul class="sc-track flex" data-track>
+      {track.map((s, i) => {
+        const real = (i - CLONES + S.length) % S.length;
+        const clone = i < CLONES || i >= CLONES + S.length;
+        return (
+          <li
+            class="sc-slide shrink-0 px-2"
+            data-slide data-real={real}
+            aria-hidden={clone ? 'true' : undefined}
+            inert={clone ? true : undefined}
+            aria-roledescription="diapositiva"
+            aria-label={clone ? undefined : `${real + 1} de ${S.length}: ${s.nombre}`}
+          >
+            <article class="sc-card flex h-full flex-col overflow-hidden rounded-[1.8rem] bg-navy-soft text-white">
+              <div class="flex items-baseline justify-between gap-3 px-6 pt-6">
+                <h3 class="text-[1.7rem] font-extrabold leading-none tracking-tight">{s.nombre}</h3>
+                <span class="text-sm font-semibold tabular-nums text-lime-soft">{real + 1}/{S.length}</span>
+              </div>
+              <p class="px-6 pt-3 text-[1.05rem] leading-snug text-mist">
+                <span class="font-semibold text-lime">Ahí decidís</span>{' '}
+                {s.decides.replace(/^Decidís /, '')}
+              </p>
+              <div class="mt-auto p-3 pt-5">
+                <VideoShort id={s.video} titulo={`Con Economía Vos Podés · ${s.nombre}`} sector={s.id} class="!rounded-[1.3rem]" />
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <div class="wrap mt-6 flex items-center justify-between gap-4">
+    <div class="flex gap-1.5" data-dots>
+      {S.map((s, i) => (
+        <button type="button" class="sc-dot grid h-11 w-7 place-items-center" data-dot={i} aria-label={`Ir a ${s.nombre}`}>
+          <span class="block h-2 rounded-full bg-white/30 transition-all duration-300"></span>
+        </button>
+      ))}
+    </div>
+    <div class="flex gap-2">
+      <button type="button" class="grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20" data-prev aria-label="Sector anterior"><Icon name="back" class="h-5 w-5" /></button>
+      <button type="button" class="grid h-12 w-12 place-items-center rounded-full bg-lime text-navy transition-colors hover:bg-lime-soft" data-next aria-label="Sector siguiente"><Icon name="arrow" class="h-5 w-5" /></button>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-live></p>
+</div>
+
+<style>
+  .sc-slide { width: min(78vw, 21rem); }
+  .sc-card { box-shadow: 0 30px 60px -36px rgb(0 0 0 / 0.65); transition: transform 600ms var(--ease-out-expo), opacity 600ms var(--ease-out-expo); }
+  .sc-slide:not(.is-active) .sc-card { transform: scale(0.93); opacity: 0.6; }
+  .sc-track { touch-action: pan-y; will-change: transform; }
+  .sc-track.is-anim { transition: transform 650ms var(--ease-out-expo); }
+  .sc-dot[aria-current='true'] span { width: 1.5rem; background: var(--color-lime); }
+  .sc-dot span { width: 0.5rem; }
+  @media (prefers-reduced-motion: reduce) { .sc-track.is-anim { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sc]').forEach((root) => {
+    const n = Number(root.dataset.n);
+    const C = Number(root.dataset.clones);
+    const viewport = root.querySelector<HTMLElement>('[data-viewport]')!;
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pos = C; // índice en la pista
+    let timer: number | undefined;
+    let paused = false;
+    let stopped = false; // un video en reproducción detiene el avance automático
+
+    const offset = (i: number) => {
+      const s = slides[i];
+      return s.offsetLeft - (viewport.clientWidth - s.offsetWidth) / 2;
+    };
+    const render = (anim: boolean, drag = 0) => {
+      track.classList.toggle('is-anim', anim);
+      track.style.transform = `translate3d(${-offset(pos) + drag}px,0,0)`;
+      const real = ((pos - C) % n + n) % n;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === pos));
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === real)));
+    };
+    const go = (to: number, announce = false) => {
+      pos = to;
+      render(true);
+      if (announce) live.textContent = slides[pos].querySelector('h3')!.textContent!;
+    };
+    // Al terminar en un clon, salto invisible a su original
+    track.addEventListener('transitionend', (e) => {
+      if (e.target !== track) return;
+      if (pos >= C + n) { pos -= n; render(false); }
+      else if (pos < C) { pos += n; render(false); }
+    });
+
+    const schedule = () => {
+      clearInterval(timer);
+      if (reduce || stopped) return;
+      timer = window.setInterval(() => { if (!paused && !document.hidden) go(pos + 1); }, 4500);
+    };
+
+    root.querySelector('[data-next]')!.addEventListener('click', () => { go(pos + 1, true); schedule(); });
+    root.querySelector('[data-prev]')!.addEventListener('click', () => { go(pos - 1, true); schedule(); });
+    dots.forEach((d, i) => d.addEventListener('click', () => { go(C + i, true); schedule(); }));
+
+    // Pausa al tocar o al pasar el cursor, y mientras el foco está adentro
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paused = true; });
+    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') paused = false; });
+    root.addEventListener('focusin', () => (paused = true));
+    root.addEventListener('focusout', () => (paused = false));
+    root.addEventListener('video-play', () => { stopped = true; clearInterval(timer); });
+
+    // Arrastre con el dedo
+    let x0 = 0, y0 = 0, dx = 0, dragging = false, locked: 'x' | 'y' | null = null;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      // si quedó en un clon por una transición interrumpida, normalizar
+      if (pos >= C + n) pos -= n; else if (pos < C) pos += n;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; dragging = true; locked = null; paused = true;
+      render(false);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const mx = e.clientX - x0, my = e.clientY - y0;
+      if (!locked && Math.abs(mx) + Math.abs(my) > 8) locked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      if (locked !== 'x') return;
+      dx = mx;
+      render(false, dx);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      if (e_isTouch) paused = false;
+      const w = slides[pos].offsetWidth;
+      if (locked === 'x' && Math.abs(dx) > w * 0.18) go(pos + (dx < 0 ? 1 : -1), true);
+      else render(true);
+      schedule();
+    };
+    let e_isTouch = true;
+    track.addEventListener('pointerdown', (e) => (e_isTouch = e.pointerType !== 'mouse'));
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    // evita que un arrastre dispare el play del video
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+    track.addEventListener('click', (e) => { if (Math.abs(dx) > 8) { e.stopPropagation(); e.preventDefault(); dx = 0; } }, true);
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { go(pos + 1, true); schedule(); }
+      if (e.key === 'ArrowLeft') { go(pos - 1, true); schedule(); }
+    });
+
+    new ResizeObserver(() => render(false)).observe(viewport);
+    render(false);
+    // solo avanza solo cuando está a la vista
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) schedule(); else clearInterval(timer); }, { threshold: 0.4 }).observe(root);
+  });
+</script>

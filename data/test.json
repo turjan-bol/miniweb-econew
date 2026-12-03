@@ -1,0 +1,136 @@
+{
+  "orden_desempate": ["corporativo", "emprendimiento", "agropecuario", "marketing", "comercio", "financiero", "publico"],
+  "preguntas": [
+    {
+      "id": 1,
+      "texto": "Te dan 1.000 Bs para hacerlos crecer en un año. ¿Qué hacés?",
+      "opciones": [
+        { "texto": "Arranco un negocio chico con eso", "perfil": "emprendimiento" },
+        { "texto": "Los pongo donde rindan más con menos riesgo", "perfil": "financiero" },
+        { "texto": "Compro algo afuera y lo revendo acá", "perfil": "comercio" },
+        { "texto": "Los uso para promocionar algo que ya vendo", "perfil": "marketing" }
+      ]
+    },
+    {
+      "id": 2,
+      "texto": "En un trabajo grupal, vos sos quien...",
+      "opciones": [
+        { "texto": "Organiza y reparte las tareas", "perfil": "corporativo" },
+        { "texto": "Propone la idea que nadie pensó", "perfil": "emprendimiento" },
+        { "texto": "Convence al resto", "perfil": "marketing" },
+        { "texto": "Piensa en cómo afecta a todos", "perfil": "publico" }
+      ]
+    },
+    {
+      "id": 3,
+      "texto": "¿Qué noticia leerías completa?",
+      "opciones": [
+        { "texto": "Cómo se mueve el precio de la soya y la carne", "perfil": "agropecuario" },
+        { "texto": "Una empresa cruceña abre en otro país", "perfil": "comercio" },
+        { "texto": "Los bancos cambian sus tasas", "perfil": "financiero" },
+        { "texto": "El nuevo presupuesto de tu municipio", "perfil": "publico" }
+      ]
+    },
+    {
+      "id": 4,
+      "texto": "¿Dónde te ves trabajando?",
+      "opciones": [
+        { "texto": "En la oficina de una empresa grande", "perfil": "corporativo" },
+        { "texto": "Entre el campo y una planta agroindustrial", "perfil": "agropecuario" },
+        { "texto": "En mi propio local o mi propia marca", "perfil": "emprendimiento" },
+        { "texto": "En reuniones con clientes de otros países", "perfil": "comercio" }
+      ]
+    },
+    {
+      "id": 5,
+      "texto": "Te toca decidir algo importante. Lo primero que hacés es...",
+      "opciones": [
+        { "texto": "Buscar datos y comparar opciones", "perfil": "financiero" },
+        { "texto": "Preguntar qué piensa la gente", "perfil": "marketing" },
+        { "texto": "Armar un plan con pasos y plazos", "perfil": "corporativo" },
+        { "texto": "Ver a quién beneficia y a quién perjudica", "perfil": "publico" }
+      ]
+    },
+    {
+      "id": 6,
+      "texto": "¿Qué te gustaría entender mejor?",
+      "opciones": [
+        { "texto": "Por qué cambia el precio del dólar", "perfil": "financiero" },
+        { "texto": "Por qué una marca se vuelve tendencia", "perfil": "marketing" },
+        { "texto": "Cómo decide una empresa cuánto producir", "perfil": "corporativo" },
+        { "texto": "Por qué Santa Cruz produce lo que produce", "perfil": "agropecuario" }
+      ]
+    },
+    {
+      "id": 7,
+      "texto": "Si pudieras resolver un problema de Bolivia, sería...",
+      "opciones": [
+        { "texto": "Que más productos bolivianos lleguen a otros países", "perfil": "comercio" },
+        { "texto": "Que el campo produzca más y mejor", "perfil": "agropecuario" },
+        { "texto": "Que más jóvenes tengan su propio negocio", "perfil": "emprendimiento" },
+        { "texto": "Que el dinero público se use bien", "perfil": "publico" }
+      ]
+    },
+    {
+      "id": 8,
+      "texto": "¿Con qué frase te quedás?",
+      "opciones": [
+        { "texto": "\"Primero, los números.\"", "perfil": "financiero" },
+        { "texto": "\"Sin un plan, no hay resultado.\"", "perfil": "corporativo" },
+        { "texto": "\"La gente compra historias.\"", "perfil": "marketing" },
+        { "texto": "\"El mundo entero es mercado.\"", "perfil": "comercio" }
+      ]
+    }
+  ],
+  "perfiles": {
+    "corporativo": {
+      "nombre": "Estratega de empresa",
+      "sector": "Corporativo",
+      "texto": "Te gusta que las cosas tengan un plan y que los números lo respalden. En una empresa, sos quien analiza en qué conviene invertir, qué producir y cómo crecer sin perder el control.",
+      "decidirias": "Si conviene abrir una nueva planta, lanzar una línea de productos o recortar costos.",
+      "video": "iowlzJ_Kg6o"
+    },
+    "emprendimiento": {
+      "nombre": "Emprendedor con números",
+      "sector": "Emprendimiento",
+      "texto": "Ves oportunidades donde otros ven problemas. La Economía te da lo que muchas ideas no tienen: saber si el negocio cierra antes de arriesgar tu dinero.",
+      "decidirias": "Si tu idea es rentable, cuánto invertir y cuándo es momento de crecer.",
+      "video": "iX_DdWXcGdU"
+    },
+    "agropecuario": {
+      "nombre": "Economista del campo",
+      "sector": "Agropecuario",
+      "texto": "Te interesa el motor productivo de Santa Cruz. Entre la cosecha y la venta hay decisiones de precio, de financiamiento y de riesgo, y ahí un economista hace la diferencia.",
+      "decidirias": "Qué sembrar, cuándo vender la cosecha y cómo financiar la campaña.",
+      "video": "ec0PAVtnYls"
+    },
+    "marketing": {
+      "nombre": "Analista de mercado",
+      "sector": "Marketing",
+      "texto": "Te intriga por qué la gente compra lo que compra. Con datos de clientes y mercado, ayudás a una marca a decidir a quién hablarle y a qué precio.",
+      "decidirias": "Qué precio ponerle a un producto, a qué público apuntar y qué campaña funciona.",
+      "video": "zB7jbJX2JcQ"
+    },
+    "comercio": {
+      "nombre": "Negociador internacional",
+      "sector": "Comercio internacional",
+      "texto": "Pensás en grande y más allá de la frontera. Exportar e importar es leer mercados, monedas y acuerdos, y elegir bien dónde entrar.",
+      "decidirias": "Qué producto exportar, a qué país y cómo cubrirte del riesgo del tipo de cambio.",
+      "video": "s3gwuKmLH3g"
+    },
+    "financiero": {
+      "nombre": "Analista financiero",
+      "sector": "Financiero",
+      "texto": "Te sentís cómodo con los números y querés que el dinero rinda. En un banco o un fondo, decidís con datos dónde poner el dinero y cuánto riesgo vale la pena.",
+      "decidirias": "A quién darle un crédito, cuánto riesgo asumir y dónde invertir.",
+      "video": null
+    },
+    "publico": {
+      "nombre": "Estratega de lo público",
+      "sector": "Público",
+      "texto": "Te importa que las decisiones mejoren la vida de muchas personas. Con análisis económico, ayudás a decidir cómo se usan los recursos de un municipio, un departamento o el país.",
+      "decidirias": "En qué invertir el presupuesto y cómo medir si una política funciona.",
+      "video": null
+    }
+  }
+}

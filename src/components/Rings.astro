@@ -1,0 +1,32 @@
+---
+/**
+ * Anillos recortados en las esquinas, eco del aro del sello.
+ * Sobre oscuro: solo blanco y lima. Sobre claro: lima y verde en opacidad baja.
+ */
+interface Props {
+  tone?: 'dark' | 'light';
+  corner?: 'tr' | 'bl' | 'br' | 'tl';
+  size?: number; // en rem
+  class?: string;
+}
+const { tone = 'dark', corner = 'tr', size = 26, class: cls = '' } = Astro.props;
+const pos = {
+  tr: 'top:0;right:0;transform:translate(42%,-42%)',
+  tl: 'top:0;left:0;transform:translate(-42%,-42%)',
+  br: 'bottom:0;right:0;transform:translate(42%,42%)',
+  bl: 'bottom:0;left:0;transform:translate(-42%,42%)',
+}[corner];
+const c = tone === 'dark'
+  ? ['#98C72B', 'rgba(255,255,255,0.22)', 'rgba(152,199,43,0.45)']
+  : ['rgba(152,199,43,0.55)', 'rgba(0,107,63,0.16)', 'rgba(152,199,43,0.3)'];
+---
+<svg
+  class={`pointer-events-none absolute ${cls}`}
+  style={`${pos};width:${size}rem;height:${size}rem`}
+  viewBox="0 0 400 400" fill="none" aria-hidden="true"
+>
+  <circle cx="200" cy="200" r="190" stroke={c[1]} stroke-width="2" />
+  <circle cx="200" cy="200" r="150" stroke={c[0]} stroke-width="14" />
+  <circle cx="200" cy="200" r="112" stroke={c[2]} stroke-width="2" stroke-dasharray="3 9" />
+  <circle cx="200" cy="200" r="78" stroke={c[1]} stroke-width="2" />
+</svg>

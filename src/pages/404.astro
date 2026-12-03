@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Rings from '../components/Rings.astro';
+import Icon from '../components/Icon.astro';
+import Modelo from '../components/Modelo.astro';
+import { waCarrera, MENSAJES } from '../lib/site';
+---
+<Base pagina="404" title="Esta página no existe">
+  <section class="on-dark relative isolate overflow-hidden bg-navy text-white">
+    <Rings corner="br" size={20} class="-z-10 opacity-60" />
+    <div class="wrap grid min-h-[78dvh] items-end gap-6 pt-14 md:grid-cols-[1.2fr_0.8fr]">
+      <div class="self-center pb-10">
+        <p class="text-[6rem] font-extrabold leading-none tracking-tight text-lime" aria-hidden="true">404</p>
+        <h1 class="mt-4 text-h2 font-extrabold">Esta página no existe</h1>
+        <p class="mt-5 max-w-[38ch] text-xl leading-relaxed text-mist">Pero tu lugar en Economía sí. Vuelve al inicio o escríbenos si buscabas algo puntual.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/" class="btn btn-lime">Ir al inicio</a>
+          <a href={waCarrera(MENSAJES['404'])} target="_blank" rel="noopener" class="btn btn-ghost-dark" data-ev="whatsapp_click" data-origen="404" data-destino="carrera"><Icon name="whatsapp" />Escríbenos</a>
+        </div>
+      </div>
+      <div class="relative hidden h-[30rem] md:block">
+        <Modelo nombre="mateo-pena" w800={556} alt="" sizes="20rem" class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom" />
+      </div>
+    </div>
+  </section>
+</Base>

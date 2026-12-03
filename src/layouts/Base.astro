@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { SITE, type Pagina } from '../lib/site';
+
+interface Props {
+  pagina: Pagina;
+  title?: string;
+  description?: string;
+}
+const { pagina, title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} · Economía UAGRM` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.png', Astro.site);
+---
+<!doctype html>
+<html lang="es-BO" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#193251" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_BO" />
+    <meta property="og:site_name" content="Carrera de Economía UAGRM" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Economía, tu mejor opción. Carrera de Economía, FCEE, UAGRM." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={og} />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <slot name="head" />
+  </head>
+  <body class="min-h-dvh">
+    <a href="#contenido" class="sr-only z-[60] rounded-full bg-lime px-5 py-3 font-semibold text-navy focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Ir al contenido</a>
+    <Header pagina={pagina} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer pagina={pagina} />
+    <WhatsAppFloat pagina={pagina} />
+
+    <script>
+      import { inject } from '@vercel/analytics';
+      import { track } from '../scripts/track';
+      inject();
+
+      // Un solo escucha para todos los eventos de conversión (data-ev en el enlace)
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-ev]');
+        if (!el) return;
+        const { ev, origen, destino } = el.dataset;
+        const props: Record<string, string> = {};
+        if (origen) props.origen = origen;
+        if (destino) props.destino = destino;
+        if (ev === 'grupo_click') props.destino = 'grupo';
+        track(ev!, props);
+      });
+
+      // Revelado al hacer scroll
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }),
+        { rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

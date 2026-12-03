@@ -1,0 +1,239 @@
+---
+import Base from '../layouts/Base.astro';
+import Rings from '../components/Rings.astro';
+import Icon from '../components/Icon.astro';
+import Modelo from '../components/Modelo.astro';
+import SectorCarousel from '../components/SectorCarousel.astro';
+import Historias from '../components/Historias.astro';
+import Faq from '../components/Faq.astro';
+import egresados from '../../data/egresados.json';
+import { contacto, waCarrera, MENSAJES } from '../lib/site';
+import { RAPIDAS } from '../lib/preguntas';
+
+const pasos = [
+  { t: 'Leés la realidad.', d: 'Precios, ventas, cosechas, empleo, tipo de cambio. Aprendés a encontrar lo que dicen los datos.' },
+  { t: 'Encontrás qué conviene.', d: 'Con modelos y números comparás opciones antes de que alguien arriesgue su dinero.' },
+  { t: 'Decidís y lo defendés.', d: 'Una empresa invierte, un banco presta, un productor vende. Con tu análisis.' },
+];
+---
+<Base pagina="inicio">
+  <!-- Bloque 1 · Portada -->
+  <section class="on-dark relative isolate overflow-hidden bg-navy text-white">
+    <Rings corner="tr" size={13} class="hero-ring -z-10 opacity-70 md:!h-[26rem] md:!w-[26rem]" />
+    <Rings corner="bl" size={22} class="-z-10 opacity-50" />
+    <div class="wrap grid items-end gap-2 pt-10 md:grid-cols-[1.08fr_0.92fr] md:gap-6 md:pt-16">
+      <div class="pb-2 md:pb-24">
+        <p class="hero-in text-[0.95rem] font-medium text-lime-soft" style="--d:0ms">Carrera de Economía · FCEE · UAGRM</p>
+        <h1 class="hero-in mt-4 text-display font-extrabold" style="--d:80ms">
+          Economía, <span class="text-lime">tu mejor opción.</span>
+        </h1>
+        <p class="hero-in mt-6 max-w-[34ch] text-[1.15rem] leading-relaxed text-mist sm:text-xl" style="--d:160ms">
+          Aprende a leer datos y a convertirlos en decisiones que mueven empresas, campos y mercados.
+        </p>
+        <div class="hero-in mt-8 flex flex-col gap-3 sm:flex-row" style="--d:240ms">
+          <a href="/elegir#test" class="btn btn-lime">¿Es para vos? Haz el test <Icon name="arrow" /></a>
+          <a href="/ingreso" class="btn btn-ghost-dark">Cómo entrar</a>
+        </div>
+      </div>
+      <div class="hero-figure relative mx-auto -mb-px h-[25rem] w-full max-w-[26rem] sm:h-[30rem] md:h-[38rem] md:max-w-none">
+        <div class="absolute bottom-[-18%] left-1/2 aspect-square w-[92%] -translate-x-1/2 rounded-full border-[14px] border-lime/90"></div>
+        <div class="absolute bottom-[-10%] left-1/2 aspect-square w-[72%] -translate-x-1/2 rounded-full bg-navy-soft"></div>
+        <Modelo
+          nombre="paulina" w800={473} eager
+          alt="Estudiante de Economía sonriendo, con un archivador de la FCEE"
+          sizes="(min-width: 768px) 24rem, 15rem"
+          class="hero-model absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloque 2 · Qué hace un economista -->
+  <section class="relative overflow-hidden bg-paper py-20 md:py-28">
+    <Rings tone="light" corner="tr" size={20} />
+    <div class="wrap grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
+      <div class="md:sticky md:top-28 md:self-start">
+        <h2 class="text-h2 font-extrabold text-navy" data-reveal>Detrás de cada decisión, un economista.</h2>
+        <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-slate" data-reveal style="--d:80ms">
+          Cuando una empresa decide invertir, un productor decide qué sembrar o un país decide cómo usar su presupuesto, alguien tiene que mirar los números y decir qué conviene. Ese alguien estudió Economía.
+        </p>
+        <div class="relative mt-10 hidden h-[24rem] md:block">
+          <div class="absolute bottom-0 left-6 aspect-square w-[20rem] rounded-full bg-lime/25"></div>
+          <Modelo nombre="modelo-2287" w800={581} alt="" sizes="18rem" class="absolute bottom-0 left-0 h-full w-auto object-contain object-bottom" />
+        </div>
+      </div>
+
+      <div class="relative">
+      <span class="pasos-line absolute bottom-24 left-[2.95rem] top-10 w-[3px] rounded-full bg-navy/10 sm:left-[3.2rem]" aria-hidden="true">
+        <span class="pasos-fill block h-full w-full origin-top rounded-full bg-green"></span>
+      </span>
+      <ol class="pasos relative flex flex-col gap-5">
+        {pasos.map((p, i) => (
+          <li class="paso relative flex gap-5 rounded-[1.6rem] bg-white p-6 pl-5 shadow-[0_20px_40px_-30px_rgb(25_50_81/0.6)] sm:p-8 sm:pl-6" data-reveal style={`--d:${i * 90}ms`}>
+            <span class="relative z-10 grid h-12 w-12 flex-none place-items-center rounded-full bg-navy text-lg font-extrabold text-lime" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="text-h3 font-bold text-navy">{p.t}</h3>
+              <p class="mt-2 text-[1.05rem] leading-relaxed text-slate">{p.d}</p>
+            </div>
+          </li>
+        ))}
+        <li class="list-none pl-[4.25rem] pt-4" data-reveal>
+          <p class="text-[1.6rem] leading-tight text-navy sm:text-3xl"><span class="signature">Donde los datos se vuelven decisiones.</span></p>
+        </li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloque 3 · Dónde vas a trabajar -->
+  <section class="on-dark relative overflow-hidden bg-navy py-20 text-white md:py-28">
+    <Rings corner="br" size={22} class="opacity-40" />
+    <div class="wrap relative">
+      <h2 class="text-h2 max-w-[16ch] font-extrabold" data-reveal>Siete sectores. <span class="text-lime">Elige el tuyo.</span></h2>
+      <p class="mt-5 max-w-[46ch] text-lg leading-relaxed text-mist" data-reveal style="--d:80ms">
+        Un economista no tiene un solo destino. Estos son los sectores donde trabajan quienes estudiaron con nosotros.
+      </p>
+    </div>
+    <div class="relative mt-10">
+      <SectorCarousel />
+    </div>
+    <div class="wrap relative mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-3xl leading-none sm:text-4xl"><span class="signature">Con Economía Vos Podés.</span></p>
+      <a href="/campo-laboral" class="link-arrow text-lg"><span>Ver todos los sectores</span><Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <!-- Bloque 4 · Historias reales -->
+  {egresados.publicar && (
+    <section class="bg-paper py-20 md:py-28">
+      <div class="wrap">
+        <h2 class="text-h2 max-w-[14ch] font-extrabold text-navy" data-reveal>Formando profesionales desde 1970.</h2>
+        <p class="mt-5 max-w-[46ch] text-lg text-slate" data-reveal style="--d:80ms">Lo que construyeron quienes ya eligieron Economía.</p>
+        <div class="mt-10"><Historias /></div>
+        <a href="/campo-laboral#historias" class="link-arrow mt-8 text-lg"><span>Más historias</span><Icon name="arrow" /></a>
+      </div>
+    </section>
+  )}
+
+  <!-- Bloque 5 · Por qué acá -->
+  <section class="bg-white py-20 md:py-28">
+    <div class="wrap">
+      <h2 class="text-h2 max-w-[15ch] font-extrabold text-navy" data-reveal>Lo que te llevás, además del título.</h2>
+      <div class="mt-10 grid gap-4 md:grid-cols-6">
+        <article class="on-dark relative flex flex-col overflow-hidden rounded-[1.8rem] bg-navy p-7 text-white sm:p-9 md:col-span-4 md:row-span-2" data-reveal>
+          <Rings corner="tr" size={11} class="opacity-70" />
+          <p class="relative text-[3.4rem] font-extrabold leading-none tracking-tight text-lime sm:text-7xl md:text-8xl">ARCU-SUR</p>
+          <h3 class="relative mt-6 text-h3 font-bold md:mt-auto">Acreditación MERCOSUR.</h3>
+          <p class="relative mt-3 max-w-[40ch] text-lg leading-relaxed text-mist">Somos la única carrera de la FCEE con acreditación ARCU-SUR. Tu título se reconoce en los países del bloque.</p>
+        </article>
+        <article class="rounded-[1.8rem] bg-lime p-7 text-navy md:col-span-2" data-reveal style="--d:80ms">
+          <h3 class="text-h3 font-extrabold">Ekos, la empresa junior.</h3>
+          <p class="mt-3 leading-relaxed">Desde 6to semestre podés sumarte a Ekos y hacer consultoría real para empresas de Santa Cruz, antes de egresar.</p>
+        </article>
+        <article class="rounded-[1.8rem] bg-paper p-7 text-navy ring-1 ring-navy/8 md:col-span-2" data-reveal style="--d:160ms">
+          <h3 class="text-h3 font-extrabold">Dos títulos en el camino.</h3>
+          <p class="mt-3 leading-relaxed text-slate">Al vencer 4to semestre obtenés el de Técnico Medio, y al vencer 6to, el de Técnico Superior. Salís al mercado laboral antes de licenciarte.</p>
+        </article>
+        <article class="relative grid overflow-hidden rounded-[1.8rem] bg-navy-deep md:col-span-6 md:grid-cols-2" data-reveal>
+          <img
+            src="/img/ambiente/grupal-jardin-lectura-1200.webp"
+            srcset="/img/ambiente/grupal-jardin-lectura-1200.webp 1200w, /img/ambiente/grupal-jardin-lectura-1920.webp 1920w"
+            sizes="(min-width: 768px) 36rem, 100vw" width="1200" height="800" loading="lazy" decoding="async"
+            alt="Cuatro estudiantes leyendo material de la carrera sobre el césped"
+            class="h-60 w-full object-cover md:h-full"
+          />
+          <div class="on-dark p-7 text-white sm:p-9">
+            <h3 class="text-h3 font-extrabold">Estudiar afuera.</h3>
+            <p class="mt-3 text-lg leading-relaxed text-mist">Con el programa MARCA podés vivir una temporada de estudio en universidades de los países del MERCOSUR.</p>
+          </div>
+        </article>
+      </div>
+      <div class="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-3xl leading-none text-navy sm:text-4xl"><span class="signature">Formando profesionales desde 1970.</span></p>
+        <a href="/la-carrera" class="link-arrow text-lg"><span>Conoce la carrera</span><Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloque 6 · Cómo entrar -->
+  <section class="relative overflow-hidden bg-lime py-20 text-navy md:py-28">
+    <Rings tone="light" corner="bl" size={24} class="mix-blend-multiply" />
+    <div class="wrap relative grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-end">
+      <div>
+        <h2 class="text-h2 max-w-[14ch] font-extrabold" data-reveal>Entrar es más simple de lo que parece.</h2>
+        <ol class="mt-10 flex flex-col gap-6">
+          {[
+            ['Elige tu vía.', 'CUP, PSA o ingreso directo si estás entre los 10 mejores promedios de tu colegio.'],
+            ['Marca Economía.', 'Como primera opción, o como segunda.'],
+            ['Únete al grupo de Admisión FCEE.', 'Ahí salen las fechas oficiales y los requisitos.'],
+          ].map(([t, d], i) => (
+            <li class="flex gap-4" data-reveal style={`--d:${i * 80}ms`}>
+              <span class="grid h-11 w-11 flex-none place-items-center rounded-full bg-navy text-lg font-extrabold text-lime" aria-hidden="true">{i + 1}</span>
+              <p class="pt-1.5 text-lg leading-snug"><strong class="font-bold">{t}</strong> {d}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="on-dark mt-10 rounded-[1.8rem] bg-navy p-7 text-white shadow-[0_30px_60px_-30px_rgb(16_34_58/0.8)] sm:p-9" data-reveal>
+          <h3 class="text-[1.65rem] font-extrabold leading-tight tracking-tight sm:text-3xl">Tu segunda opción <span class="text-lime">también cuenta</span></h3>
+          <p class="mt-4 text-[1.05rem] leading-relaxed text-mist">
+            En el CUP y en la PSA elegís dos carreras de la facultad. Si tu nota no alcanza el cupo de la primera, pasás a la segunda, siempre que para esa sí te alcance. Marcar Economía como segunda opción es asegurarte un lugar en la única carrera de la FCEE acreditada en el MERCOSUR.
+          </p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href={contacto.grupo_admision} target="_blank" rel="noopener" class="btn btn-lime" data-ev="grupo_click" data-origen="inicio"><Icon name="users" />Únete al grupo de Admisión</a>
+            <a href="/ingreso" class="btn btn-ghost-dark">Ver el paso a paso</a>
+          </div>
+        </div>
+      </div>
+      <div class="relative mx-auto hidden h-[36rem] w-full md:block">
+        <Modelo nombre="modelo-1518" w800={483} alt="" sizes="22rem" class="absolute bottom-[-7rem] left-1/2 h-[calc(100%+7rem)] w-auto max-w-none -translate-x-1/2 object-contain object-bottom" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloque 7 · Preguntas rápidas -->
+  <section class="bg-white py-20 md:py-28">
+    <div class="wrap grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+      <div>
+        <h2 class="text-h2 font-extrabold text-navy" data-reveal>Lo que más nos preguntan.</h2>
+        <a href="/preguntas" class="link-arrow mt-6 text-lg"><span>Ver todas las preguntas</span><Icon name="arrow" /></a>
+      </div>
+      <Faq items={RAPIDAS} pagina="inicio" />
+    </div>
+  </section>
+
+  <!-- Cierre de página -->
+  <section class="on-dark relative overflow-hidden bg-navy pt-20 text-white md:pt-24">
+    <Rings corner="tl" size={14} class="opacity-60" />
+    <div class="wrap relative grid items-end gap-8 md:grid-cols-[1fr_1fr]">
+      <div class="pb-4 md:pb-24">
+        <h2 class="text-h2 font-extrabold" data-reveal>¿Te quedó una duda?</h2>
+        <p class="mt-5 text-xl text-mist" data-reveal style="--d:80ms">Escríbenos. Te responde el equipo de la carrera.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row" data-reveal style="--d:160ms">
+          <a href={waCarrera(MENSAJES.inicio)} target="_blank" rel="noopener" class="btn btn-lime" data-ev="whatsapp_click" data-origen="inicio" data-destino="carrera"><Icon name="whatsapp" />Escríbenos por WhatsApp</a>
+          <a href={contacto.grupo_admision} target="_blank" rel="noopener" class="btn btn-ghost-dark" data-ev="grupo_click" data-origen="inicio"><Icon name="users" />Únete al grupo de Admisión</a>
+        </div>
+      </div>
+      <Modelo nombre="grupal-estudio-trio" w800={931} alt="Tres estudiantes de Economía sonriendo" sizes="(min-width: 768px) 34rem, 100vw" class="mx-auto -mb-px w-full max-w-[34rem] object-contain object-bottom" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Momento de entrada de la portada: texto en cascada, la modelo sube desde el borde */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-in { animation: hero-in 900ms var(--ease-out-expo) both; animation-delay: var(--d); }
+    .hero-model { animation: hero-model 1200ms var(--ease-out-expo) 200ms both; }
+    .hero-figure > div:first-child { animation: ring-in 1400ms var(--ease-out-expo) 120ms both; }
+    @keyframes hero-in { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
+    @keyframes hero-model { from { opacity: 0; transform: translate(-50%, 14%); } }
+    @keyframes ring-in { from { opacity: 0; transform: translateX(-50%) scale(0.7) rotate(-30deg); } }
+  }
+
+  /* La línea de los pasos se llena al hacer scroll */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .pasos-fill { animation: fill linear both; animation-timeline: view(); animation-range: entry 40% cover 60%; }
+      @keyframes fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    }
+  }
+</style>

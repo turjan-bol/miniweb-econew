@@ -1,0 +1,12 @@
+{
+  "whatsapp_carrera": "59175411570",
+  "whatsapp_carrera_visible": "75411570",
+  "whatsapp_admision": "59173378271",
+  "whatsapp_admision_visible": "73378271",
+  "grupo_admision": "https://chat.whatsapp.com/CBNa9UPLXa1129oSFIjs8H",
+  "facebook": "https://www.facebook.com/carreradeeconomia.fcee",
+  "instagram": "https://www.instagram.com/carrera_de_economia_uagrm",
+  "tiktok": "https://www.tiktok.com/@carreraeconomiafcee",
+  "webinar": { "titulo": "Webinar Admite Rumbo al CUP 1-2027", "fecha": "2026-12-11T17:00:00-04:00", "fin_aviso": "2026-12-11T18:00:00-04:00", "modalidad": "Virtual, Google Meet o Zoom" },
+  "cup": { "nombre": "CUP 1-2027", "fecha": null, "texto_sin_fecha": "fecha por confirmar" }
+}

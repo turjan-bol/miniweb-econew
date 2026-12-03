@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { waCarrera, MENSAJES, type Pagina } from '../lib/site';
+interface Props { pagina: Pagina; }
+const { pagina } = Astro.props;
+---
+<a
+  href={waCarrera(MENSAJES[pagina])}
+  target="_blank" rel="noopener"
+  class="wa-float fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 grid h-16 w-16 place-items-center rounded-full bg-wa text-white md:bottom-6 md:right-6"
+  data-ev="whatsapp_click" data-origen={pagina} data-destino="carrera"
+>
+  <span class="sr-only">Escríbenos por WhatsApp</span>
+  <Icon name="whatsapp" class="h-8 w-8" />
+</a>
+
+<style>
+  .wa-float {
+    box-shadow: 0 14px 28px -10px rgb(16 34 58 / 0.55), 0 4px 10px -4px rgb(16 34 58 / 0.3);
+    transition: transform 250ms var(--ease-out-quart), box-shadow 250ms;
+    animation: wa-in 700ms var(--ease-out-expo) 900ms both;
+  }
+  .wa-float:hover { transform: translateY(-2px) scale(1.04); }
+  .wa-float:active { transform: scale(0.94); }
+  .wa-float:focus-visible { outline: 3px solid var(--color-navy); outline-offset: 3px; border-radius: 999px; }
+  @keyframes wa-in { from { transform: scale(0.4); opacity: 0; } }
+</style>

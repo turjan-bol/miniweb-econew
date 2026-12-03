@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import Rings from '../components/Rings.astro';
+import Icon from '../components/Icon.astro';
+import Modelo from '../components/Modelo.astro';
+import VideoShort from '../components/VideoShort.astro';
+import Historias from '../components/Historias.astro';
+import data from '../../data/sectores.json';
+import egresados from '../../data/egresados.json';
+import { waCarrera } from '../lib/site';
+const S = data.sectores;
+---
+<Base pagina="campo" title="Campo laboral" description="Con Economía Vos Podés: siete sectores donde se toman decisiones todos los días, y dónde trabaja un economista en cada uno.">
+  <!-- Encabezado -->
+  <section class="on-dark relative isolate overflow-hidden bg-navy text-white">
+    <Rings corner="bl" size={16} class="-z-10 opacity-50" />
+    <div class="wrap grid items-center gap-10 py-12 md:grid-cols-[1.15fr_0.85fr] md:py-20">
+      <div>
+        <h1 class="text-display font-extrabold">Con Economía <span class="text-lime">Vos Podés.</span></h1>
+        <p class="mt-6 max-w-[42ch] text-xl leading-relaxed text-mist">Siete sectores donde se toman decisiones todos los días. En todos hace falta alguien que lea los datos y diga qué conviene.</p>
+      </div>
+      <div class="relative mx-auto w-full max-w-[15rem] md:max-w-[19rem]">
+        <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full border-[12px] border-lime/80" aria-hidden="true"></div>
+        <VideoShort id={data.video_institucional} titulo="Con Economía Vos Podés" sector="institucional" class="relative shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Los siete sectores -->
+  <section class="bg-paper py-16 md:py-24" id="sectores">
+    <div class="wrap">
+      <div class="sectores" data-tabs>
+        <div class="-mx-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:px-0" data-tabs-scroll>
+          <div class="flex w-max gap-2 md:w-auto md:flex-wrap" role="tablist" aria-label="Sectores">
+            {S.map((s, i) => (
+              <button
+                type="button" role="tab" id={`tab-${s.id}`} aria-controls={`panel-${s.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+                class="min-h-12 whitespace-nowrap rounded-full bg-white px-5 font-semibold text-navy ring-1 ring-navy/12 transition-colors hover:ring-navy/40 aria-selected:bg-navy aria-selected:text-white aria-selected:ring-navy"
+                data-tab={s.id}
+              >{s.nombre}</button>
+            ))}
+          </div>
+        </div>
+
+        {S.map((s, i) => (
+          <article id={`panel-${s.id}`} role="tabpanel" aria-labelledby={`tab-${s.id}`} class="panel mt-6 grid gap-6 rounded-[2rem] bg-white p-5 shadow-[0_30px_60px_-40px_rgb(25_50_81/0.6)] ring-1 ring-navy/8 sm:p-8 md:grid-cols-[1.2fr_0.8fr] md:gap-10" data-panel={s.id} hidden={i !== 0}>
+            <div class="flex flex-col">
+              <p class="text-sm font-semibold text-slate tabular-nums">{i + 1} de {S.length}</p>
+              <h2 class="mt-1 text-h2 font-extrabold text-navy">{s.nombre}</h2>
+              <dl class="mt-6 flex flex-col gap-5">
+                <div>
+                  <dt class="font-bold text-green">Ahí decidís</dt>
+                  <dd class="mt-1 text-[1.3rem] font-semibold leading-snug text-navy">{s.decides}</dd>
+                </div>
+                <div>
+                  <dt class="font-bold text-green">Dónde</dt>
+                  <dd class="mt-1 text-lg leading-relaxed text-slate">{s.donde}</dd>
+                </div>
+              </dl>
+              <a
+                href={waCarrera(`Hola, me interesa el sector ${s.nombre}. ¿Qué tendría que estudiar?`)}
+                target="_blank" rel="noopener"
+                class="btn btn-wa mt-8 self-start" data-ev="whatsapp_click" data-origen={`campo-${s.id}`} data-destino="carrera"
+              ><Icon name="whatsapp" />Me interesa este sector</a>
+            </div>
+            <VideoShort id={s.video} titulo={`Con Economía Vos Podés · ${s.nombre}`} sector={s.id} class="mx-auto w-full max-w-[14rem] md:max-w-[17rem]" />
+          </article>
+        ))}
+      </div>
+      <p class="mt-10 max-w-[52ch] text-xl font-medium leading-relaxed text-navy" data-reveal>No tenés que elegir sector hoy. La carrera te forma para todos, y la decisión la tomás cuando ya conocés cada uno desde adentro.</p>
+    </div>
+  </section>
+
+  <!-- Historias reales -->
+  {egresados.publicar && (
+    <section class="on-dark relative overflow-hidden bg-navy py-20 text-white md:py-28" id="historias">
+      <Rings corner="br" size={24} class="opacity-40" />
+      <div class="wrap relative">
+        <h2 class="text-h2 max-w-[14ch] font-extrabold" data-reveal>Formando profesionales <span class="text-lime">desde 1970.</span></h2>
+        <p class="mt-6 max-w-[52ch] text-lg leading-relaxed text-mist" data-reveal>Empresas, emprendimientos propios, el campo y el Estado. Estas son algunas historias de quienes eligieron Economía y lo que construyeron con esa decisión.</p>
+        <div class="mt-10"><Historias tone="dark" /></div>
+      </div>
+    </section>
+  )}
+
+  <!-- Lo que más valoran los empleadores -->
+  <section class="relative overflow-hidden bg-lime py-20 text-navy md:py-28">
+    <div class="wrap grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+      <div>
+        <h2 class="text-h2 font-extrabold" data-reveal>La experiencia empieza en la carrera.</h2>
+        <p class="mt-6 max-w-[52ch] text-lg font-medium leading-relaxed" data-reveal>Quienes ya se titularon coinciden en algo: lo que más pesa al buscar trabajo es la experiencia. Por eso la carrera te da tres formas de tenerla antes de egresar: pasantías desde 4to semestre, la consultoría real de Ekos desde 6to y un título de Técnico Medio a los dos años de carrera.</p>
+      </div>
+      <div class="relative mx-auto hidden h-[28rem] w-full md:block">
+        <Modelo nombre="modelo-2288" w800={504} alt="" sizes="18rem" class="absolute bottom-[-5rem] left-1/2 h-[calc(100%+5rem)] w-auto max-w-none -translate-x-1/2 object-contain object-bottom" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="bg-white py-20 md:py-24">
+    <div class="wrap flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
+      <h2 class="text-h2 max-w-[13ch] font-extrabold text-navy">¿Ya sabés qué sector te llama?</h2>
+      <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <a href="/elegir#test" class="btn btn-navy">Haz el test <Icon name="arrow" /></a>
+        <a href="/ingreso" class="btn btn-ghost">Cómo entrar</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .panel:not([hidden]) { animation: panel-in 520ms var(--ease-out-expo); }
+    @keyframes panel-in { from { opacity: 0; transform: translateY(14px); } }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const select = (id: string, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on) { t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); if (focus) t.focus(); }
+      });
+      root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== id));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { select(t.dataset.tab!); history.replaceState(null, '', `#${t.dataset.tab}`); });
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length].dataset.tab!, true); }
+      });
+    });
+    const h = location.hash.slice(1);
+    if (tabs.some((t) => t.dataset.tab === h)) { select(h); root.scrollIntoView(); }
+  });
+</script>

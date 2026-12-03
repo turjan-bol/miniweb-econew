@@ -1,0 +1,58 @@
+---
+/**
+ * Short vertical de YouTube con fachada liviana: miniatura + botón de play.
+ * El iframe se carga solo al tocar. Sin ID: "Este video llega pronto."
+ */
+import Icon from './Icon.astro';
+interface Props { id: string | null; titulo: string; sector?: string; class?: string; }
+const { id, titulo, sector = '', class: cls = '' } = Astro.props;
+---
+{id ? (
+  <div class={`yt relative aspect-[9/16] overflow-hidden rounded-[1.4rem] bg-navy-deep ${cls}`} data-yt={id} data-sector={sector}>
+    <button type="button" class="yt-btn group absolute inset-0 h-full w-full cursor-pointer">
+      <img
+        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+        alt="" loading="lazy" decoding="async" width="480" height="360"
+        class="absolute inset-0 h-full w-full scale-[1.02] object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+      />
+      <span class="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_34_58/0)_45%,rgb(16_34_58/0.85))]"></span>
+      <span class="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-lime text-navy shadow-[0_10px_30px_-8px_rgb(0_0_0/0.5)] transition-transform duration-300 group-hover:scale-110 group-active:scale-95">
+        <Icon name="play" class="ml-1 h-7 w-7" />
+      </span>
+      <span class="absolute inset-x-4 bottom-4 text-left text-[0.95rem] font-semibold leading-tight text-white">{titulo}</span>
+      <span class="sr-only">Reproducir video: {titulo}</span>
+    </button>
+    <p class="yt-loading absolute inset-0 hidden place-items-center text-center text-mist">Cargando video...</p>
+  </div>
+) : (
+  <div class={`relative grid aspect-[9/16] place-items-center overflow-hidden rounded-[1.4rem] bg-navy-soft p-6 text-center ${cls}`}>
+    <svg viewBox="0 0 200 200" class="absolute -right-16 -top-16 h-56 w-56" aria-hidden="true">
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#98C72B" stroke-width="8" opacity=".55" />
+      <circle cx="100" cy="100" r="58" fill="none" stroke="#fff" stroke-width="1.5" opacity=".25" />
+    </svg>
+    <p class="relative text-lg font-semibold text-white">Este video llega pronto.</p>
+  </div>
+)}
+
+<script>
+  import { track } from '../scripts/track';
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.yt-btn');
+    if (!btn) return;
+    const box = btn.closest<HTMLElement>('[data-yt]')!;
+    const id = box.dataset.yt!;
+    const loading = box.querySelector<HTMLElement>('.yt-loading')!;
+    loading.style.display = 'grid';
+    btn.remove();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+    f.title = 'Video de la serie Con Economía Vos Podés';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.className = 'absolute inset-0 h-full w-full border-0';
+    f.addEventListener('load', () => loading.remove());
+    box.appendChild(f);
+    box.dispatchEvent(new CustomEvent('video-play', { bubbles: true }));
+    track('video_play', { sector: box.dataset.sector || 'institucional' });
+  });
+</script>

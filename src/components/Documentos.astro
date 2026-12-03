@@ -1,0 +1,43 @@
+---
+const docs = [
+  'Título de bachiller',
+  'Cédula de identidad',
+  'Certificado de nacimiento',
+  'Fotografías',
+  'Lo que te indique Admisión FCEE al inscribirte',
+  'Fólder amarillo con acople metálico, con tus apellidos y nombres completos escritos al frente',
+];
+---
+<div data-docs>
+  <p class="mb-3 text-sm font-semibold text-slate" aria-live="polite" data-docs-count>0 de {docs.length} listos</p>
+  <ul class="flex flex-col gap-2">
+    {docs.map((d, i) => (
+      <li>
+        <label class="doc flex min-h-14 cursor-pointer items-start gap-4 rounded-2xl bg-white p-4 ring-1 ring-navy/10 transition-colors has-[:checked]:bg-[#eef6e1] has-[:checked]:ring-green/40">
+          <input type="checkbox" class="peer sr-only" data-doc={i} />
+          <span class="doc-box mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-lg border-2 border-navy/35 bg-white text-white transition-colors peer-checked:border-green peer-checked:bg-green peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-green">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <span class="text-[1.05rem] leading-snug text-navy peer-checked:text-green-deep">{d}</span>
+        </label>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  const KEY = 'eco-docs-v1';
+  document.querySelectorAll<HTMLElement>('[data-docs]').forEach((root) => {
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('[data-doc]')];
+    const count = root.querySelector<HTMLElement>('[data-docs-count]')!;
+    let saved: number[] = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
+    const upd = () => {
+      const on = boxes.filter((b) => b.checked).map((b) => Number(b.dataset.doc));
+      count.textContent = on.length === boxes.length ? '¡Todo listo!' : `${on.length} de ${boxes.length} listos`;
+      try { localStorage.setItem(KEY, JSON.stringify(on)); } catch {}
+    };
+    boxes.forEach((b) => { b.checked = saved.includes(Number(b.dataset.doc)); b.addEventListener('change', upd); });
+    upd();
+  });
+</script>

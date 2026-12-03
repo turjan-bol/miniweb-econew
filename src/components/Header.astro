@@ -1,0 +1,124 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { NAV, contacto, waCarrera, MENSAJES, FIN_AVISO_WEBINAR, type Pagina } from '../lib/site';
+
+interface Props { pagina: Pagina; }
+const { pagina } = Astro.props;
+const grupo = contacto.grupo_admision;
+---
+<div id="franja" data-fin={FIN_AVISO_WEBINAR} class="on-dark bg-lime text-navy">
+  <div class="wrap flex min-h-11 items-center justify-center py-2 text-center text-[0.9rem] leading-snug font-medium">
+    <p data-franja="webinar">
+      Webinar Admite <strong class="font-bold">Rumbo al CUP 1-2027</strong> · jueves 11 de diciembre, 17:00, virtual ·
+      <a href={grupo} target="_blank" rel="noopener" class="font-bold underline decoration-2 underline-offset-2" data-ev="grupo_click" data-origen={pagina}>Únete al grupo</a>
+    </p>
+    <p data-franja="cup" hidden>
+      <strong class="font-bold">CUP 1-2027:</strong> fecha por confirmar ·
+      <a href={grupo} target="_blank" rel="noopener" class="font-bold underline decoration-2 underline-offset-2" data-ev="grupo_click" data-origen={pagina}>Únete al grupo de Admisión FCEE</a> para enterarte primero
+    </p>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var f = document.getElementById('franja');
+    if (!f) return;
+    var pasado = Date.now() >= new Date(f.getAttribute('data-fin')).getTime();
+    f.querySelector('[data-franja="webinar"]').hidden = pasado;
+    f.querySelector('[data-franja="cup"]').hidden = !pasado;
+  })();
+</script>
+
+<header class="on-dark sticky top-0 z-40 bg-navy/95 text-white backdrop-blur-md supports-[backdrop-filter]:bg-navy/85" data-header>
+  <div class="wrap flex h-[4.25rem] items-center justify-between gap-3">
+    <a href="/" class="flex min-h-11 items-center rounded-lg" aria-label="Carrera de Economía, inicio">
+      <Logo tone="dark" />
+    </a>
+
+    <nav class="hidden lg:block" aria-label="Principal">
+      <ul class="flex items-center gap-1">
+        {NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={pagina === item.key ? 'page' : undefined}
+              class="relative flex min-h-11 items-center rounded-full px-3.5 text-[0.98rem] font-medium text-mist transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-3.5 aria-[current=page]:after:bottom-1.5 aria-[current=page]:after:h-[3px] aria-[current=page]:after:rounded-full aria-[current=page]:after:bg-lime"
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={waCarrera(MENSAJES[pagina])}
+        target="_blank" rel="noopener"
+        class="btn btn-lime !min-h-11 !px-4 !py-2 !text-[0.95rem]"
+        data-ev="whatsapp_click" data-origen={pagina} data-destino="carrera"
+      >
+        <Icon name="whatsapp" class="!h-[1.1rem] !w-[1.1rem]" />
+        Escríbenos
+      </a>
+      <button
+        type="button"
+        class="grid h-11 w-11 place-items-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden"
+        aria-expanded="false" aria-controls="menu-movil" data-menu-toggle
+      >
+        <span class="sr-only" data-menu-label>Abrir menú</span>
+        <Icon name="menu" class="h-6 w-6" data-icon-open />
+        <Icon name="close" class="hidden h-6 w-6" data-icon-close />
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-movil" class="menu-movil h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain bg-navy lg:hidden" data-menu hidden>
+    <nav class="wrap pb-6 pt-2" aria-label="Principal, móvil">
+      <ul class="flex flex-col">
+        {NAV.map((item, i) => (
+          <li style={`--i:${i}`}>
+            <a
+              href={item.href}
+              aria-current={pagina === item.key ? 'page' : undefined}
+              class="flex min-h-14 items-center justify-between border-b border-white/12 text-[1.6rem] font-bold tracking-tight text-white aria-[current=page]:text-lime"
+            >
+              {item.label}
+              <Icon name="arrow" class="h-5 w-5 text-lime" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href={contacto.grupo_admision} target="_blank" rel="noopener" class="btn btn-ghost-dark mt-6 w-full" data-ev="grupo_click" data-origen={pagina}>
+        <Icon name="users" />
+        Únete al grupo de Admisión FCEE
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .menu-movil:not([hidden]) li {
+    animation: menu-in 420ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--i) * 35ms);
+  }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-8px); }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      menu.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('[data-menu-label]')!.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+      btn.querySelector('[data-icon-open]')!.classList.toggle('hidden', open);
+      btn.querySelector('[data-icon-close]')!.classList.toggle('hidden', !open);
+    };
+    btn.addEventListener('click', () => set(menu.hidden));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (m) => m.matches && set(false));
+  }
+</script>

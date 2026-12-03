@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Rings from '../components/Rings.astro';
+import Icon from '../components/Icon.astro';
+import Modelo from '../components/Modelo.astro';
+import Test from '../components/Test.astro';
+import { waCarrera, MENSAJES } from '../lib/site';
+
+const guia: [string, string][] = [
+  ['¿Qué hacés aunque nadie te lo pida?', 'Lo que hacés por gusto dice más que tus notas. Si te pasás horas comparando precios, armando planes o discutiendo noticias, ahí hay una pista.'],
+  ['¿Cómo te imaginás un martes cualquiera dentro de 10 años?', 'No el día de la graduación: un martes. ¿En una oficina, en el campo, con clientes, frente a una computadora, viajando? Piensa en el día a día, no en el título.'],
+  ['¿Qué materias disfrutabas, aunque te costaran?', 'Que algo te cueste no significa que no sea para vos. Lo que importa es si te daba curiosidad entenderlo.'],
+  ['¿Querés un camino fijo o muchas puertas?', 'Algunas carreras llevan a un solo tipo de trabajo. Otras te dejan elegir sector cuando ya sabés más. Las dos opciones son válidas; conviene saber cuál preferís.'],
+  ['¿Hablaste con alguien que ya trabaja de eso?', 'Diez minutos con alguien que ya recorrió el camino valen más que cualquier folleto. Si querés preguntarle algo a alguien de Economía, escríbenos.'],
+];
+---
+<Base pagina="elegir" title="¿Todavía no sabés qué estudiar?" description="Cinco preguntas que ayudan a elegir carrera y un test de 2 minutos para ver si Economía encaja con tu forma de pensar.">
+  <!-- Encabezado -->
+  <section class="relative isolate overflow-hidden bg-paper">
+    <Rings tone="light" corner="br" size={18} class="-z-10" />
+    <div class="wrap grid items-end gap-4 pt-12 md:grid-cols-[1.2fr_0.8fr] md:pt-16">
+      <div class="pb-14 md:pb-24">
+        <h1 class="text-display font-extrabold text-navy">¿Todavía no sabés qué estudiar?</h1>
+        <p class="mt-6 max-w-[46ch] text-xl leading-relaxed text-slate">
+          Es normal. Elegir carrera a los 17 o 18 años es una de las decisiones más grandes que vas a tomar, y nadie te enseñó cómo. Acá van cinco preguntas que ayudan, y un test para ver si Economía encaja con tu forma de pensar.
+        </p>
+        <a href="#test" class="btn btn-navy mt-8">Ir directo al test <Icon name="arrow" class="rotate-90" /></a>
+      </div>
+      <div class="relative hidden h-[34rem] md:block">
+        <div class="absolute bottom-[-5rem] left-1/2 aspect-square w-[24rem] -translate-x-1/2 rounded-full bg-lime/30"></div>
+        <Modelo nombre="varinia" w800={438} alt="" sizes="19rem" class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Guía -->
+  <section class="bg-white py-20 md:py-28">
+    <div class="wrap">
+      <ol class="guia flex flex-col">
+        {guia.map(([q, a], i) => (
+          <li class="grid gap-3 border-t border-navy/12 py-8 md:grid-cols-[5rem_1fr_1fr] md:gap-8 md:py-10" data-reveal>
+            <span class="text-[2.6rem] font-extrabold leading-none text-green" aria-hidden="true">{i + 1}</span>
+            <h2 class="text-[1.6rem] font-extrabold leading-[1.1] tracking-tight text-navy sm:text-[2rem]">{q}</h2>
+            <p class="text-lg leading-relaxed text-slate md:pt-1">
+              {i === 4 ? (
+                <>Diez minutos con alguien que ya recorrió el camino valen más que cualquier folleto. Si querés preguntarle algo a alguien de Economía, <a class="prose-link" href={waCarrera(MENSAJES.elegir)} target="_blank" rel="noopener" data-ev="whatsapp_click" data-origen="elegir" data-destino="carrera">escríbenos</a>.</>
+              ) : a}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-4 max-w-[52ch] border-t border-navy/12 pt-8 text-xl font-medium leading-relaxed text-navy md:ml-[7rem]" data-reveal>
+        Si después de esto Economía te genera curiosidad, haz el test. Si no, también está bien: lo importante es que elijas con información.
+      </p>
+    </div>
+  </section>
+
+  <!-- Test -->
+  <section id="test" class="on-dark relative overflow-hidden bg-navy py-16 text-white md:py-24">
+    <Rings corner="br" size={24} class="opacity-40" />
+    <div class="wrap relative max-w-4xl">
+      <h2 class="text-h2 font-extrabold">¿Es Economía <span class="text-lime">para vos?</span></h2>
+      <div class="mt-6"><Test /></div>
+    </div>
+  </section>
+</Base>

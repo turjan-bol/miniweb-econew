@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import Rings from '../components/Rings.astro';
+import Icon from '../components/Icon.astro';
+import Modelo from '../components/Modelo.astro';
+import AvisoCup from '../components/AvisoCup.astro';
+import OpcionesDemo from '../components/OpcionesDemo.astro';
+import Documentos from '../components/Documentos.astro';
+import { contacto, waCarrera, waAdmision, MENSAJES } from '../lib/site';
+
+const vias = [
+  {
+    sigla: 'Directo', nombre: 'Ingreso directo',
+    quien: 'si estás entre los 10 mejores promedios de tu promoción, en colegio fiscal, particular o de convenio.',
+    como: 'entrás sin examen a la carrera que elijas.',
+    extraLabel: null, extra: 'Si es tu caso, Economía te espera sin examen.',
+  },
+  {
+    sigla: 'CUP', nombre: 'Curso Preuniversitario',
+    quien: 'para quien quiere prepararse antes de entrar.',
+    como: 'clases presenciales con docentes de la facultad, donde nivelás Matemáticas, Lenguaje y Realidad Social. Al aprobar, entrás a la carrera que te corresponda según tu nota y tus opciones.',
+    extraLabel: 'Consejo:', extra: 'toma en serio Matemáticas. Es la base de tu primer año.',
+  },
+  {
+    sigla: 'PSA', nombre: 'Prueba de Suficiencia Académica',
+    quien: 'para quien se siente preparado para rendir directamente.',
+    como: 'un examen que evalúa aptitudes cuantitativas, lingüísticas e históricas.',
+    extraLabel: 'Consejo:', extra: 'consulta en el grupo de Admisión si esta gestión se habilita y cuándo.',
+  },
+];
+
+const pasos: [string, string][] = [
+  ['Únete al grupo de Admisión FCEE.', 'Ahí salen las fechas, los requisitos y los avisos oficiales.'],
+  ['Preinscribite cuando se habilite.', 'En el formulario marcás tu vía de ingreso y tus dos opciones de carrera.'],
+  ['Prepara tus documentos.', 'Lista abajo.'],
+  ['Entrega tu documentación', 'en la fecha y el lugar que indique Admisión.'],
+  ['Rinde o cursa.', 'CUP o PSA, según elegiste.'],
+  ['Revisa tus resultados', 'y sigue las indicaciones para inscribirte en la carrera.'],
+];
+---
+<Base pagina="ingreso" title="Cómo entrar" description="CUP, PSA o ingreso directo: cómo entrar a la Carrera de Economía de la UAGRM, paso a paso, y por qué tu segunda opción también cuenta.">
+  <!-- Encabezado -->
+  <section class="on-dark relative isolate overflow-hidden bg-navy text-white">
+    <Rings corner="br" size={18} class="-z-10 opacity-60 md:hidden" />
+    <div class="wrap grid items-end gap-4 pt-12 md:grid-cols-[1.2fr_0.8fr] md:pt-16">
+      <div class="pb-12 md:pb-20">
+        <h1 class="text-display font-extrabold">Cómo entrar a <span class="text-lime">Economía.</span></h1>
+        <p class="mt-6 max-w-[40ch] text-xl leading-relaxed text-mist">Hay tres caminos. Te explicamos cada uno, y lo que nadie te cuenta sobre la primera y la segunda opción.</p>
+        <div class="mt-8 max-w-xl"><AvisoCup pagina="ingreso" /></div>
+      </div>
+      <div class="relative hidden h-[32rem] md:block">
+        <div class="absolute bottom-[-6rem] left-1/2 aspect-square w-[26rem] -translate-x-1/2 rounded-full border-[14px] border-lime/90"></div>
+        <Modelo nombre="modelo-5296" w800={528} alt="" sizes="20rem" class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Las tres vías -->
+  <section class="bg-paper py-20 md:py-28">
+    <div class="wrap">
+      <h2 class="text-h2 font-extrabold text-navy" data-reveal>Elige tu camino.</h2>
+      <div class="mt-10 grid gap-4 lg:grid-cols-3">
+        {vias.map((v, i) => (
+          <article
+            data-reveal style={`--d:${i * 80}ms`}
+            class={`relative flex flex-col overflow-hidden rounded-[1.8rem] p-7 sm:p-8 ${i === 0 ? 'on-dark bg-green text-white' : 'bg-white text-navy ring-1 ring-navy/8'}`}
+          >
+            <p class={`text-[3.2rem] font-extrabold leading-none tracking-tight ${i === 0 ? 'text-lime-soft' : 'text-navy'}`}>{v.sigla}</p>
+            <h3 class="mt-2 text-xl font-bold">{v.nombre}</h3>
+            <dl class={`mt-6 flex flex-col gap-4 text-[1.05rem] leading-relaxed ${i === 0 ? 'text-white/90' : 'text-slate'}`}>
+              <div><dt class={`font-semibold ${i === 0 ? 'text-white' : 'text-navy'}`}>Para quién</dt><dd>{v.quien.charAt(0).toUpperCase() + v.quien.slice(1)}</dd></div>
+              <div><dt class={`font-semibold ${i === 0 ? 'text-white' : 'text-navy'}`}>Cómo es</dt><dd>{v.como.charAt(0).toUpperCase() + v.como.slice(1)}</dd></div>
+            </dl>
+            <p class={`mt-auto pt-6 text-[1.05rem] font-semibold leading-snug ${i === 0 ? 'text-lime-soft' : 'text-green'}`}>
+              {v.extraLabel ? `${v.extraLabel.replace(':', '')}: ${v.extra.charAt(0).toUpperCase() + v.extra.slice(1)}` : v.extra}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Primera y segunda opción -->
+  <section class="bg-white py-20 md:py-28" id="opciones">
+    <div class="wrap grid gap-12 md:grid-cols-2 md:items-center md:gap-16">
+      <div>
+        <h2 class="text-h2 font-extrabold text-navy" data-reveal>Tu segunda opción <span class="whitespace-nowrap">también cuenta.</span></h2>
+        <p class="mt-6 max-w-[44ch] text-lg leading-relaxed text-slate" data-reveal>En el CUP y en la PSA elegís dos carreras de la facultad: una como primera opción y otra como segunda.</p>
+        <p class="mt-8 max-w-[44ch] rounded-[1.4rem] bg-lime p-6 text-[1.1rem] font-medium leading-relaxed text-navy" data-reveal>
+          Si Economía es tu primera opción, genial. Y si tenés otra carrera en mente, marca Economía como segunda: es asegurarte un lugar en la única carrera de la FCEE acreditada en el MERCOSUR.
+        </p>
+      </div>
+      <OpcionesDemo />
+    </div>
+  </section>
+
+  <!-- Paso a paso -->
+  <section class="on-dark relative overflow-hidden bg-navy py-20 text-white md:py-28" id="pasos">
+    <Rings corner="br" size={22} class="opacity-50" />
+    <div class="wrap relative">
+      <h2 class="text-h2 font-extrabold" data-reveal>Qué hacer <span class="text-lime">desde hoy.</span></h2>
+      <ol class="mt-10 grid gap-x-10 gap-y-2 md:grid-cols-2">
+        {pasos.map(([t, d], i) => (
+          <li class="flex gap-5 border-t border-white/12 py-5" data-reveal style={`--d:${(i % 2) * 80}ms`}>
+            <span class="w-10 flex-none text-[2.2rem] font-extrabold leading-none text-lime tabular-nums" aria-hidden="true">{i + 1}</span>
+            <p class="pt-1 text-lg leading-snug text-mist"><strong class="font-bold text-white">{t}</strong> {d}</p>
+          </li>
+        ))}
+      </ol>
+      <a href={contacto.grupo_admision} target="_blank" rel="noopener" class="btn btn-lime mt-8" data-ev="grupo_click" data-origen="ingreso"><Icon name="users" />Únete al grupo de Admisión</a>
+    </div>
+  </section>
+
+  <!-- Documentos -->
+  <section class="bg-paper py-20 md:py-28" id="documentos">
+    <div class="wrap grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+      <div>
+        <h2 class="text-h2 font-extrabold text-navy" data-reveal>Lo que vas a necesitar.</h2>
+        <p class="mt-6 flex max-w-[40ch] gap-3 rounded-[1.4rem] bg-white p-5 text-[1.05rem] leading-relaxed text-navy ring-2 ring-gold" data-reveal>
+          <span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-gold font-extrabold text-navy" aria-hidden="true">!</span>
+          <span>No se aceptan carpetas incompletas ni sin rotular. Confirma la lista completa en el grupo de Admisión antes de entregar.</span>
+        </p>
+      </div>
+      <Documentos />
+    </div>
+  </section>
+
+  <!-- ¿A quién le pregunto? -->
+  <section class="bg-white py-20 md:py-28">
+    <div class="wrap">
+      <h2 class="text-h2 max-w-[16ch] font-extrabold text-navy" data-reveal>Dos números, dos tipos de duda.</h2>
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        <div class="flex flex-col rounded-[1.8rem] bg-paper p-7 sm:p-8" data-reveal>
+          <p class="text-sm font-semibold text-slate">Si tu duda es sobre...</p>
+          <p class="mt-1 text-xl font-bold leading-snug text-navy">Fechas, inscripción, documentos, CUP o PSA</p>
+          <p class="mt-5 text-slate">Escribe a</p>
+          <p class="text-2xl font-extrabold text-navy">Admisión FCEE · <span class="whitespace-nowrap">WhatsApp {contacto.whatsapp_admision_visible}</span></p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={waAdmision()} target="_blank" rel="noopener" class="btn btn-navy" data-ev="whatsapp_click" data-origen="ingreso" data-destino="admision"><Icon name="whatsapp" />Escríbele a Admisión</a>
+            <a href={contacto.grupo_admision} target="_blank" rel="noopener" class="btn btn-ghost" data-ev="grupo_click" data-origen="ingreso"><Icon name="users" />Únete al grupo de Admisión</a>
+          </div>
+        </div>
+        <div class="on-dark flex flex-col rounded-[1.8rem] bg-navy p-7 text-white sm:p-8" data-reveal style="--d:80ms">
+          <p class="text-sm font-semibold text-mist">Si tu duda es sobre...</p>
+          <p class="mt-1 text-xl font-bold leading-snug">La carrera de Economía: qué se estudia, dónde trabajás, cómo es</p>
+          <p class="mt-5 text-mist">Escribe a</p>
+          <p class="text-2xl font-extrabold">Carrera de Economía · <span class="whitespace-nowrap">WhatsApp {contacto.whatsapp_carrera_visible}</span></p>
+          <div class="mt-6">
+            <a href={waCarrera(MENSAJES.ingreso)} target="_blank" rel="noopener" class="btn btn-lime" data-ev="whatsapp_click" data-origen="ingreso" data-destino="carrera"><Icon name="whatsapp" />Escríbele a la carrera</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

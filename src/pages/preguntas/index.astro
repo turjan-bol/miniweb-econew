@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import Rings from '../../components/Rings.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/Faq.astro';
+import { PREGUNTAS, TEMAS, GLOSARIO, MOSTRAR_BECAS } from '../../lib/preguntas';
+import { waCarrera, MENSAJES } from '../../lib/site';
+---
+<Base pagina="preguntas" title="Preguntas" description="Las dudas que más escuchan de los bachilleres: la carrera, tu futuro, el ingreso y la vida en la U. Con glosario universitario.">
+  <!-- Encabezado -->
+  <section class="on-dark relative isolate overflow-hidden bg-navy text-white">
+    <Rings corner="br" size={16} class="-z-10 opacity-60" />
+    <div class="wrap pb-12 pt-14 md:pb-16 md:pt-20">
+      <h1 class="text-display font-extrabold">Pregunta <span class="text-lime">sin miedo.</span></h1>
+      <p class="mt-6 max-w-[42ch] text-xl leading-relaxed text-mist">
+        Estas son las dudas que más escuchamos. Si la tuya no está, <a href={waCarrera(MENSAJES.preguntas)} target="_blank" rel="noopener" class="font-semibold text-lime underline" data-ev="whatsapp_click" data-origen="preguntas" data-destino="carrera">escríbenos</a>.
+      </p>
+      <div class="relative mt-8 max-w-2xl">
+        <label for="buscar" class="sr-only">Buscar una pregunta</label>
+        <Icon name="search" class="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-navy" />
+        <input
+          id="buscar" type="search" autocomplete="off" enterkeyhint="search"
+          placeholder="Busca tu duda: CUP, materias, trabajo..."
+          class="h-15 w-full rounded-full bg-white pl-13 pr-5 text-base text-navy shadow-[0_20px_40px_-24px_rgb(0_0_0/0.6)] outline-none placeholder:text-slate focus:ring-4 focus:ring-lime"
+          data-buscar
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="bg-white pb-20 pt-6 md:pb-28" data-faq-root>
+    <div class="sticky top-[4.25rem] z-30 -mt-px border-b border-navy/8 bg-white/95 backdrop-blur-md">
+      <div class="wrap overflow-x-auto py-3 [scrollbar-width:none]">
+        <div class="flex w-max gap-2" role="group" aria-label="Filtrar por tema">
+          <button type="button" class="chip" data-filtro="todas" aria-pressed="true">Todas</button>
+          {TEMAS.map((t) => <button type="button" class="chip" data-filtro={t.id} aria-pressed="false">{t.label}</button>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap mt-6">
+      <p class="sr-only" aria-live="polite" data-resultados></p>
+      {TEMAS.map((t) => (
+        <div class="tema mt-10 first:mt-4 md:grid md:grid-cols-[14rem_1fr] md:gap-12" data-tema-bloque={t.id}>
+          <h2 class="mb-2 text-2xl font-extrabold tracking-tight text-navy md:sticky md:top-40 md:self-start">{t.label}</h2>
+          <Faq items={PREGUNTAS.filter((p) => p.tema === t.id)} preguntar pagina="preguntas" />
+        </div>
+      ))}
+      <div class="mt-12 hidden rounded-[1.8rem] bg-paper p-8 text-center" data-vacio>
+        <p class="text-xl font-bold text-navy">No encontramos esa duda.</p>
+        <a href={waCarrera(MENSAJES.preguntas)} target="_blank" rel="noopener" class="btn btn-navy mt-5" data-ev="whatsapp_click" data-origen="preguntas-busqueda" data-destino="carrera"><Icon name="whatsapp" />Pregúntalo por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Glosario -->
+  <section class="bg-paper py-20 md:py-28" id="glosario">
+    <div class="wrap">
+      <h2 class="text-h2 max-w-[16ch] font-extrabold text-navy" data-reveal>Palabras que vas a escuchar desde el primer día.</h2>
+      <dl class="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        {GLOSARIO.map(([w, d]) => (
+          <div class="border-t border-navy/15 py-5">
+            <dt class="text-xl font-extrabold text-navy">{w}</dt>
+            <dd class="mt-1 leading-relaxed text-slate">{d}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  {MOSTRAR_BECAS && (
+    <section class="bg-white py-20">
+      <div class="wrap">
+        <h2 class="text-h2 font-extrabold text-navy">No estás solo.</h2>
+        <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-slate">La universidad cuenta con becas de estudio, de investigación, de alimentación en el comedor universitario y becas trabajo, además del seguro médico estudiantil. Los requisitos y convocatorias cambian cada gestión: consúltalos al entrar.</p>
+      </div>
+    </section>
+  )}
+
+  <!-- Familias -->
+  <section class="bg-white py-16">
+    <div class="wrap">
+      <a href="/preguntas/familias" class="group flex items-center justify-between gap-6 rounded-[1.8rem] bg-paper p-6 ring-1 ring-navy/8 transition-colors hover:bg-paper-deep sm:p-8">
+        <span>
+          <span class="block text-2xl font-extrabold tracking-tight text-navy">Para madres, padres y tutores.</span>
+          <span class="mt-1 block text-slate">Elegir carrera es una decisión de familia.</span>
+        </span>
+        <span class="grid h-12 w-12 flex-none place-items-center rounded-full bg-navy text-lime transition-transform group-hover:translate-x-1"><Icon name="arrow" class="h-5 w-5" /></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="on-dark relative overflow-hidden bg-navy py-20 text-white">
+    <Rings corner="bl" size={20} class="opacity-50" />
+    <div class="wrap relative flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
+      <h2 class="text-h2 max-w-[12ch] font-extrabold">¿No encontraste tu pregunta?</h2>
+      <a href={waCarrera(MENSAJES.preguntas)} target="_blank" rel="noopener" class="btn btn-lime" data-ev="whatsapp_click" data-origen="preguntas" data-destino="carrera"><Icon name="whatsapp" />Pregúntalo por WhatsApp</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .chip {
+    min-height: 2.75rem; padding: 0 1.15rem; border-radius: 999px; font-weight: 600; white-space: nowrap;
+    color: var(--color-navy); background: var(--color-paper); transition: background-color 200ms, color 200ms;
+  }
+  .chip:hover { background: var(--color-paper-deep); }
+  .chip[aria-pressed='true'] { background: var(--color-navy); color: #fff; }
+  .h-15 { height: 3.75rem; }
+  .pl-13 { padding-left: 3.25rem; }
+  mark { background: rgb(152 199 43 / 0.45); color: inherit; border-radius: 3px; }
+</style>
+
+<script>
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const root = document.querySelector<HTMLElement>('[data-faq-root]')!;
+  const input = document.querySelector<HTMLInputElement>('[data-buscar]')!;
+  const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+  const items = [...root.querySelectorAll<HTMLDetailsElement>('.faq-item')];
+  const bloques = [...root.querySelectorAll<HTMLElement>('[data-tema-bloque]')];
+  const vacio = root.querySelector<HTMLElement>('[data-vacio]')!;
+  const live = root.querySelector<HTMLElement>('[data-resultados]')!;
+  let filtro = 'todas';
+  let t: number | undefined;
+
+  const apply = () => {
+    const q = norm(input.value.trim());
+    const words = q.split(/\s+/).filter(Boolean);
+    let n = 0;
+    items.forEach((it) => {
+      const okTema = filtro === 'todas' || it.dataset.tema === filtro;
+      const txt = norm(it.dataset.texto || '');
+      const okQ = words.every((w) => txt.includes(w));
+      const show = okTema && okQ;
+      it.hidden = !show;
+      if (show) n++;
+      if (q && show) it.open = true;
+    });
+    bloques.forEach((b) => (b.hidden = ![...b.querySelectorAll<HTMLElement>('.faq-item')].some((i) => !i.hidden)));
+    vacio.classList.toggle('hidden', n > 0);
+    clearTimeout(t);
+    t = window.setTimeout(() => (live.textContent = `${n} ${n === 1 ? 'pregunta' : 'preguntas'}`), 400);
+  };
+
+  input.addEventListener('input', () => {
+    if (!input.value) items.forEach((i) => (i.open = false));
+    apply();
+  });
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      filtro = c.dataset.filtro!;
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+      apply();
+    }),
+  );
+  // Abrir la pregunta enlazada con #p-id
+  const h = location.hash;
+  if (h.startsWith('#p-')) { const d = document.querySelector<HTMLDetailsElement>(h); if (d) d.open = true; }
+</script>

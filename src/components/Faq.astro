@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { waCarrera, type Pagina } from '../lib/site';
+import type { Pregunta } from '../lib/preguntas';
+interface Props { items: Pregunta[]; preguntar?: boolean; pagina: Pagina; }
+const { items, preguntar = false, pagina } = Astro.props;
+---
+<div class="faq divide-y divide-navy/12 border-y border-navy/12">
+  {items.map((p) => (
+    <details class="faq-item group" id={`p-${p.id}`} data-tema={p.tema} data-texto={`${p.q} ${p.a.replace(/<[^>]+>/g, '')}`}>
+      <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-[1.15rem] font-semibold leading-snug text-navy sm:text-xl [&::-webkit-details-marker]:hidden">
+        <span>{p.q}</span>
+        <span class="grid h-10 w-10 flex-none place-items-center rounded-full bg-paper-deep text-navy transition-[transform,background-color] duration-300 ease-[var(--ease-out-expo)] group-open:rotate-180 group-open:bg-lime">
+          <Icon name="chevron" class="h-5 w-5" />
+        </span>
+      </summary>
+      <div class="faq-body pb-6 pr-2 sm:pr-14">
+        <p class="max-w-[62ch] text-[1.05rem] leading-relaxed text-slate" set:html={p.a} />
+        {preguntar && (
+          <a
+            href={waCarrera(`Hola, leí la pregunta "${p.q}" en la página y tengo una consulta.`)}
+            target="_blank" rel="noopener"
+            class="link-arrow mt-3"
+            data-ev="whatsapp_click" data-origen={pagina} data-destino="carrera"
+          >
+            <Icon name="whatsapp" /><span>Pregúntalo por WhatsApp</span>
+          </a>
+        )}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-item[open] .faq-body { animation: faq-open 380ms var(--ease-out-expo); }
+    @keyframes faq-open { from { opacity: 0; transform: translateY(-6px); } }
+  }
+</style>

@@ -1,0 +1,217 @@
+---
+/**
+ * Test "¿Es Economía para vos?". Una pregunta por pantalla, avance al tocar, volver atrás.
+ * Gana el perfil con más puntos; empate: el primero en orden_desempate.
+ */
+import test from '../../data/test.json';
+import VideoShort from './VideoShort.astro';
+import Icon from './Icon.astro';
+import Modelo from './Modelo.astro';
+import { contacto, waCarrera } from '../lib/site';
+const ids = test.orden_desempate as (keyof typeof test.perfiles)[];
+const total = test.preguntas.length;
+---
+<div class="test relative" data-test data-total={total}>
+  <script type="application/json" data-test-data set:html={JSON.stringify({ orden: test.orden_desempate, preguntas: test.preguntas.map((p) => p.opciones.map((o) => o.perfil)) })} />
+
+  <!-- Intro -->
+  <div data-screen="intro" class="test-screen grid items-end gap-2 sm:grid-cols-[1.2fr_0.8fr]">
+    <div class="pb-6 sm:pb-16">
+      <p class="max-w-[40ch] text-xl leading-relaxed text-mist">8 preguntas, menos de 2 minutos. El test no decide por vos: te muestra en qué sector encajaría tu forma de pensar.</p>
+      <button type="button" class="btn btn-lime mt-8 min-w-48 !text-lg" data-start>Empezar <Icon name="arrow" /></button>
+    </div>
+    <div class="relative mx-auto -mb-16 h-[22rem] w-full max-w-[20rem] md:-mb-24 md:h-[28rem]" aria-hidden="true">
+      <div class="absolute bottom-[-4rem] left-1/2 aspect-square w-[17rem] -translate-x-1/2 rounded-full border-[12px] border-lime/90 md:w-[21rem]"></div>
+      <Modelo nombre="mateo-pena" w800={556} alt="" sizes="16rem" class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom" />
+    </div>
+  </div>
+
+  <!-- Preguntas -->
+  <div data-screen="preguntas" class="test-screen" hidden>
+    <div class="flex items-center gap-3">
+      <button type="button" class="grid h-11 w-11 flex-none place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 disabled:opacity-30" data-back aria-label="Volver a la pregunta anterior">
+        <Icon name="back" class="h-5 w-5" />
+      </button>
+      <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuemin="0" aria-valuemax={total} aria-valuenow="1" data-bar aria-label="Progreso del test">
+        <span class="block h-full w-0 rounded-full bg-lime transition-[width] duration-500 ease-[var(--ease-out-expo)]" data-bar-fill></span>
+      </div>
+      <p class="w-14 flex-none text-right font-semibold tabular-nums text-lime-soft" data-count>1 de {total}</p>
+    </div>
+
+    <div class="relative mt-8 min-h-[27rem]">
+      {test.preguntas.map((p, qi) => (
+        <fieldset class="q" data-q={qi} hidden>
+          <legend class="text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl">{p.texto}</legend>
+          <div class="mt-7 flex flex-col gap-3">
+            {p.opciones.map((o, oi) => (
+              <button type="button" class="opt group flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl bg-white/8 px-5 py-4 text-left text-[1.08rem] font-medium leading-snug text-white ring-1 ring-white/15 transition-[background-color,transform,box-shadow] duration-200 hover:bg-white/14 active:scale-[0.98]" data-opt={oi}>
+                <span>{o.texto}</span>
+                <span class="opt-dot grid h-7 w-7 flex-none place-items-center rounded-full ring-2 ring-white/40 transition-colors">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4 opacity-0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+    </div>
+  </div>
+
+  <!-- Resultados (uno por perfil; se muestra el ganador) -->
+  <div data-screen="resultado" class="test-screen" hidden tabindex="-1">
+    {ids.map((id) => {
+      const p = test.perfiles[id];
+      return (
+        <article class="res grid gap-8 md:grid-cols-[1.15fr_0.85fr] md:items-start" data-res={id} hidden>
+          <div>
+            <p class="font-semibold text-lime-soft">Tu perfil</p>
+            <h3 class="mt-2 text-[2.6rem] font-extrabold leading-[0.98] tracking-tight text-white sm:text-6xl" data-res-nombre>{p.nombre}</h3>
+            <p class="mt-3 inline-flex rounded-full bg-lime px-3 py-1 text-sm font-bold text-navy">{p.sector}</p>
+            <p class="mt-6 max-w-[46ch] text-lg leading-relaxed text-mist">{p.texto}</p>
+            <div class="mt-6 rounded-[1.4rem] bg-white/8 p-5 ring-1 ring-white/15">
+              <p class="font-semibold text-lime">Lo que decidirías</p>
+              <p class="mt-1 text-lg leading-snug text-white">{p.decidirias}</p>
+            </div>
+          </div>
+          <VideoShort id={p.video} titulo={`Con Economía Vos Podés · ${p.sector}`} sector={id} class="mx-auto w-full max-w-[14rem] md:max-w-[18rem] md:row-span-2" />
+          <div>
+            <p class="text-[1.3rem] font-bold leading-snug text-white">Hay economistas en los siete sectores, y en la carrera pasás por todos antes de elegir el tuyo.</p>
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <button type="button" class="btn btn-lime" data-share={id}><Icon name="share" />Compartir mi resultado</button>
+              <a href="/ingreso" class="btn btn-ghost-dark">Cómo entrar</a>
+              <a href={waCarrera(`Hola, hice el test y me salió ${p.nombre}. Quiero saber más.`)} target="_blank" rel="noopener" class="btn btn-ghost-dark" data-ev="whatsapp_click" data-origen="elegir-resultado" data-destino="carrera"><Icon name="whatsapp" />Escríbenos</a>
+            </div>
+            <button type="button" class="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-mist underline underline-offset-4 hover:text-white" data-restart>
+              <Icon name="repeat" class="h-4 w-4" />Repetir el test
+            </button>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .opt.is-picked { background: var(--color-lime); color: var(--color-navy); box-shadow: none; }
+  .opt.is-picked .opt-dot { background: var(--color-navy); color: var(--color-lime); box-shadow: none; }
+  .opt.is-picked .opt-dot svg { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .q.is-enter { animation: q-in 480ms var(--ease-out-expo) both; }
+    .q.is-enter-back { animation: q-in-back 480ms var(--ease-out-expo) both; }
+    @keyframes q-in { from { opacity: 0; transform: translateX(36px); } }
+    @keyframes q-in-back { from { opacity: 0; transform: translateX(-36px); } }
+    .q.is-enter .opt { animation: q-in 520ms var(--ease-out-expo) both; }
+    .q.is-enter .opt:nth-child(2) { animation-delay: 40ms; }
+    .q.is-enter .opt:nth-child(3) { animation-delay: 80ms; }
+    .q.is-enter .opt:nth-child(4) { animation-delay: 120ms; }
+    .res:not([hidden]) > * { animation: res-in 800ms var(--ease-out-expo) both; }
+    .res:not([hidden]) > :nth-child(2) { animation-delay: 120ms; }
+    .res:not([hidden]) > :nth-child(3) { animation-delay: 220ms; }
+    @keyframes res-in { from { opacity: 0; transform: translateY(24px) scale(0.98); filter: blur(6px); } }
+  }
+</style>
+
+<script>
+  import { compartirResultado } from '../scripts/compartir';
+  import { track } from '../scripts/track';
+
+  document.querySelectorAll<HTMLElement>('[data-test]').forEach((root) => {
+    const data = JSON.parse(root.querySelector('[data-test-data]')!.textContent!) as { orden: string[]; preguntas: string[][] };
+    const total = data.preguntas.length;
+    const screens = Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-screen]')].map((s) => [s.dataset.screen, s]));
+    const qs = [...root.querySelectorAll<HTMLElement>('[data-q]')];
+    const fill = root.querySelector<HTMLElement>('[data-bar-fill]')!;
+    const bar = root.querySelector<HTMLElement>('[data-bar]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
+    let answers: (number | null)[] = Array(total).fill(null);
+    let cur = 0;
+    let busy = false;
+
+    const show = (name: string) => Object.entries(screens).forEach(([k, el]) => (el.hidden = k !== name));
+
+    const renderQ = (dir: 1 | -1) => {
+      qs.forEach((q, i) => {
+        q.hidden = i !== cur;
+        q.classList.remove('is-enter', 'is-enter-back');
+      });
+      const q = qs[cur];
+      void q.offsetWidth;
+      q.classList.add(dir === 1 ? 'is-enter' : 'is-enter-back');
+      q.querySelectorAll<HTMLElement>('[data-opt]').forEach((o) => {
+        const on = answers[cur] === Number(o.dataset.opt);
+        o.classList.toggle('is-picked', on);
+        o.setAttribute('aria-pressed', String(on));
+      });
+      fill.style.width = `${(cur / total) * 100}%`;
+      bar.setAttribute('aria-valuenow', String(cur + 1));
+      count.textContent = `${cur + 1} de ${total}`;
+      back.disabled = false;
+      q.querySelector<HTMLElement>('legend')!.setAttribute('tabindex', '-1');
+      q.querySelector<HTMLElement>('legend')!.focus({ preventScroll: true });
+    };
+
+    const resultado = () => {
+      const pts: Record<string, number> = {};
+      answers.forEach((a, i) => { if (a !== null) { const p = data.preguntas[i][a]; pts[p] = (pts[p] || 0) + 1; } });
+      let best = data.orden[0];
+      for (const id of data.orden) if ((pts[id] || 0) > (pts[best] || 0)) best = id;
+      return best;
+    };
+
+    const finish = () => {
+      const id = resultado();
+      fill.style.width = '100%';
+      root.querySelectorAll<HTMLElement>('[data-res]').forEach((r) => (r.hidden = r.dataset.res !== id));
+      show('resultado');
+      screens.resultado.focus({ preventScroll: true });
+      root.closest('section')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      track('test_completado', { perfil: id });
+    };
+
+    root.querySelector('[data-start]')!.addEventListener('click', () => {
+      answers = Array(total).fill(null);
+      cur = 0;
+      show('preguntas');
+      renderQ(1);
+      track('test_iniciado', {});
+    });
+
+    root.querySelectorAll<HTMLElement>('[data-opt]').forEach((o) =>
+      o.addEventListener('click', () => {
+        if (busy) return;
+        busy = true;
+        answers[cur] = Number(o.dataset.opt);
+        qs[cur].querySelectorAll('[data-opt]').forEach((x) => x.classList.toggle('is-picked', x === o));
+        fill.style.width = `${((cur + 1) / total) * 100}%`;
+        setTimeout(() => {
+          busy = false;
+          if (cur < total - 1) { cur++; renderQ(1); } else finish();
+        }, 280);
+      }),
+    );
+
+    back.addEventListener('click', () => {
+      if (cur === 0) { show('intro'); root.querySelector<HTMLElement>('[data-start]')!.focus(); return; }
+      cur--;
+      renderQ(-1);
+    });
+
+    root.querySelectorAll<HTMLElement>('[data-restart]').forEach((b) =>
+      b.addEventListener('click', () => { answers = Array(total).fill(null); cur = 0; show('preguntas'); renderQ(1); track('test_iniciado', { repetido: 'si' }); }),
+    );
+
+    root.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        const art = b.closest<HTMLElement>('[data-res]')!;
+        const nombre = art.querySelector('[data-res-nombre]')!.textContent!.trim();
+        const sector = art.querySelector('.rounded-full.bg-lime')?.textContent?.trim() ?? '';
+        b.disabled = true;
+        try {
+          const how = await compartirResultado(nombre, sector);
+          track('test_compartido', { perfil: b.dataset.share!, via: how });
+        } finally { b.disabled = false; }
+      }),
+    );
+  });
+</script>
