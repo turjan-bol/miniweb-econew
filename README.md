@@ -24,7 +24,7 @@ node scripts/og-image.cjs   # regenera public/og.png y favicons (requiere Playwr
 | Preguntas frecuentes y glosario | `src/lib/preguntas.ts` |
 | Mostrar la sección de becas | `MOSTRAR_BECAS` en `src/lib/preguntas.ts` |
 | Mensajes precargados de WhatsApp por página | `MENSAJES` en `src/lib/site.ts` |
-| Logo definitivo | `src/components/Logo.astro` (`USE_FILE = true`) + archivos en `public/brand/` |
+| Logo | `public/brand/sello-economia-*.webp` y `src/components/Logo.astro` |
 | Colores, tipografía, botones | `src/styles/global.css` |
 
 La franja de aviso cambia sola de "Webinar" a "CUP 1-2027: fecha por confirmar" cuando pasa `webinar.fin_aviso` (se evalúa en el navegador, no hace falta volver a publicar).

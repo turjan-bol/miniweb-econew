@@ -4,16 +4,16 @@ Nada de esta lista bloquea la publicación: cada punto tiene un comportamiento p
 
 | Pendiente | Por defecto mientras tanto | Cómo se activa |
 | --- | --- | --- |
-| Archivos del logo de la carrera (SVG o PNG) | Marca provisoria dibujada en código (anillo lima + "Economía · FCEE · UAGRM"), también en favicon e imagen OG | Copiar `logo-economia.svg` y `logo-economia-blanco.svg` en `public/brand/`, poner `USE_FILE = true` en `src/components/Logo.astro` y regenerar OG con `node scripts/og-image.cjs` |
 | Fecha oficial del CUP 1-2027 | "fecha por confirmar" | Completar `cup.fecha` en `data/contacto.json` |
 | Fotos o videos de egresados | Tarjetas solo con texto e iniciales | Completar `foto` o `video` en `data/egresados.json` y mostrarlos en `src/components/Historias.astro` (todavía no los lee) |
 | Videos de los sectores financiero y público | "Este video llega pronto." | Completar el ID de YouTube en `data/sectores.json` y `data/test.json` |
 | Becas y apoyo estudiantil (datos por confirmar) | Sección oculta | Confirmar con la carrera y mostrar la sección en `/preguntas` |
 | Fotos de Rafaela y Carla Belén (pesan más de 10 MB en Drive) | No se usan | Agregarlas en `public/img/modelos/` |
-| Dominio definitivo | Dominio de Vercel | Configurar dominio en Vercel y actualizar `site` en `astro.config.mjs` (lo usan la URL canónica y la imagen OG) |
+| Logo vectorial (SVG) | Sello en PNG/WebP en `public/brand/`, con el nombre en texto al lado | Reemplazar los archivos `sello-economia-*.webp` si llega el logo renovado (v3.4) |
+| Dominio definitivo | admisiones-economia.vercel.app | Configurar dominio en Vercel y actualizar `site` en `astro.config.mjs` (lo usan la URL canónica y la imagen OG) |
 | Vercel Web Analytics | El código ya envía los eventos | Activar Analytics en el panel del proyecto en Vercel |
 
-## Textos de interfaz agregados en el borrador (revisar)
+## Textos de interfaz agregados en el borrador (aprobados el 3/12)
 
 No están en `contenido/`; son microcopia necesaria para que las interacciones funcionen:
 
