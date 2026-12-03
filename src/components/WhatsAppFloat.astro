@@ -24,4 +24,19 @@ const { pagina } = Astro.props;
   .wa-float:active { transform: scale(0.94); }
   .wa-float:focus-visible { outline: 3px solid var(--color-navy); outline-offset: 3px; border-radius: 999px; }
   @keyframes wa-in { from { transform: scale(0.4); opacity: 0; } }
+  /* Se aparta mientras hay botones interactivos debajo (por ejemplo, los pasos de primera y segunda opción) */
+  .wa-float.is-away { opacity: 0; transform: translateY(1.5rem) scale(0.8); pointer-events: none; transition: opacity 200ms, transform 250ms; }
 </style>
+
+<script>
+  const fab = document.querySelector<HTMLElement>('.wa-float');
+  const zonas = document.querySelectorAll('[data-sin-flotante]');
+  if (fab && zonas.length && matchMedia('(max-width: 767px)').matches) {
+    const visibles = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? visibles.add(en.target) : visibles.delete(en.target)));
+      fab.classList.toggle('is-away', visibles.size > 0);
+    }, { rootMargin: '0px 0px -0px 0px', threshold: 0 });
+    zonas.forEach((z) => io.observe(z));
+  }
+</script>

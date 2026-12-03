@@ -2,7 +2,7 @@
  * Genera la imagen vertical 1080x1920 del resultado del test para historias
  * y la comparte (o la descarga si el navegador no permite compartir archivos).
  */
-const NAVY = '#193251', LIME = '#98C72B', WHITE = '#FFFFFF', MIST = '#D9E2EC';
+const NAVY = '#193251', LIME = '#A1C945', WHITE = '#FFFFFF', MIST = '#D9E2EC';
 
 function loadImg(src: string) {
   return new Promise<HTMLImageElement>((res, rej) => {

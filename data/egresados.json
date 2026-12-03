@@ -4,7 +4,6 @@
   "egresados": [
     { "nombre": "Diego Martínez", "cargo": "Fundador de Mia Café", "sector": "emprendimiento", "texto": "A los 22 años transformó la cafetería familiar, que atravesaba una crisis, en Mia Café, y llevó café orgánico de Samaipata a todo Bolivia.", "video": null, "foto": null },
     { "nombre": "Delma Peña", "cargo": "Emprendedora pecuaria y docente", "sector": "agropecuario", "texto": "Levantó su propio emprendimiento pecuario, se formó en Colombia e Israel, y hoy también forma economistas en la UAGRM.", "video": null, "foto": null },
-    { "nombre": "Sebastián Méndez", "cargo": "Encargado Departamental del INE Santa Cruz", "sector": "publico", "texto": "Empezó como encuestador. A los 27 años ya dirigía la oficina departamental del instituto.", "video": null, "foto": null },
     { "nombre": "Jorge Akamine", "cargo": "Director ejecutivo del INE", "sector": "publico", "texto": "Del censo a la dirección del Instituto Nacional de Estadística: una carrera entera construida sobre datos.", "video": null, "foto": null }
   ]
 }

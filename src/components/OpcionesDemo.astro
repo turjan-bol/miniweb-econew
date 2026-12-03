@@ -10,7 +10,7 @@ const pasos = [
 ];
 ---
 <div class="op rounded-[1.8rem] bg-white p-5 shadow-[0_30px_60px_-36px_rgb(25_50_81/0.6)] ring-1 ring-navy/8 sm:p-8" data-op data-step="1">
-  <div class="grid grid-cols-2 gap-3 sm:gap-5" aria-hidden="true">
+  <div class="op-scene grid cursor-pointer grid-cols-2 gap-3 sm:gap-5" aria-hidden="true" data-next>
     {[1, 2].map((n) => (
       <div class={`op-col op-col-${n} relative flex flex-col items-center rounded-[1.3rem] bg-paper px-3 pb-4 pt-4`}>
         <p class="text-center text-sm font-semibold text-slate">{n === 1 ? 'Primera opción' : 'Segunda opción'}</p>
@@ -29,13 +29,13 @@ const pasos = [
     ))}
   </div>
 
-  <ol class="mt-6 flex flex-col gap-2" role="tablist" aria-label="Cómo funcionan las dos opciones">
+  <ol class="mt-6 flex flex-col gap-2" data-sin-flotante role="tablist" aria-label="Cómo funcionan las dos opciones">
     {pasos.map((t, i) => (
       <li class="contents">
         <button
           type="button" role="tab" data-go={i + 1}
           aria-selected={i === 0 ? 'true' : 'false'}
-          class="op-tab flex min-h-14 items-start gap-3 rounded-2xl p-3 text-left transition-colors aria-selected:bg-navy aria-selected:text-white"
+          class="op-tab flex min-h-14 items-start gap-3 rounded-2xl p-3 pr-4 text-left transition-colors aria-selected:bg-navy aria-selected:text-white"
         >
           <span class="grid h-8 w-8 flex-none place-items-center rounded-full bg-paper-deep text-sm font-extrabold text-navy">{i + 1}</span>
           <span class="pt-0.5 text-[1.02rem] leading-snug">{t}</span>
@@ -46,6 +46,8 @@ const pasos = [
 </div>
 
 <style>
+  /* Sin zoom por doble toque en iOS: dos toques seguidos son dos pasos */
+  .op-tab, .op-scene { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .op-nota { height: 0%; transition: height 900ms var(--ease-out-expo), background-color 300ms; }
   .op-check { opacity: 0; transform: scale(0.4); transition: opacity 300ms, transform 500ms var(--ease-out-expo); }
   .op-col { transition: box-shadow 400ms, background-color 400ms; }
@@ -73,6 +75,8 @@ const pasos = [
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.go === String(n))));
     };
     tabs.forEach((t) => t.addEventListener('click', () => { auto = false; set(Number(t.dataset.go)); }));
+    // Tocar la escena también avanza (1 → 2 → 3 → 1)
+    root.querySelector('[data-next]')?.addEventListener('click', () => { auto = false; set((Number(root.dataset.step) % 3) + 1); });
     // Recorre los pasos sola una vez cuando entra en pantalla
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const io = new IntersectionObserver(([en]) => {

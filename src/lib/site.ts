@@ -39,7 +39,7 @@ export const NAV = [
   { href: '/preguntas', label: 'Preguntas', key: 'preguntas' },
 ] as const;
 
-/** Texto de la fecha del CUP: "fecha por confirmar" mientras cup.fecha sea null. */
+/** Texto de la fecha del CUP: null mientras cup.fecha sea null (se muestra contacto.cup.texto_sin_fecha). */
 export function cupFecha(): string | null {
   const f = contacto.cup.fecha as string | null;
   if (!f) return null;

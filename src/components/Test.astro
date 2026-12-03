@@ -1,6 +1,6 @@
 ---
 /**
- * Test "¿Es Economía para vos?". Una pregunta por pantalla, avance al tocar, volver atrás.
+ * Test "¿Economía es para vos?". Una pregunta por pantalla, avance al tocar, volver atrás.
  * Gana el perfil con más puntos; empate: el primero en orden_desempate.
  */
 import test from '../../data/test.json';
@@ -75,7 +75,7 @@ const total = test.preguntas.length;
           </div>
           <VideoShort id={p.video} titulo={`Con Economía Vos Podés · ${p.sector}`} sector={id} class="mx-auto w-full max-w-[14rem] md:max-w-[18rem] md:row-span-2" />
           <div>
-            <p class="text-[1.3rem] font-bold leading-snug text-white">Hay economistas en los siete sectores, y en la carrera pasás por todos antes de elegir el tuyo.</p>
+            <p class="text-[1.3rem] font-bold leading-snug text-white">Hay economistas en los siete sectores principales y en muchos más, y en la carrera pasás por todos antes de elegir el tuyo.</p>
             <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <button type="button" class="btn btn-lime" data-share={id}><Icon name="share" />Compartir mi resultado</button>
               <a href="/ingreso" class="btn btn-ghost-dark">Cómo entrar</a>

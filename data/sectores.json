@@ -1,7 +1,7 @@
 {
   "nota": "Orden fijo obligatorio. El sector público nunca abre una enumeración.",
   "sectores": [
-    { "id": "corporativo", "nombre": "Corporativo", "decides": "Decidís en qué invertir, qué producir y cómo crecer.", "donde": "Empresas grandes y medianas: planificación, finanzas, proyectos y estrategia.", "video": "iowlzJ_Kg6o" },
+    { "id": "corporativo", "nombre": "Corporativo", "decides": "Decidís el rumbo de una empresa: en qué invertir, cómo crecer y qué riesgos asumir.", "donde": "Cargos ejecutivos y gerenciales en empresas grandes y medianas: gerencia general, dirección financiera, planificación y estrategia. El camino natural hacia un MBA.", "video": "iowlzJ_Kg6o" },
     { "id": "emprendimiento", "nombre": "Emprendimiento", "decides": "Decidís si tu idea es negocio, cuánto arriesgar y cuándo crecer.", "donde": "Tu propia empresa, emprendimientos familiares, startups.", "video": "iX_DdWXcGdU" },
     { "id": "agropecuario", "nombre": "Agropecuario", "decides": "Decidís qué sembrar, cuándo vender y cómo financiar la campaña.", "donde": "Agroindustria, productores, ganadería, gremios del sector.", "video": "ec0PAVtnYls" },
     { "id": "marketing", "nombre": "Marketing", "decides": "Decidís a quién venderle, a qué precio y qué dicen los datos del cliente.", "donde": "Áreas comerciales, investigación de mercados, agencias.", "video": "zB7jbJX2JcQ" },

@@ -11,7 +11,7 @@
   --color-navy: #193251;
   --color-navy-deep: #10223a;
   --color-navy-soft: #24456c;
-  --color-lime: #98c72b;
+  --color-lime: #a1c945;
   --color-lime-soft: #c9e38a;
   --color-green: #006b3f;
   --color-green-deep: #00512f;
@@ -84,7 +84,7 @@
   }
   .btn:active { transform: scale(0.97); }
   .btn svg { width: 1.25rem; height: 1.25rem; flex: none; }
-  .btn-lime { background: var(--color-lime); color: var(--color-navy); box-shadow: 0 10px 24px -12px rgb(152 199 43 / 0.7); }
+  .btn-lime { background: var(--color-lime); color: var(--color-navy); box-shadow: 0 10px 24px -12px rgb(161 201 69 / 0.7); }
   .btn-lime:hover { background: #a7d43a; }
   .btn-navy { background: var(--color-navy); color: #fff; box-shadow: 0 12px 26px -14px rgb(25 50 81 / 0.8); }
   .btn-navy:hover { background: var(--color-navy-soft); }
@@ -104,7 +104,7 @@
   .link-arrow span { text-decoration: underline; text-decoration-color: rgb(0 107 63 / 0.3); text-underline-offset: 0.25em; }
   .link-arrow:hover span { text-decoration-color: currentColor; }
   .on-dark .link-arrow { color: var(--color-lime); }
-  .on-dark .link-arrow span { text-decoration-color: rgb(152 199 43 / 0.4); }
+  .on-dark .link-arrow span { text-decoration-color: rgb(161 201 69 / 0.4); }
 
   .prose-link { color: var(--color-green); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(0 107 63 / 0.35); }
   .prose-link:hover { text-decoration-color: currentColor; }
@@ -127,4 +127,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Resaltado de frase sobre fondo claro: verde con trazo lima detrás */
+.resalte {
+  color: var(--color-green);
+  background: linear-gradient(transparent 60%, rgb(161 201 69 / 0.5) 60% 90%, transparent 90%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }

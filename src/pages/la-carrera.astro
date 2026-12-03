@@ -7,9 +7,9 @@ import Malla from '../components/Malla.astro';
 import { waCarrera, MENSAJES } from '../lib/site';
 
 const camino: [string, string][] = [
-  ['Técnico Medio al vencer 4to semestre.', 'Un título formal a los dos años de carrera.'],
+  ['Técnico Medio en Estadística Descriptiva.', 'Lo obtenés al vencer 4to semestre: un título formal a los dos años de carrera.'],
   ['Pasantías desde 4to semestre.', 'Práctica preprofesional en instituciones públicas y privadas con convenio.'],
-  ['Técnico Superior al vencer 6to semestre.', 'Un segundo título, a los tres años.'],
+  ['Técnico Superior en Estadística Económica.', 'Lo obtenés al vencer 6to semestre: un segundo título, a los tres años.'],
   ['Ekos desde 6to semestre.', 'Consultoría económica real para empresas de Santa Cruz, con asesoramiento de docentes de la carrera.'],
 ];
 const titulacion: [string, string][] = [
@@ -96,9 +96,9 @@ const titulacion: [string, string][] = [
   <section class="relative overflow-hidden bg-paper py-20 md:py-28">
     <div class="wrap grid gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
       <div>
-        <h2 class="text-h2 font-extrabold text-navy" data-reveal>Te lo decimos claro.</h2>
-        <p class="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink" data-reveal>Economía pide números. En el primer año llevás Cálculo, Álgebra y Matemática Financiera, y más adelante Estadística, Muestreo y Econometría. Son las herramientas con las que vas a decidir.</p>
-        <p class="mt-4 max-w-[54ch] text-lg leading-relaxed text-ink" data-reveal>Si hoy la matemática te cuesta, no es una puerta cerrada. Es lo que vas a entrenar, y el CUP te nivela antes de empezar.</p>
+        <h2 class="text-h2 font-extrabold text-navy" data-reveal>Formación que va <span class="resalte">más allá del aula.</span></h2>
+        <p class="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink" data-reveal>Además de las materias de la malla, en la carrera tenés acceso a programas de formación extracurricular y complementaria en uso de software e Inteligencia Artificial aplicada.</p>
+        <p class="mt-4 max-w-[54ch] text-lg leading-relaxed text-ink" data-reveal>Son las herramientas que el mercado ya pide, y las aprendés mientras estudiás, no después.</p>
         <div class="mt-10 rounded-[1.8rem] bg-white p-7 ring-1 ring-navy/8 sm:p-8" data-reveal>
           <h3 class="text-xl font-bold text-navy">Para titularte vas a necesitar, además de aprobar las materias:</h3>
           <ul class="mt-5 flex flex-col gap-4">
@@ -109,7 +109,7 @@ const titulacion: [string, string][] = [
             ))}
           </ul>
         </div>
-        <p class="mt-8 text-2xl font-bold leading-snug text-navy" data-reveal>Es exigente, y por eso vale: salís sabiendo usar las herramientas que el mercado pide.</p>
+        <p class="mt-8 text-2xl font-bold leading-snug text-navy" data-reveal>Salís preparado para trabajar con datos desde el primer día.</p>
       </div>
       <div class="relative hidden md:block">
         <div class="sticky top-28 h-[34rem]">
@@ -121,7 +121,7 @@ const titulacion: [string, string][] = [
   </section>
 
   <!-- Cómo te titulás -->
-  <section class="bg-white py-20 md:py-28">
+  <section id="titulacion" class="scroll-mt-24 bg-white py-20 md:py-28">
     <div class="wrap">
       <h2 class="text-h2 max-w-[14ch] font-extrabold text-navy" data-reveal>Seis formas de llegar a la licenciatura.</h2>
       <ol class="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">

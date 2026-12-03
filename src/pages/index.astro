@@ -13,7 +13,7 @@ import { RAPIDAS } from '../lib/preguntas';
 const pasos = [
   { t: 'Leés la realidad.', d: 'Precios, ventas, cosechas, empleo, tipo de cambio. Aprendés a encontrar lo que dicen los datos.' },
   { t: 'Encontrás qué conviene.', d: 'Con modelos y números comparás opciones antes de que alguien arriesgue su dinero.' },
-  { t: 'Decidís y lo defendés.', d: 'Una empresa invierte, un banco presta, un productor vende. Con tu análisis.' },
+  { t: 'Decidís con argumentos.', d: 'Una empresa invierte, un banco presta, un productor vende. Y detrás está tu análisis.' },
 ];
 ---
 <Base pagina="inicio">
@@ -57,7 +57,7 @@ const pasos = [
     <Rings tone="light" corner="tr" size={20} />
     <div class="wrap grid gap-12 md:grid-cols-[1fr_1fr] md:gap-16">
       <div class="md:sticky md:top-28 md:self-start">
-        <h2 class="text-h2 font-extrabold text-navy" data-reveal>Detrás de cada decisión, un economista.</h2>
+        <h2 class="text-h2 font-extrabold text-navy" data-reveal>Detrás de cada decisión, <span class="resalte">un economista.</span></h2>
         <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-slate" data-reveal style="--d:80ms">
           Cuando una empresa decide invertir, un productor decide qué sembrar o un país decide cómo usar su presupuesto, alguien tiene que mirar los números y decir qué conviene. Ese alguien estudió Economía.
         </p>
@@ -67,8 +67,9 @@ const pasos = [
         </div>
       </div>
 
+      <div>
       <div class="relative">
-      <span class="pasos-line absolute bottom-24 left-[2.95rem] top-10 w-[3px] rounded-full bg-navy/10 sm:left-[3.2rem]" aria-hidden="true">
+      <span class="pasos-line absolute bottom-16 left-[2.95rem] top-10 w-[3px] rounded-full bg-navy/10 sm:left-[3.2rem]" aria-hidden="true">
         <span class="pasos-fill block h-full w-full origin-top rounded-full bg-green"></span>
       </span>
       <ol class="pasos relative flex flex-col gap-5">
@@ -81,10 +82,9 @@ const pasos = [
             </div>
           </li>
         ))}
-        <li class="list-none pl-[4.25rem] pt-4" data-reveal>
-          <p class="text-[1.6rem] leading-tight text-navy sm:text-3xl"><span class="signature">Donde los datos se vuelven decisiones.</span></p>
-        </li>
       </ol>
+      </div>
+      <p class="pl-[4.25rem] pt-9 text-[1.6rem] leading-tight text-navy sm:text-3xl" data-reveal><span class="signature">Donde los datos se vuelven decisiones.</span></p>
       </div>
     </div>
   </section>
@@ -95,7 +95,7 @@ const pasos = [
     <div class="wrap relative">
       <h2 class="text-h2 max-w-[16ch] font-extrabold" data-reveal>Siete sectores. <span class="text-lime">Elige el tuyo.</span></h2>
       <p class="mt-5 max-w-[46ch] text-lg leading-relaxed text-mist" data-reveal style="--d:80ms">
-        Un economista no tiene un solo destino. Estos son los sectores donde trabajan quienes estudiaron con nosotros.
+        La Economía es la carrera madre de las Ciencias Económicas y Empresariales. Una carrera versátil, donde podés <span class="font-semibold text-white underline decoration-lime decoration-2 underline-offset-4">elegir tu propio destino</span>.
       </p>
     </div>
     <div class="relative mt-10">
@@ -111,7 +111,7 @@ const pasos = [
   {egresados.publicar && (
     <section class="bg-paper py-20 md:py-28">
       <div class="wrap">
-        <h2 class="text-h2 max-w-[14ch] font-extrabold text-navy" data-reveal>Formando profesionales desde 1970.</h2>
+        <h2 class="text-h2 max-w-[16ch] font-extrabold text-navy" data-reveal>Formando profesionales de valor desde 1970.</h2>
         <p class="mt-5 max-w-[46ch] text-lg text-slate" data-reveal style="--d:80ms">Lo que construyeron quienes ya eligieron Economía.</p>
         <div class="mt-10"><Historias /></div>
         <a href="/campo-laboral#historias" class="link-arrow mt-8 text-lg"><span>Más historias</span><Icon name="arrow" /></a>
@@ -127,8 +127,9 @@ const pasos = [
         <article class="on-dark relative flex flex-col overflow-hidden rounded-[1.8rem] bg-navy p-7 text-white sm:p-9 md:col-span-4 md:row-span-2" data-reveal>
           <Rings corner="tr" size={11} class="opacity-70" />
           <p class="relative text-[3.4rem] font-extrabold leading-none tracking-tight text-lime sm:text-7xl md:text-8xl">ARCU-SUR</p>
-          <h3 class="relative mt-6 text-h3 font-bold md:mt-auto">Acreditación MERCOSUR.</h3>
-          <p class="relative mt-3 max-w-[40ch] text-lg leading-relaxed text-mist">Somos la única carrera de la FCEE con acreditación ARCU-SUR. Tu título se reconoce en los países del bloque.</p>
+          <h3 class="relative mt-6 text-h3 font-bold md:mt-auto">Acreditación internacional del MERCOSUR.</h3>
+          <p class="relative mt-3 max-w-[42ch] text-lg leading-relaxed text-mist">Somos la única carrera de la FCEE con acreditación internacional ARCU-SUR: tu título se reconoce en los países del bloque.</p>
+          <p class="relative mt-6 text-2xl font-bold leading-tight sm:text-[1.7rem]"><span class="signature">Sé un profesional de talla internacional.</span></p>
         </article>
         <article class="rounded-[1.8rem] bg-lime p-7 text-navy md:col-span-2" data-reveal style="--d:80ms">
           <h3 class="text-h3 font-extrabold">Ekos, la empresa junior.</h3>
@@ -136,7 +137,7 @@ const pasos = [
         </article>
         <article class="rounded-[1.8rem] bg-paper p-7 text-navy ring-1 ring-navy/8 md:col-span-2" data-reveal style="--d:160ms">
           <h3 class="text-h3 font-extrabold">Dos títulos en el camino.</h3>
-          <p class="mt-3 leading-relaxed text-slate">Al vencer 4to semestre obtenés el de Técnico Medio, y al vencer 6to, el de Técnico Superior. Salís al mercado laboral antes de licenciarte.</p>
+          <p class="mt-3 leading-relaxed text-slate">Al vencer 4to semestre obtenés el de Técnico Medio en Estadística Descriptiva, y al vencer 6to, el de Técnico Superior en Estadística Económica. Son titulaciones intermedias, adicionales y gratuitas, que te abren puertas antes de terminar la carrera.</p>
         </article>
         <article class="relative grid overflow-hidden rounded-[1.8rem] bg-navy-deep md:col-span-6 md:grid-cols-2" data-reveal>
           <img
@@ -153,7 +154,7 @@ const pasos = [
         </article>
       </div>
       <div class="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-3xl leading-none text-navy sm:text-4xl"><span class="signature">Formando profesionales desde 1970.</span></p>
+        <p class="text-3xl leading-tight text-navy sm:text-4xl"><span class="signature">Formando profesionales de valor desde 1970.</span></p>
         <a href="/la-carrera" class="link-arrow text-lg"><span>Conoce la carrera</span><Icon name="arrow" /></a>
       </div>
     </div>
@@ -168,8 +169,8 @@ const pasos = [
         <ol class="mt-10 flex flex-col gap-6">
           {[
             ['Elige tu vía.', 'CUP, PSA o ingreso directo si estás entre los 10 mejores promedios de tu colegio.'],
-            ['Marca Economía.', 'Como primera opción, o como segunda.'],
-            ['Únete al grupo de Admisión FCEE.', 'Ahí salen las fechas oficiales y los requisitos.'],
+            ['Marca Economía (108-5).', 'Como primera opción, o como segunda.'],
+            ['Únete al grupo de Admisión FCEE.', 'Ahí se comparte toda la información oficial que necesitás.'],
           ].map(([t, d], i) => (
             <li class="flex gap-4" data-reveal style={`--d:${i * 80}ms`}>
               <span class="grid h-11 w-11 flex-none place-items-center rounded-full bg-navy text-lg font-extrabold text-lime" aria-hidden="true">{i + 1}</span>
@@ -242,7 +243,8 @@ const pasos = [
   .hero-back .l4 { visibility: hidden; }
   .hero-front { position: relative; z-index: 2; }
   .hero-front .l2 { color: var(--color-lime-soft); }
-  .hero-front .l3 { color: transparent; -webkit-text-stroke: 2.5px var(--color-lime); }
+  /* En móvil MEJOR va sólido por delante, con sombra para separarlo del pecho blanco de la modelo */
+  .hero-front .l3 { color: var(--color-lime); text-shadow: 0 4px 0 rgb(16 34 58 / 0.35), 0 10px 28px rgb(16 34 58 / 0.6); }
   .hero-front .l1, .hero-front .l4 { text-shadow: 0 2px 18px rgb(16 34 58 / 0.55); }
   :global(.hero-model) {
     position: absolute; z-index: 1; top: 0; left: 35vw;
@@ -254,22 +256,34 @@ const pasos = [
   }
   .hero-copy { z-index: 2; margin-top: 5vw; }
 
-  /* Escritorio: título a la izquierda, la modelo cruza "JOR", la bajada y los botones a su derecha */
+  /*
+   * Escritorio: "Economía," arriba de la bajada a la izquierda; "MEJOR" con la modelo al medio,
+   * "tu" a su izquierda y "opción." a su derecha. Todo medido en --k para que no se desarme.
+   * --gx es donde empieza "MEJOR": el sobrante de ancho se reparte a ambos lados del grupo.
+   */
   @media (min-width: 768px) {
-    .hero { --k: clamp(0.62rem, min(1.25vw, 1.55svh), 1rem); }
+    .hero { --k: clamp(0.55rem, min(calc((min(100vw, 72rem) - 4rem) / 81), 1.55svh), 1rem); }
+    .hero-stage { --gx: calc(var(--k) * 31 + (100% - var(--k) * 81) / 2); padding: 0; min-height: 0; height: calc(var(--k) * 46); }
     .hero-eyebrow { padding-top: 2.25rem; }
-    .hero-stage { padding: calc(var(--k) * 5.5) 0 0; min-height: 0; height: calc(var(--k) * 46); }
-    .hero-title .l1 { font-size: calc(var(--k) * 5.2); }
-    .hero-title .l2 { font-size: calc(var(--k) * 3.2); }
-    .hero-title .l3 { font-size: calc(var(--k) * 13.5); }
-    .hero-title .l4 { font-size: calc(var(--k) * 5.2); }
-    .hero-front .l3 { -webkit-text-stroke-width: 3px; }
-    :global(.hero-model) { top: 0; left: calc(var(--k) * 20); height: calc(var(--k) * 46); }
+    .hero-title { position: absolute; inset: 0; display: block; }
+    .hero-title > * { position: absolute; inset: 0; }
+    .hero-title span { position: absolute; white-space: nowrap; margin: 0; }
+    .hero-title .l1 { left: 0; top: calc(var(--k) * 10.6); font-size: calc(var(--k) * 5.6); }
+    .hero-title .l2 { left: calc(var(--gx) + var(--k) * 0.6); top: calc(var(--k) * 11.2); font-size: calc(var(--k) * 5); }
+    .hero-title .l3 { left: var(--gx); top: calc(var(--k) * 16); font-size: calc(var(--k) * 13.5); margin-left: 0; }
+    .hero-title .l4 { left: calc(var(--gx) + var(--k) * 32.5); top: calc(var(--k) * 27.4); font-size: calc(var(--k) * 4.8); }
+    .hero-front .l3 { color: transparent; -webkit-text-stroke: 3px var(--color-lime); text-shadow: none; }
+    :global(.hero-model) { top: 0; left: calc(var(--gx) + var(--k) * 5.5); height: calc(var(--k) * 46); }
     .hero-fade { display: none; }
-    .hero-copy {
-      position: absolute; right: 0; bottom: calc(var(--k) * 6); margin: 0;
-      width: min(24rem, calc(100% - var(--k) * 50));
-    }
+    .hero-copy { position: absolute; left: 0; top: calc(var(--k) * 19.5); margin: 0; width: calc(var(--k) * 27); }
+  }
+
+  /* Tableta: no cabe la bajada al costado; baja debajo de la modelo, que se funde con el fondo */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hero-stage { height: auto; padding: calc(var(--k) * 46) 0 3.5rem; }
+    .hero-fade { display: block; left: -2rem; right: -2rem; top: calc(var(--k) * 34); background: linear-gradient(to bottom, rgb(25 50 81 / 0), #193251 calc(var(--k) * 12)); }
+    .hero-copy { position: relative; top: auto; width: auto; margin-top: -1rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+    .hero-copy > div { margin-top: 0; }
   }
 
   /* Momento de entrada: texto en cascada, la modelo sube desde el borde */

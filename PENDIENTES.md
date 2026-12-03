@@ -24,3 +24,7 @@ No están en `contenido/`; son microcopia necesaria para que las interacciones f
 - Animación de opciones: etiquetas "Primera opción", "Segunda opción", "cupo", "tu nota".
 - Texto al compartir el resultado: "Me salió [perfil]. Haz el test en [dominio]".
 - Botón "Ver todas las preguntas" en Inicio y tarjeta "Para madres, padres y tutores" en Preguntas.
+
+## Ajustes del 3/12 (segunda ronda)
+
+Los textos cambiados a pedido (portada, sectores, preguntas, elegir, la carrera, cómo entrar) están en el código y en `data/`. Los archivos de `contenido/*.md` conservan la versión anterior como referencia y no se actualizaron.

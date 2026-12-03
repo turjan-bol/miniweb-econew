@@ -4,6 +4,7 @@
  * Hitos en 4, 6 y 9. Al tocar una materia se resaltan sus prerrequisitos.
  */
 import malla from '../../data/malla.json';
+import Icon from './Icon.astro';
 const nombre = Object.fromEntries(malla.semestres.flatMap((s) => s.materias.map((m) => [m.sigla, m.nombre])));
 const ord = (n: number) => `${n}${n === 1 || n === 3 ? 'ro' : n === 2 ? 'do' : n === 7 || n === 10 ? 'mo' : n === 8 ? 'vo' : n === 9 ? 'no' : 'to'}`;
 const hitoTitulo: Record<number, string> = { 4: 'Técnico Medio', 6: 'Técnico Superior', 9: 'Licenciatura' };
@@ -32,7 +33,12 @@ const hitoTitulo: Record<number, string> = { 4: 'Técnico Medio', 6: 'Técnico S
         </h3>
         <div id={`sem-${s.numero}`} class="sem-panel pl-[4.1rem] pr-1" hidden={s.numero !== 1}>
           {s.hito && (
-            <p class="mt-3 rounded-2xl bg-gold/20 p-4 text-[1.02rem] font-medium leading-snug text-navy ring-1 ring-gold">{s.hito}</p>
+            <div class="mt-3 rounded-2xl bg-gold/20 p-4 text-[1.02rem] font-medium leading-snug text-navy ring-1 ring-gold">
+              <p>{s.hito}</p>
+              {s.numero === 9 && (
+                <a href="/la-carrera#titulacion" class="btn btn-navy mt-4 !min-h-11 !px-5 !py-2.5 text-[0.98rem]">Conoce las modalidades <Icon name="arrow" /></a>
+              )}
+            </div>
           )}
           {s.materias.length > 0 && (
             <ul class="mt-3 flex flex-wrap gap-2 pb-2">

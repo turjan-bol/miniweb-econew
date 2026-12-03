@@ -7,11 +7,11 @@ const nombreSector = (id: string) => sectores.sectores.find((s) => s.id === id)?
 const dark = tone === 'dark';
 ---
 {egresados.publicar && (
-  <ul class="grid gap-4 sm:grid-cols-2">
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {egresados.egresados.map((e, i) => (
       <li
         data-reveal style={`--d:${i * 80}ms`}
-        class={`relative flex flex-col overflow-hidden rounded-[1.6rem] p-6 sm:p-7 ${dark ? 'bg-navy-soft text-white' : 'bg-white text-ink shadow-[0_18px_40px_-28px_rgb(25_50_81/0.55)] ring-1 ring-navy/8'}`}
+        class={`relative flex flex-col overflow-hidden rounded-[1.6rem] p-6 sm:p-7 ${egresados.egresados.length % 2 === 1 && i === egresados.egresados.length - 1 ? 'sm:col-span-2 lg:col-span-1 ' : ''}${dark ? 'bg-navy-soft text-white' : 'bg-white text-ink shadow-[0_18px_40px_-28px_rgb(25_50_81/0.55)] ring-1 ring-navy/8'}`}
       >
         <span class={`self-start rounded-full px-3 py-1 text-sm font-semibold ${dark ? 'bg-lime/15 text-lime-soft' : 'bg-lime/25 text-green-deep'}`}>{nombreSector(e.sector)}</span>
         <p class={`mt-5 text-[1.08rem] leading-relaxed ${dark ? 'text-mist' : 'text-slate'}`}>{e.texto}</p>

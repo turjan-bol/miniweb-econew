@@ -9,7 +9,7 @@ Identidad renovada de la Carrera de Economía, versión de trabajo 3.2. El logo 
 | Token | HEX | Uso |
 | --- | --- | --- |
 | `navy` | #193251 | Texto principal, fondos oscuros de marca, portada |
-| `lime` | #98C72B | Acento de identidad: botones principales sobre fondo oscuro, subrayados, anillos, estados activos. **Nunca texto sobre blanco** (contraste 1,99:1) |
+| `lime` | #A1C945 | Acento de identidad: botones principales sobre fondo oscuro, subrayados, anillos, estados activos. **Nunca texto sobre blanco** (contraste 1,99:1) |
 | `green` | #006B3F | Enlaces y acentos sobre fondo claro (contraste 6,61:1) |
 | `gold` | #ECB70A | Detalle puntual: hitos de la malla, badges. Nunca texto sobre blanco |
 | `ink` | #1D1D1B | Texto de cuerpo alternativo |

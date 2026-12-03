@@ -142,7 +142,7 @@
     },
     {
       "numero": 4,
-      "hito": "Al vencer este semestre obtenés el título de Técnico Medio y podés empezar tu pasantía preprofesional.",
+      "hito": "Al vencer este semestre obtenés el título de Técnico Medio en Estadística Descriptiva y podés empezar tu pasantía preprofesional.",
       "materias": [
         {
           "sigla": "MAT250",
@@ -241,7 +241,7 @@
     },
     {
       "numero": 6,
-      "hito": "Al vencer este semestre obtenés el título de Técnico Superior y podés sumarte a Ekos, la empresa junior de la carrera.",
+      "hito": "Al vencer este semestre obtenés el título de Técnico Superior en Estadística Económica y podés sumarte a Ekos, la empresa junior de la carrera.",
       "materias": [
         {
           "sigla": "ECO350",
