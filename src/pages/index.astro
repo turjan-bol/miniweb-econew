@@ -24,6 +24,15 @@ const pasos = [
     <div class="wrap">
       <p class="hero-in hero-eyebrow text-[0.95rem] font-medium text-lime-soft" style="--d:0ms">Carrera de Economía · FCEE · UAGRM</p>
       <div class="hero-stage relative">
+        <!-- Contorno de "MEJOR" sobre la silueta unida de cada letra (el trazo CSS dibuja cada pieza del glifo por separado) -->
+        <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+          <filter id="contorno-mejor" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="4.5" result="grueso" />
+            <feComposite in="grueso" in2="SourceAlpha" operator="out" result="anillo" />
+            <feFlood flood-color="#A1C945" />
+            <feComposite in2="anillo" operator="in" />
+          </filter>
+        </svg>
         <div class="hero-title grid">
           <p class="hero-in hero-back" aria-hidden="true" style="--d:80ms">
             <span class="l1">Economía,</span> <span class="l2">tu</span> <span class="l3">mejor</span> <span class="l4">opción.</span>
@@ -274,8 +283,8 @@ const pasos = [
     .hero-title .l4 { left: calc(var(--gx) + var(--k) * 32.5); top: calc(var(--k) * 27.4); font-size: calc(var(--k) * 4.8); }
     /* Contorno sobre la modelo: trazo más grueso y sombra que sigue al trazo (no al relleno) para que se lea la letra entera */
     .hero-front .l3 {
-      color: transparent; -webkit-text-stroke: calc(var(--k) * 0.32) var(--color-lime); text-shadow: none;
-      filter: drop-shadow(0 1px 1px rgb(16 34 58 / 0.85)) drop-shadow(0 3px 8px rgb(16 34 58 / 0.55));
+      color: var(--color-lime); text-shadow: none;
+      filter: url(#contorno-mejor) drop-shadow(0 0 1.5px rgb(16 34 58 / 0.9)) drop-shadow(0 2px 6px rgb(16 34 58 / 0.6));
       /* El contorno solo existe sobre la silueta de la modelo (su recorte hace de máscara): fuera de ella se ve la letra rellena */
       -webkit-mask: url('/img/modelos/modelo-1518-800.webp') no-repeat calc(var(--k) * 5.5) calc(var(--k) * -16) / auto calc(var(--k) * 46);
       mask: url('/img/modelos/modelo-1518-800.webp') no-repeat calc(var(--k) * 5.5) calc(var(--k) * -16) / auto calc(var(--k) * 46);
