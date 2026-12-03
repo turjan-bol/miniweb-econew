@@ -17,14 +17,14 @@ html,body{margin:0}
 .r1{position:absolute;right:-60px;bottom:-330px;width:640px;height:640px;border-radius:50%;border:34px solid #98C72B}
 .r2{position:absolute;right:20px;bottom:-250px;width:480px;height:480px;border-radius:50%;background:#24456C}
 .r3{position:absolute;left:-180px;top:-180px;width:360px;height:360px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
-img.m{position:absolute;right:120px;bottom:0;height:600px}
+img.m{position:absolute;right:90px;top:30px;height:760px}
 .sello{width:76px;height:76px}
 h1{position:absolute;left:72px;top:140px;margin:0;color:#fff;font-weight:800;font-size:104px;line-height:.95;letter-spacing:-3px;width:620px}
 h1 span{color:#98C72B}
 .b{position:absolute;left:76px;bottom:64px;display:flex;align-items:center;gap:14px;color:#fff;font-weight:600;font-size:28px;line-height:1.1}
 .b small{display:block;color:#D9E2EC;font-size:18px;letter-spacing:1.5px}
 </style></head><body><div class="og"><div class="r3"></div><div class="r1"></div><div class="r2"></div>
-<img class="m" src="${url(path.join(root, 'public/img/modelos/paulina-1600.webp'))}">
+<img class="m" src="${url(path.join(root, 'public/img/modelos/modelo-1518-1600.webp'))}">
 <h1>Economía, <span>tu mejor opción.</span></h1>
 <div class="b"><img class="sello" src="${url(path.join(root, 'public/brand/sello-economia-160.webp'))}"><div>Carrera de Economía<small>FCEE · UAGRM</small></div></div>
 </div></body></html>`;

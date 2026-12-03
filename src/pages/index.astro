@@ -17,33 +17,37 @@ const pasos = [
 ];
 ---
 <Base pagina="inicio">
-  <!-- Bloque 1 · Portada -->
-  <section class="on-dark relative isolate overflow-hidden bg-navy text-white">
-    <Rings corner="tr" size={13} class="hero-ring -z-10 opacity-70 md:!h-[26rem] md:!w-[26rem]" />
-    <Rings corner="bl" size={22} class="-z-10 opacity-50" />
-    <div class="wrap grid items-end gap-2 pt-10 md:grid-cols-[1.08fr_0.92fr] md:gap-6 md:pt-16">
-      <div class="pb-2 md:pb-24">
-        <p class="hero-in text-[0.95rem] font-medium text-lime-soft" style="--d:0ms">Carrera de Economía · FCEE · UAGRM</p>
-        <h1 class="hero-in mt-4 text-display font-extrabold" style="--d:80ms">
-          Economía, <span class="text-lime">tu mejor opción.</span>
-        </h1>
-        <p class="hero-in mt-6 max-w-[34ch] text-[1.15rem] leading-relaxed text-mist sm:text-xl" style="--d:160ms">
-          Aprende a leer datos y a convertirlos en decisiones que mueven empresas, campos y mercados.
-        </p>
-        <div class="hero-in mt-8 flex flex-col gap-3 sm:flex-row" style="--d:240ms">
-          <a href="/elegir#test" class="btn btn-lime">¿Es para vos? Haz el test <Icon name="arrow" /></a>
-          <a href="/ingreso" class="btn btn-ghost-dark">Cómo entrar</a>
+  <!-- Bloque 1 · Portada: "MEJOR" se entrelaza con la modelo (relleno detrás, contorno delante) -->
+  <section class="hero on-dark relative isolate overflow-hidden bg-navy text-white">
+    <Rings corner="tr" size={15} class="-z-10 opacity-60 md:!h-[30rem] md:!w-[30rem]" />
+    <Rings corner="bl" size={18} class="-z-10 opacity-40" />
+    <div class="wrap">
+      <p class="hero-in hero-eyebrow text-[0.95rem] font-medium text-lime-soft" style="--d:0ms">Carrera de Economía · FCEE · UAGRM</p>
+      <div class="hero-stage relative">
+        <div class="hero-title grid">
+          <p class="hero-in hero-back" aria-hidden="true" style="--d:80ms">
+            <span class="l1">Economía,</span> <span class="l2">tu</span> <span class="l3">mejor</span> <span class="l4">opción.</span>
+          </p>
+          <h1 class="hero-in hero-front" style="--d:80ms">
+            <span class="l1">Economía,</span> <span class="l2">tu</span> <span class="l3">mejor</span> <span class="l4">opción.</span>
+          </h1>
         </div>
-      </div>
-      <div class="hero-figure relative mx-auto -mb-px h-[25rem] w-full max-w-[26rem] sm:h-[30rem] md:h-[38rem] md:max-w-none">
-        <div class="absolute bottom-[-18%] left-1/2 aspect-square w-[92%] -translate-x-1/2 rounded-full border-[14px] border-lime/90"></div>
-        <div class="absolute bottom-[-10%] left-1/2 aspect-square w-[72%] -translate-x-1/2 rounded-full bg-navy-soft"></div>
         <Modelo
-          nombre="paulina" w800={473} eager
-          alt="Estudiante de Economía sonriendo, con un archivador de la FCEE"
-          sizes="(min-width: 768px) 24rem, 15rem"
-          class="hero-model absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
+          nombre="modelo-1518" w800={483} eager
+          alt="Estudiante de Economía sonriendo, con su mochila al hombro"
+          sizes="(min-width: 768px) 28rem, 82vw"
+          class="hero-model"
         />
+        <div class="hero-fade" aria-hidden="true"></div>
+        <div class="hero-copy relative">
+          <p class="hero-in max-w-[34ch] text-[1.1rem] leading-relaxed text-mist sm:text-xl" style="--d:200ms">
+            Aprende a leer datos y a convertirlos en decisiones que mueven empresas, campos y mercados.
+          </p>
+          <div class="hero-in mt-7 flex flex-col gap-3 sm:flex-row md:flex-col md:items-start" style="--d:280ms">
+            <a href="/elegir#test" class="btn btn-lime">¿Es para vos? Haz el test <Icon name="arrow" /></a>
+            <a href="/ingreso" class="btn btn-ghost-dark">Cómo entrar</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -185,7 +189,7 @@ const pasos = [
         </div>
       </div>
       <div class="relative mx-auto hidden h-[36rem] w-full md:block">
-        <Modelo nombre="modelo-1518" w800={483} alt="" sizes="22rem" class="absolute bottom-[-7rem] left-1/2 h-[calc(100%+7rem)] w-auto max-w-none -translate-x-1/2 object-contain object-bottom" />
+        <Modelo nombre="modelo-1517" w800={571} alt="" sizes="24rem" class="absolute bottom-[-7rem] left-1/2 h-[calc(100%+7rem)] w-auto max-w-none -translate-x-1/2 object-contain object-bottom" />
       </div>
     </div>
   </section>
@@ -219,14 +223,61 @@ const pasos = [
 </Base>
 
 <style>
-  /* Momento de entrada de la portada: texto en cascada, la modelo sube desde el borde */
+  /*
+   * Portada. Móvil: todo en vw para que "MEJOR" caiga siempre a la altura del pecho de la modelo.
+   * Capas: MEJOR relleno (detrás) < modelo < MEJOR en contorno y textos (delante).
+   * Ningún contenedor intermedio crea contexto de apilamiento; solo las hojas animan.
+   */
+  .hero-eyebrow { padding-top: 1.25rem; position: relative; z-index: 3; }
+  .hero-stage { padding-top: 26vw; padding-bottom: 2rem; min-height: 140vw; }
+  .hero-title > * { grid-area: 1 / 1; margin: 0; font-weight: 800; letter-spacing: -0.035em; }
+  .hero-title span { display: block; }
+  .hero-title .l1 { font-size: 12.5vw; line-height: 1; }
+  .hero-title .l2 { font-size: 8vw; line-height: 1; margin-top: 0.1em; }
+  .hero-title .l3 { font-size: 26vw; line-height: 0.82; text-transform: uppercase; letter-spacing: -0.045em; margin-left: -0.04em; }
+  .hero-title .l4 { font-size: 12.5vw; line-height: 1; }
+  .hero-back { position: relative; z-index: 0; }
+  .hero-back .l1, .hero-back .l2 { visibility: hidden; }
+  .hero-back .l3 { color: var(--color-lime); }
+  .hero-back .l4 { visibility: hidden; }
+  .hero-front { position: relative; z-index: 2; }
+  .hero-front .l2 { color: var(--color-lime-soft); }
+  .hero-front .l3 { color: transparent; -webkit-text-stroke: 2.5px var(--color-lime); }
+  .hero-front .l1, .hero-front .l4 { text-shadow: 0 2px 18px rgb(16 34 58 / 0.55); }
+  :global(.hero-model) {
+    position: absolute; z-index: 1; top: 0; left: 35vw;
+    height: 134vw; width: auto; max-width: none;
+  }
+  .hero-fade {
+    position: absolute; z-index: 1; left: -1.25rem; right: -1.25rem; top: 88vw; bottom: 0;
+    background: linear-gradient(to bottom, rgb(25 50 81 / 0), rgb(25 50 81 / 0.88) 20vw, #193251 40vw);
+  }
+  .hero-copy { z-index: 2; margin-top: 5vw; }
+
+  /* Escritorio: título a la izquierda, la modelo cruza "JOR", la bajada y los botones a su derecha */
+  @media (min-width: 768px) {
+    .hero { --k: clamp(0.62rem, min(1.25vw, 1.55svh), 1rem); }
+    .hero-eyebrow { padding-top: 2.25rem; }
+    .hero-stage { padding: calc(var(--k) * 5.5) 0 0; min-height: 0; height: calc(var(--k) * 46); }
+    .hero-title .l1 { font-size: calc(var(--k) * 5.2); }
+    .hero-title .l2 { font-size: calc(var(--k) * 3.2); }
+    .hero-title .l3 { font-size: calc(var(--k) * 13.5); }
+    .hero-title .l4 { font-size: calc(var(--k) * 5.2); }
+    .hero-front .l3 { -webkit-text-stroke-width: 3px; }
+    :global(.hero-model) { top: 0; left: calc(var(--k) * 20); height: calc(var(--k) * 46); }
+    .hero-fade { display: none; }
+    .hero-copy {
+      position: absolute; right: 0; bottom: calc(var(--k) * 6); margin: 0;
+      width: min(24rem, calc(100% - var(--k) * 50));
+    }
+  }
+
+  /* Momento de entrada: texto en cascada, la modelo sube desde el borde */
   @media (prefers-reduced-motion: no-preference) {
     .hero-in { animation: hero-in 900ms var(--ease-out-expo) both; animation-delay: var(--d); }
-    .hero-model { animation: hero-model 1200ms var(--ease-out-expo) 200ms both; }
-    .hero-figure > div:first-child { animation: ring-in 1400ms var(--ease-out-expo) 120ms both; }
+    :global(.hero-model) { animation: hero-model 1200ms var(--ease-out-expo) 150ms both; }
     @keyframes hero-in { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
-    @keyframes hero-model { from { opacity: 0; transform: translate(-50%, 14%); } }
-    @keyframes ring-in { from { opacity: 0; transform: translateX(-50%) scale(0.7) rotate(-30deg); } }
+    @keyframes hero-model { from { opacity: 0; transform: translateY(10%); } }
   }
 
   /* La línea de los pasos se llena al hacer scroll */
