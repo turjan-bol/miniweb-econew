@@ -24,6 +24,13 @@ const dark = tone === 'dark';
             <p class={`text-[0.95rem] ${dark ? 'text-mist' : 'text-slate'}`}>{e.cargo}</p>
           </div>
         </div>
+        {e.video && (
+          <a href={`https://www.youtube.com/watch?v=${e.video}`} target="_blank" rel="noopener" data-ev="video_play" data-origen={e.sector}
+            class={`mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-full px-4 py-2 text-[0.98rem] font-semibold transition-colors ${dark ? 'bg-lime text-navy hover:bg-lime-soft' : 'bg-navy text-white hover:bg-navy-soft'}`}>
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            Ver su entrevista<span class="sr-only"> con {e.nombre} (se abre en YouTube)</span>
+          </a>
+        )}
       </li>
     ))}
   </ul>

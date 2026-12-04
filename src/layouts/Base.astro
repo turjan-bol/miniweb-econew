@@ -67,6 +67,7 @@ const og = new URL('/og.png', Astro.site);
         if (origen) props.origen = origen;
         if (destino) props.destino = destino;
         if (ev === 'grupo_click') props.destino = 'grupo';
+        if (ev === 'video_play') { props.sector = origen || ''; delete props.origen; }
         track(ev!, props);
       });
 

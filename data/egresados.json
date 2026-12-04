@@ -2,8 +2,8 @@
   "publicar": true,
   "nota": "Uso de imagen y nombre autorizado por la carrera.",
   "egresados": [
-    { "nombre": "Diego Martínez", "cargo": "Fundador de Mia Café", "sector": "emprendimiento", "texto": "A los 22 años transformó la cafetería familiar, que atravesaba una crisis, en Mia Café, y llevó café orgánico de Samaipata a todo Bolivia.", "video": null, "foto": null },
-    { "nombre": "Delma Peña", "cargo": "Emprendedora pecuaria y docente", "sector": "agropecuario", "texto": "Levantó su propio emprendimiento pecuario, se formó en Colombia e Israel, y hoy también forma economistas en la UAGRM.", "video": null, "foto": null },
-    { "nombre": "Jorge Akamine", "cargo": "Director ejecutivo del INE", "sector": "publico", "texto": "Del censo a la dirección del Instituto Nacional de Estadística: una carrera entera construida sobre datos.", "video": null, "foto": null }
+    { "nombre": "Diego Martínez", "cargo": "Fundador de Mia Café", "sector": "emprendimiento", "texto": "A los 22 años transformó la cafetería familiar, que atravesaba una crisis, en Mia Café, y llevó café orgánico de Samaipata a todo Bolivia.", "video": "yFXWPgWCQyo", "foto": null },
+    { "nombre": "Delma Peña", "cargo": "Emprendedora pecuaria y docente", "sector": "agropecuario", "texto": "Levantó su propio emprendimiento pecuario, se formó en Colombia e Israel, y hoy también forma economistas en la UAGRM.", "video": "L_yYyGiR0BU", "foto": null },
+    { "nombre": "Jorge Akamine", "cargo": "Director ejecutivo del INE", "sector": "publico", "texto": "Del censo a la dirección del Instituto Nacional de Estadística: una carrera entera construida sobre datos.", "video": "le_nTibnznY", "foto": null }
   ]
 }

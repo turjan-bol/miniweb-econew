@@ -188,7 +188,7 @@ const pasos = [
           />
           <div class="on-dark p-7 text-white sm:p-9">
             <h3 class="text-h3 font-extrabold">Estudiar afuera.</h3>
-            <p class="mt-3 text-lg leading-relaxed text-mist">Con el programa MARCA podés vivir una temporada de estudio en universidades de los países del MERCOSUR.</p>
+            <p class="mt-3 text-lg leading-relaxed text-mist">Con el programa MARCA, desde que terminás 4to semestre, podés vivir un semestre de intercambio internacional en universidades de los países del MERCOSUR.</p>
           </div>
         </article>
       </div>
@@ -287,12 +287,13 @@ const pasos = [
   }
 
   @media (min-width: 768px) {
-    .hero-grid { grid-template-columns: 1.1fr 0.9fr; align-items: end; gap: 2rem; }
-    .hero-text { padding-bottom: 5.5rem; }
-    .hero-h1 { font-size: clamp(3rem, 5.6vw, 5.8rem); line-height: 0.95; margin-top: 1.25rem; text-shadow: none; }
+    /* El texto se centra contra la figura; la figura se achica en pantallas bajas (1366x768) para no dejar vacío arriba */
+    .hero-grid { grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 2rem; }
+    .hero-text { padding-bottom: 2.5rem; }
+    .hero-h1 { font-size: clamp(3rem, 5.4vw, 5.3rem); line-height: 0.95; margin-top: 1.25rem; text-shadow: none; }
     .hero-desk { display: block; }
     .hero-mob { display: none; }
-    .hero-fig { --c: min(31rem, 38vw); height: calc(var(--c) * 1.22); margin-right: 0; }
+    .hero-fig { --c: min(31rem, 38vw, calc((100svh - 15rem) / 1.22)); height: calc(var(--c) * 1.22); margin-right: 0; align-self: end; }
     .hero-circ { bottom: calc(var(--c) * -0.06); }
     :global(.hero-model) { height: calc(var(--c) * 1.16); -webkit-mask-image: none; mask-image: none; }
     .hero-sello { right: calc(var(--c) * -0.04); top: calc(var(--c) * 0.22); }
