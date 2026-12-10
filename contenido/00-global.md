@@ -20,7 +20,7 @@ En móvil el menú se abre con un botón de hamburguesa; el botón "Escríbenos"
 
 Hasta el 11 de diciembre de 2026, 18:00:
 
-> Webinar Admite **Rumbo al CUP 1-2027** · jueves 11 de diciembre, 17:00, virtual · [Únete al grupo]
+> Webinar Admite **Rumbo al CUP 1-2027** · viernes 11 de diciembre, 17:00, virtual · [Únete al grupo]
 
 Desde el 11 de diciembre, 18:00:
 
