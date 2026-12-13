@@ -46,7 +46,7 @@ const inscripcion: { t: string; d: string; enlaces: { href: string; label: strin
   },
   {
     t: 'Paga la matrícula del CUP.',
-    d: 'En las ventanillas de la FCEE, módulo 244, planta baja, o en línea en la caja de la UAGRM.',
+    d: `La matrícula cuesta ${cup.costo_matricula}. Puedes pagarla en las ventanillas de la FCEE, módulo 244, planta baja, o en línea en la caja de la UAGRM.`,
     enlaces: [
       { href: cup.mapa_pago, label: 'Ver en el mapa', externo: true },
       { href: cup.pago_en_linea, label: 'Pagar en línea', externo: true },
