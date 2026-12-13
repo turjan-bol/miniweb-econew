@@ -1,21 +1,25 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { NAV, contacto, waCarrera, MENSAJES, FIN_AVISO_WEBINAR, type Pagina } from '../lib/site';
+import { NAV, contacto, waCarrera, MENSAJES, FIN_AVISO_WEBINAR, FIN_INSCRIPCION_CUP, type Pagina } from '../lib/site';
 
 interface Props { pagina: Pagina; }
 const { pagina } = Astro.props;
 const grupo = contacto.grupo_admision;
 ---
-<div id="franja" data-fin={FIN_AVISO_WEBINAR} class="on-dark bg-lime text-navy">
+<div id="franja" data-fin={FIN_AVISO_WEBINAR} data-fin-cup={FIN_INSCRIPCION_CUP} class="on-dark bg-lime text-navy">
   <div class="wrap flex min-h-11 items-center justify-center py-2 text-center text-[0.9rem] leading-snug font-medium">
     <p data-franja="webinar">
       Webinar Admite <strong class="font-bold">Rumbo al CUP 1-2027</strong> · viernes 11 de diciembre, 17:00, virtual ·
       <a href={grupo} target="_blank" rel="noopener" class="font-bold underline decoration-2 underline-offset-2" data-ev="grupo_click" data-origen={pagina}>Únete al grupo</a>
     </p>
     <p data-franja="cup" hidden>
-      <strong class="font-bold">CUP 1-2027:</strong> muy pronto, la fecha oficial ·
-      <a href={grupo} target="_blank" rel="noopener" class="font-bold underline decoration-2 underline-offset-2" data-ev="grupo_click" data-origen={pagina}>Únete al grupo de Admisión FCEE</a> para enterarte primero
+      <strong class="font-bold">{contacto.cup.nombre}:</strong> inscripciones abiertas hasta el {contacto.cup.inscripcion_fin_texto} ·
+      <a href="/ingreso#inscripcion" class="font-bold underline decoration-2 underline-offset-2" data-ev="cup_pasos_click" data-origen={pagina}>Mira cómo inscribirte</a>
+    </p>
+    <p data-franja="cup-cerrado" hidden>
+      <strong class="font-bold">{contacto.cup.nombre}:</strong> las inscripciones cerraron el {contacto.cup.inscripcion_fin_texto} ·
+      <a href={grupo} target="_blank" rel="noopener" class="font-bold underline decoration-2 underline-offset-2" data-ev="grupo_click" data-origen={pagina}>Únete al grupo de Admisión FCEE</a> para los próximos avisos
     </p>
   </div>
 </div>
@@ -23,9 +27,11 @@ const grupo = contacto.grupo_admision;
   (function () {
     var f = document.getElementById('franja');
     if (!f) return;
-    var pasado = Date.now() >= new Date(f.getAttribute('data-fin')).getTime();
-    f.querySelector('[data-franja="webinar"]').hidden = pasado;
-    f.querySelector('[data-franja="cup"]').hidden = !pasado;
+    var ahora = Date.now();
+    var finWebinar = new Date(f.getAttribute('data-fin')).getTime();
+    var finCup = new Date(f.getAttribute('data-fin-cup')).getTime();
+    var estado = ahora < finWebinar ? 'webinar' : ahora <= finCup ? 'cup' : 'cup-cerrado';
+    f.querySelectorAll('[data-franja]').forEach(function (p) { p.hidden = p.getAttribute('data-franja') !== estado; });
   })();
 </script>
 
