@@ -7,6 +7,7 @@ import AvisoCup from '../components/AvisoCup.astro';
 import OpcionesDemo from '../components/OpcionesDemo.astro';
 import Documentos from '../components/Documentos.astro';
 import CupSello from '../components/CupSello.astro';
+import MapaUbicacion from '../components/MapaUbicacion.astro';
 import { contacto, waCarrera, waAdmision, MENSAJES } from '../lib/site';
 
 const cup = contacto.cup;
@@ -33,7 +34,7 @@ const inscripcion: { t: string; d: string; enlaces: { href: string; label: strin
     t: 'Paga la matrícula del CUP.',
     d: `La matrícula cuesta ${cup.costo_matricula}. Puedes pagarla en las ventanillas de la FCEE, módulo 244, planta baja, o en línea en la caja de la UAGRM.`,
     enlaces: [
-      { href: cup.mapa_pago, label: 'Ver en el mapa', externo: true },
+      { href: '#mapa-pago', label: 'Ver dónde queda', abrir: true },
       { href: cup.pago_en_linea, label: 'Pagar en línea', externo: true },
     ],
   },
@@ -46,7 +47,7 @@ const inscripcion: { t: string; d: string; enlaces: { href: string; label: strin
     t: 'Finaliza tu inscripción.',
     d: 'En el Campus Universitario, Pabellón 145, con tus documentos en original y dos copias, dentro de un fólder amarillo.',
     enlaces: [
-      { href: cup.mapa_inscripcion, label: 'Ver en el mapa', externo: true },
+      { href: '#mapa-inscripcion', label: 'Ver dónde queda', abrir: true },
       { href: '#documentos', label: 'Ver los documentos', abrir: true },
     ],
   },
@@ -192,6 +193,12 @@ const chevCls = 'ml-auto grid h-11 w-11 flex-none place-items-center rounded-ful
                   </div>
                 </li>
               </ol>
+
+              <h4 class="mt-12 text-2xl font-extrabold text-navy">Dónde queda cada lugar.</h4>
+              <div class="mt-6 grid gap-4 lg:grid-cols-2">
+                <MapaUbicacion id="mapa-pago" paso={3} titulo="Pago de la matrícula" detalle="Ventanillas de la FCEE, módulo 244, planta baja." coord={cup.coord_pago} enlace={cup.mapa_pago} />
+                <MapaUbicacion id="mapa-inscripcion" paso={5} titulo="Final de tu inscripción" detalle="Pabellón 145, Campus Universitario." coord={cup.coord_inscripcion} enlace={cup.mapa_inscripcion} />
+              </div>
             </div>
 
             <!-- Documentos -->
