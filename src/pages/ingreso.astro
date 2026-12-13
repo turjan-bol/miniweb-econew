@@ -15,8 +15,8 @@ const cup = contacto.cup;
 // Accesos directos a las tres modalidades (cada uno abre su desplegable).
 const accesos = [
   { id: 'via-directo', sigla: 'Directo', nombre: 'Ingreso directo por excelencia', que: 'Los 10 mejores bachilleres de cada promoción entran a la UAGRM sin examen de admisión.' },
-  { id: 'via-cup', sigla: 'CUP', nombre: 'Curso Preuniversitario', que: 'Un curso preuniversitario con clases y dos exámenes de admisión.' },
-  { id: 'via-psa', sigla: 'PSA', nombre: 'Prueba de Suficiencia Académica', que: 'Un solo examen de admisión, sin curso previo.' },
+  { id: 'via-cup', sigla: 'CUP', nombre: 'Curso Preuniversitario', que: 'Un curso preuniversitario de 4 a 6 semanas donde te preparás para rendir 2 exámenes.' },
+  { id: 'via-psa', sigla: 'PSA', nombre: 'Prueba de Suficiencia Académica', que: 'Un examen de admisión sobre Matemáticas, Lenguaje, Psicología e Historia.' },
 ];
 
 const inscripcion: { t: string; d: string; enlaces: { href: string; label: string; externo?: boolean; abrir?: boolean }[] }[] = [
@@ -136,13 +136,7 @@ const chevCls = 'ml-auto grid h-11 w-11 flex-none place-items-center rounded-ful
             <span class={chevCls}><Icon name="chevron" class="h-5 w-5" /></span>
           </summary>
           <div class="modalidad-body px-6 pb-8 sm:px-8">
-            <p class="max-w-[60ch] text-[1.15rem] leading-relaxed text-navy">El CUP es un curso preuniversitario de 4 a 6 semanas, con clases de Matemáticas, Lenguaje, Psicología e Historia a cargo de docentes de la facultad. Durante el curso rendís dos exámenes, y con esos resultados se define tu ingreso a la carrera.</p>
-            <ul class="mt-6 flex flex-wrap gap-3" aria-label="El CUP en tres datos">
-              <li class="rounded-full bg-white px-5 py-2.5 text-[1.02rem] font-semibold text-navy ring-1 ring-navy/10">4 a 6 semanas</li>
-              <li class="rounded-full bg-white px-5 py-2.5 text-[1.02rem] font-semibold text-navy ring-1 ring-navy/10">Matemáticas, Lenguaje, Psicología e Historia</li>
-              <li class="rounded-full bg-lime px-5 py-2.5 text-[1.02rem] font-semibold text-navy">2 exámenes</li>
-            </ul>
-            <p class="mt-6 max-w-[60ch] text-[1.05rem] leading-relaxed text-slate"><strong class="font-bold text-navy">Diferencia con la PSA:</strong> el CUP incluye clases antes de los exámenes. La PSA es un solo examen, sin clases.</p>
+            <p class="max-w-[60ch] text-[1.15rem] leading-relaxed text-navy">Es un curso preuniversitario de 4 a 6 semanas donde te preparás para rendir 2 exámenes.</p>
 
             <!-- Inscripción CUP 1-2027 -->
             <div class="mt-14 scroll-mt-24" id="inscripcion">
@@ -214,8 +208,8 @@ const chevCls = 'ml-auto grid h-11 w-11 flex-none place-items-center rounded-ful
             <span class={chevCls}><Icon name="chevron" class="h-5 w-5" /></span>
           </summary>
           <div class="modalidad-body px-6 pb-8 sm:px-8">
-            <p class="max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">La PSA es un examen de admisión sin clases previas. Rendís un solo examen de Matemáticas, Lenguaje, Psicología e Historia, y con ese resultado se define tu ingreso a la carrera.</p>
-            <p class="mt-4 max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">Normalmente se habilita cuando concluye el CUP. Las fechas se anuncian en el grupo de Admisión.</p>
+            <p class="max-w-[62ch] text-[1.15rem] leading-relaxed text-navy">Es la Prueba de Suficiencia Académica, un examen de admisión sobre Matemáticas, Lenguaje, Psicología e Historia.</p>
+            <p class="mt-6 max-w-[62ch] text-[1rem] leading-relaxed text-slate">Normalmente se habilita cuando concluye el CUP. Las fechas se anuncian en el grupo de Admisión.</p>
             <a href={contacto.grupo_admision} target="_blank" rel="noopener" class="btn btn-navy mt-6" data-ev="grupo_click" data-origen="ingreso"><Icon name="users" />Únete al grupo de Admisión</a>
           </div>
         </details>

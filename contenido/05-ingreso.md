@@ -27,7 +27,7 @@ El trámite explicado simple. Nunca se mencionan montos ni pagos: todo eso se de
 
 ### CUP · Curso Preuniversitario
 **Para quién:** para quien quiere prepararse antes de entrar.
-**Cómo es:** clases presenciales con docentes de la facultad, donde nivelás Matemáticas, Lenguaje y Realidad Social. Al aprobar, entrás a la carrera que te corresponda según tu nota y tus opciones.
+**Cómo es:** un curso preuniversitario de 4 a 6 semanas donde te preparás para rendir 2 exámenes. (El CUP no lo dictan docentes de la facultad.)
 **Consejo:** toma en serio Matemáticas. Es la base de tu primer año.
 
 ### PSA · Prueba de Suficiencia Académica
