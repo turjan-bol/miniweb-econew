@@ -9,34 +9,19 @@ import Documentos from '../components/Documentos.astro';
 import CupSello from '../components/CupSello.astro';
 import { contacto, waCarrera, waAdmision, MENSAJES } from '../lib/site';
 
-const vias = [
-  {
-    sigla: 'Directo', nombre: 'Ingreso directo',
-    quien: 'si estás entre los 10 mejores promedios de tu promoción, en colegio fiscal, particular o de convenio.',
-    como: 'entrás sin examen a la carrera que elijas.',
-    extraLabel: null, extra: 'Si es tu caso, Economía te espera sin examen.',
-  },
-  {
-    sigla: 'CUP', nombre: 'Curso Preuniversitario',
-    quien: 'para quien quiere prepararse antes de entrar.',
-    como: 'de 4 a 6 semanas de clases de nivelación en Matemáticas, Lenguaje, Psicología e Historia, que te preparan para rendir dos exámenes en lugar de uno solo de golpe. Tu ingreso depende de esos dos exámenes: al aprobarlos, entrás a la carrera que te corresponda según tu nota y tus opciones.',
-    extraLabel: 'Consejo:', extra: 'toma en serio Matemáticas. Es la base de tu primer año.',
-  },
-  {
-    sigla: 'PSA', nombre: 'Prueba de Suficiencia Académica',
-    quien: 'para quien se siente preparado para rendir directamente.',
-    como: 'un solo examen sobre las mismas cuatro materias del CUP: Matemáticas, Lenguaje, Psicología e Historia.',
-    extraLabel: 'Consejo:', extra: 'normalmente se habilita una vez que concluye el CUP. Mantente atento a las fechas y requisitos oficiales.',
-  },
-];
-
 const cup = contacto.cup;
 
-// Guía de inscripción CUP I/2027 de la FCEE (afiche oficial y convocatoria 982 de admision.uagrm.edu.bo)
-const inscripcion: { t: string; d: string; enlaces: { href: string; label: string; externo?: boolean }[] }[] = [
+// Accesos directos a las tres modalidades (cada uno abre su desplegable).
+const accesos = [
+  { id: 'via-directo', sigla: 'Directo', nombre: 'Ingreso directo por excelencia', que: 'Si estás entre los 10 mejores bachilleres de tu promoción, entrás sin examen.' },
+  { id: 'via-cup', sigla: 'CUP', nombre: 'Curso Preuniversitario', que: 'Un curso corto antes de entrar: clases de nivelación y dos exámenes.' },
+  { id: 'via-psa', sigla: 'PSA', nombre: 'Prueba de Suficiencia Académica', que: 'Un solo examen, sin curso antes.' },
+];
+
+const inscripcion: { t: string; d: string; enlaces: { href: string; label: string; externo?: boolean; abrir?: boolean }[] }[] = [
   {
     t: 'Regístrate en la preinscripción.',
-    d: 'En el portal de Admisión de la UAGRM, en la convocatoria del CUP 1/2027 de la FCEE.',
+    d: 'En el portal de Admisión de la UAGRM.',
     enlaces: [{ href: cup.preinscripcion, label: 'Ir a la preinscripción', externo: true }],
   },
   {
@@ -62,28 +47,31 @@ const inscripcion: { t: string; d: string; enlaces: { href: string; label: strin
     d: 'En el Campus Universitario, Pabellón 145, con tus documentos en original y dos copias, dentro de un fólder amarillo.',
     enlaces: [
       { href: cup.mapa_inscripcion, label: 'Ver en el mapa', externo: true },
-      { href: '#documentos', label: 'Ver los documentos' },
+      { href: '#documentos', label: 'Ver los documentos', abrir: true },
     ],
   },
 ];
 
 const pasos: [string, string][] = [
-  ['Únete al grupo de Admisión FCEE.', 'Ahí se comparte toda la información oficial que necesitás: fechas, requisitos y avisos.'],
-  ['Preinscribite a tiempo.', `En el ${contacto.cup.nombre}, las inscripciones van hasta el ${contacto.cup.inscripcion_fin_texto}.`],
-  ['Prepara tus documentos.', 'Lista abajo.'],
+  ['Únete al grupo de Admisión FCEE.', 'Ahí salen las fechas, los requisitos y los avisos.'],
+  ['Preinscribite a tiempo.', `En el ${cup.nombre}, las inscripciones van hasta el ${cup.inscripcion_fin_texto}.`],
+  ['Prepara tus documentos.', 'Lista en el CUP, más arriba.'],
   ['Entrega tu documentación', 'en la fecha y el lugar que indique Admisión.'],
   ['Rinde o cursa.', 'CUP o PSA, según elegiste.'],
   ['Revisa tus resultados', 'y sigue las indicaciones para inscribirte en la carrera.'],
 ];
+
+const sumCls = 'flex min-h-20 cursor-pointer list-none items-center gap-5 px-6 py-5 text-left sm:px-8 [&::-webkit-details-marker]:hidden';
+const chevCls = 'ml-auto grid h-11 w-11 flex-none place-items-center rounded-full bg-paper-deep text-navy transition-[transform,background-color] duration-300 ease-[var(--ease-out-expo)] group-open:rotate-180 group-open:bg-lime';
 ---
-<Base pagina="ingreso" title="Cómo entrar" description="CUP, PSA o ingreso directo: cómo entrar a la Carrera de Economía de la UAGRM, paso a paso, y por qué tu segunda opción también cuenta.">
+<Base pagina="ingreso" title="Cómo entrar" description="Ingreso directo por excelencia, CUP o PSA: las tres formas de entrar a la Carrera de Economía de la UAGRM, explicadas simple.">
   <!-- Encabezado -->
   <section class="on-dark relative isolate overflow-hidden bg-navy text-white">
     <Rings corner="br" size={18} class="-z-10 opacity-60 md:hidden" />
     <div class="wrap grid items-end gap-4 pt-12 md:grid-cols-[1.2fr_0.8fr] md:pt-16">
       <div class="pb-12 md:pb-20">
         <h1 class="text-display font-extrabold">Cómo entrar a <span class="text-lime">Economía.</span></h1>
-        <p class="mt-6 max-w-[40ch] text-xl leading-relaxed text-mist">Hay tres caminos. Te explicamos cada uno, y lo que nadie te cuenta sobre la primera y la segunda opción.</p>
+        <p class="mt-6 max-w-[40ch] text-xl leading-relaxed text-mist">Hay tres caminos. Elige el tuyo y abre solo lo que necesitás.</p>
         <div class="mt-8 max-w-xl"><AvisoCup pagina="ingreso" /></div>
       </div>
       <div class="relative hidden h-[32rem] md:block">
@@ -93,70 +81,146 @@ const pasos: [string, string][] = [
     </div>
   </section>
 
-  <!-- Inscripción CUP 1-2027 -->
-  <section class="bg-white py-20 md:py-28" id="inscripcion">
-    <div class="wrap">
-      <div class="grid items-end gap-6 md:grid-cols-[1.15fr_0.85fr]">
-        <div>
-          <CupSello class="w-[13rem] sm:w-[15rem]" />
-          <h2 class="mt-6 text-h2 max-w-[18ch] font-extrabold text-navy" data-reveal>Inscríbete al {cup.nombre} <span class="text-green">en 5 pasos.</span></h2>
-          <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-slate" data-reveal>Las inscripciones están abiertas hasta el {cup.inscripcion_fin_texto}. Así lo indica la guía oficial de la FCEE para entrar a Economía.</p>
-        </div>
-        <div class="relative hidden h-[24rem] overflow-hidden md:block" aria-hidden="true">
-          <div class="absolute bottom-[-8rem] left-1/2 aspect-square w-[22rem] -translate-x-1/2 rounded-full bg-lime"></div>
-          <Modelo nombre="paulina" w800={473} alt="" sizes="16rem" class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom" />
-        </div>
-      </div>
-      <ol class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {inscripcion.map((p, i) => (
-          <li class="flex flex-col rounded-[1.8rem] bg-paper p-7 ring-1 ring-navy/8" data-reveal style={`--d:${(i % 3) * 80}ms`}>
-            <span class="text-[2.6rem] font-extrabold leading-none text-green tabular-nums" aria-hidden="true">{i + 1}</span>
-            <p class="mt-4 text-lg leading-snug text-slate"><strong class="font-bold text-navy">{p.t}</strong> {p.d}</p>
-            <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5">
-              {p.enlaces.map((e) => (
-                <a
-                  href={e.href}
-                  target={e.externo ? '_blank' : undefined}
-                  rel={e.externo ? 'noopener' : undefined}
-                  class="link-arrow text-[1.02rem]"
-                  data-ev="cup_enlace_click" data-origen="ingreso" data-paso={i + 1}
-                ><span>{e.label}</span><Icon name="arrow" /></a>
-              ))}
-            </div>
-          </li>
-        ))}
-        <li class="on-dark flex flex-col rounded-[1.8rem] bg-navy p-7 text-white" data-reveal style="--d:160ms">
-          <p class="text-lg font-bold leading-snug">Al preinscribirte, marca Economía como primera o como segunda opción.</p>
-          <p class="mt-3 text-[1.05rem] leading-relaxed text-mist">¿Te trabaste en algún paso? Admisión FCEE te ayuda por WhatsApp al {contacto.whatsapp_admision_visible}.</p>
-          <div class="mt-auto pt-6">
-            <a href={waAdmision('Hola, tengo una duda sobre la inscripción al CUP 1-2027.')} target="_blank" rel="noopener" class="btn btn-lime" data-ev="whatsapp_click" data-origen="ingreso" data-destino="admision"><Icon name="whatsapp" />Escríbele a Admisión</a>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Las tres vías -->
+  <!-- Accesos directos a las tres modalidades -->
   <section class="bg-paper py-20 md:py-28">
     <div class="wrap">
       <h2 class="text-h2 font-extrabold text-navy" data-reveal>Elige tu camino.</h2>
       <div class="mt-10 grid gap-4 lg:grid-cols-3">
-        {vias.map((v, i) => (
+        {accesos.map((a, i) => (
           <article
             data-reveal style={`--d:${i * 80}ms`}
-            class={`relative flex flex-col overflow-hidden rounded-[1.8rem] p-7 sm:p-8 ${i === 0 ? 'on-dark bg-green text-white' : 'bg-white text-navy ring-1 ring-navy/8'}`}
+            class={`flex flex-col rounded-[1.8rem] p-7 sm:p-8 ${a.sigla === 'CUP' ? 'on-dark bg-navy text-white' : 'bg-white text-navy ring-1 ring-navy/8'}`}
           >
-            <p class={`text-[3.2rem] font-extrabold leading-none tracking-tight ${i === 0 ? 'text-lime-soft' : 'text-navy'}`}>{v.sigla}</p>
-            <h3 class="mt-2 text-xl font-bold">{v.nombre}</h3>
-            <dl class={`mt-6 flex flex-col gap-4 text-[1.05rem] leading-relaxed ${i === 0 ? 'text-white/90' : 'text-slate'}`}>
-              <div><dt class={`font-semibold ${i === 0 ? 'text-white' : 'text-navy'}`}>Para quién</dt><dd>{v.quien.charAt(0).toUpperCase() + v.quien.slice(1)}</dd></div>
-              <div><dt class={`font-semibold ${i === 0 ? 'text-white' : 'text-navy'}`}>Cómo es</dt><dd>{v.como.charAt(0).toUpperCase() + v.como.slice(1)}</dd></div>
-            </dl>
-            <p class={`mt-auto pt-6 text-[1.05rem] font-semibold leading-snug ${i === 0 ? 'text-lime-soft' : 'text-green'}`}>
-              {v.extraLabel ? `${v.extraLabel.replace(':', '')}: ${v.extra.charAt(0).toUpperCase() + v.extra.slice(1)}` : v.extra}
-            </p>
+            {a.sigla === 'CUP'
+              ? <CupSello class="w-[10rem]" />
+              : <p class="text-[3.2rem] font-extrabold leading-none tracking-tight">{a.sigla}</p>}
+            <h3 class="mt-3 text-xl font-bold">{a.nombre}</h3>
+            <p class={`mt-3 text-[1.05rem] leading-relaxed ${a.sigla === 'CUP' ? 'text-mist' : 'text-slate'}`}>{a.que}</p>
+            <div class="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap">
+              {a.sigla === 'CUP' && (
+                <a href="#inscripcion" class="btn btn-lime" data-abrir data-ev="cup_inscribete_click" data-origen="ingreso">Inscríbete ya<Icon name="arrow" /></a>
+              )}
+              <a href={`#${a.id}`} class={`btn ${a.sigla === 'CUP' ? 'btn-ghost-dark' : 'btn-ghost'}`} data-abrir data-ev="modalidad_click" data-origen="ingreso" data-modalidad={a.sigla}>Cómo funciona<Icon name="chevron" /></a>
+            </div>
           </article>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Las tres modalidades, en desplegables -->
+  <section class="bg-white py-20 md:py-28" id="modalidades">
+    <div class="wrap">
+      <h2 class="text-h2 font-extrabold text-navy" data-reveal>Cada camino, <span class="text-green">explicado simple.</span></h2>
+      <div class="mt-10 flex flex-col gap-4">
+
+        <!-- Ingreso directo -->
+        <details class="modalidad group rounded-[1.8rem] bg-paper ring-1 ring-navy/8" id="via-directo">
+          <summary class={sumCls}>
+            <span class="text-[2rem] font-extrabold leading-none text-green">Directo</span>
+            <span class="text-lg font-bold leading-snug text-navy sm:text-xl">Ingreso directo por excelencia</span>
+            <span class={chevCls}><Icon name="chevron" class="h-5 w-5" /></span>
+          </summary>
+          <div class="modalidad-body px-6 pb-8 sm:px-8">
+            <p class="max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">Los 10 mejores bachilleres de cada promoción, de cada colegio, tienen pase directo a la UAGRM: entran sin dar examen de admisión. Vale para colegios fiscales, particulares y de convenio.</p>
+            <p class="mt-4 max-w-[62ch] text-[1.1rem] font-semibold leading-relaxed text-green">Si es tu caso, Economía te espera sin examen.</p>
+            <a href={waAdmision('Hola, estoy entre los 10 mejores bachilleres de mi promoción. ¿Cómo hago el trámite de ingreso directo?')} target="_blank" rel="noopener" class="btn btn-navy mt-6" data-ev="whatsapp_click" data-origen="ingreso" data-destino="admision"><Icon name="whatsapp" />Pregunta cómo hacer el trámite</a>
+          </div>
+        </details>
+
+        <!-- CUP -->
+        <details class="modalidad group rounded-[1.8rem] bg-paper ring-1 ring-navy/8" id="via-cup">
+          <summary class={sumCls}>
+            <span class="text-[2rem] font-extrabold leading-none text-green">CUP</span>
+            <span class="text-lg font-bold leading-snug text-navy sm:text-xl">Curso Preuniversitario</span>
+            <span class={chevCls}><Icon name="chevron" class="h-5 w-5" /></span>
+          </summary>
+          <div class="modalidad-body px-6 pb-8 sm:px-8">
+            <dl class="grid gap-4 md:grid-cols-3">
+              <div class="rounded-[1.4rem] bg-white p-6">
+                <dt class="text-lg font-bold text-navy">Qué es</dt>
+                <dd class="mt-2 text-[1.05rem] leading-relaxed text-slate">Un curso de 4 a 6 semanas antes de entrar a la universidad. Pasás clases de nivelación en Matemáticas, Lenguaje, Psicología e Historia.</dd>
+              </div>
+              <div class="rounded-[1.4rem] bg-white p-6">
+                <dt class="text-lg font-bold text-navy">Cómo entrás</dt>
+                <dd class="mt-2 text-[1.05rem] leading-relaxed text-slate">Durante el curso rendís dos exámenes. Si los aprobás, entrás a la carrera que te corresponde según tu nota y tus opciones.</dd>
+              </div>
+              <div class="rounded-[1.4rem] bg-lime p-6">
+                <dt class="text-lg font-bold text-navy">En qué se diferencia de la PSA</dt>
+                <dd class="mt-2 text-[1.05rem] leading-relaxed text-navy">En el CUP pasás clases y rendís dos exámenes. En la PSA no hay clases: rendís un solo examen sobre las mismas cuatro materias.</dd>
+              </div>
+            </dl>
+            <p class="mt-4 text-[1.05rem] font-semibold text-green">Consejo: toma en serio Matemáticas. Es la base de tu primer año.</p>
+
+            <!-- Inscripción CUP 1-2027 -->
+            <div class="mt-14 scroll-mt-24" id="inscripcion">
+              <div class="grid items-end gap-6 md:grid-cols-[1.15fr_0.85fr]">
+                <div>
+                  <CupSello class="w-[13rem] sm:w-[15rem]" />
+                  <h3 class="mt-6 text-h2 max-w-[18ch] font-extrabold text-navy">Inscríbete al {cup.nombre} <span class="text-green">en 5 pasos.</span></h3>
+                  <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-slate">Las inscripciones están abiertas hasta el {cup.inscripcion_fin_texto}.</p>
+                </div>
+                <div class="relative hidden h-[24rem] overflow-hidden md:block" aria-hidden="true">
+                  <div class="absolute bottom-[-8rem] left-1/2 aspect-square w-[22rem] -translate-x-1/2 rounded-full bg-lime"></div>
+                  <Modelo nombre="paulina" w800={473} alt="" sizes="16rem" class="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom" />
+                </div>
+              </div>
+              <ol class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {inscripcion.map((p, i) => (
+                  <li class="flex flex-col rounded-[1.8rem] bg-white p-7 ring-1 ring-navy/8">
+                    <span class="text-[2.6rem] font-extrabold leading-none text-green tabular-nums" aria-hidden="true">{i + 1}</span>
+                    <p class="mt-4 text-lg leading-snug text-slate"><strong class="font-bold text-navy">{p.t}</strong> {p.d}</p>
+                    <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5">
+                      {p.enlaces.map((e) => (
+                        <a
+                          href={e.href}
+                          target={e.externo ? '_blank' : undefined}
+                          rel={e.externo ? 'noopener' : undefined}
+                          class="link-arrow text-[1.02rem]"
+                          data-abrir={e.abrir ? '' : undefined}
+                          data-ev="cup_enlace_click" data-origen="ingreso" data-paso={i + 1}
+                        ><span>{e.label}</span><Icon name="arrow" /></a>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+                <li class="on-dark flex flex-col rounded-[1.8rem] bg-navy p-7 text-white">
+                  <p class="text-lg font-bold leading-snug">¿Te trabaste en algún paso?</p>
+                  <p class="mt-3 text-[1.05rem] leading-relaxed text-mist">Admisión FCEE te ayuda por WhatsApp al {contacto.whatsapp_admision_visible}.</p>
+                  <div class="mt-auto pt-6">
+                    <a href={waAdmision('Hola, tengo una duda sobre la inscripción al CUP 1-2027.')} target="_blank" rel="noopener" class="btn btn-lime" data-ev="whatsapp_click" data-origen="ingreso" data-destino="admision"><Icon name="whatsapp" />Escríbele a Admisión</a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Documentos -->
+            <div class="mt-14 grid scroll-mt-24 gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16" id="documentos">
+              <div>
+                <h3 class="text-h2 font-extrabold text-navy">Lo que vas a necesitar.</h3>
+                <p class="mt-6 flex max-w-[40ch] gap-3 rounded-[1.4rem] bg-white p-5 text-[1.05rem] leading-relaxed text-navy ring-2 ring-gold">
+                  <span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-gold font-extrabold text-navy" aria-hidden="true">!</span>
+                  <span>Lleva todo en original y dos copias, dentro de un fólder amarillo.</span>
+                </p>
+              </div>
+              <Documentos />
+            </div>
+          </div>
+        </details>
+
+        <!-- PSA -->
+        <details class="modalidad group rounded-[1.8rem] bg-paper ring-1 ring-navy/8" id="via-psa">
+          <summary class={sumCls}>
+            <span class="text-[2rem] font-extrabold leading-none text-green">PSA</span>
+            <span class="text-lg font-bold leading-snug text-navy sm:text-xl">Prueba de Suficiencia Académica</span>
+            <span class={chevCls}><Icon name="chevron" class="h-5 w-5" /></span>
+          </summary>
+          <div class="modalidad-body px-6 pb-8 sm:px-8">
+            <p class="max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">Es un solo examen de admisión, sin clases antes. Evalúa las mismas cuatro materias del CUP: Matemáticas, Lenguaje, Psicología e Historia. Es para quien se siente listo para rendir de una.</p>
+            <p class="mt-4 max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">Normalmente se habilita una vez que concluye el CUP. Las fechas salen en el grupo de Admisión.</p>
+            <a href={contacto.grupo_admision} target="_blank" rel="noopener" class="btn btn-navy mt-6" data-ev="grupo_click" data-origen="ingreso"><Icon name="users" />Únete al grupo de Admisión</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -192,20 +256,6 @@ const pasos: [string, string][] = [
     </div>
   </section>
 
-  <!-- Documentos -->
-  <section class="bg-paper py-20 md:py-28" id="documentos">
-    <div class="wrap grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-      <div>
-        <h2 class="text-h2 font-extrabold text-navy" data-reveal>Lo que vas a necesitar.</h2>
-        <p class="mt-6 flex max-w-[40ch] gap-3 rounded-[1.4rem] bg-white p-5 text-[1.05rem] leading-relaxed text-navy ring-2 ring-gold" data-reveal>
-          <span class="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-gold font-extrabold text-navy" aria-hidden="true">!</span>
-          <span><strong class="font-bold">Para el {contacto.cup.nombre}, según la guía oficial de la FCEE.</strong> Lleva todo en original y dos copias, dentro de un fólder amarillo. Si vas por otra vía, confirma los requisitos con Admisión FCEE.</span>
-        </p>
-      </div>
-      <Documentos />
-    </div>
-  </section>
-
   <!-- ¿A quién le pregunto? -->
   <section class="bg-white py-20 md:py-28">
     <div class="wrap">
@@ -233,4 +283,32 @@ const pasos: [string, string][] = [
       </div>
     </div>
   </section>
+
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .modalidad[open] > .modalidad-body { animation: modalidad-open 380ms var(--ease-out-expo); }
+      @keyframes modalidad-open { from { opacity: 0; transform: translateY(-6px); } }
+    }
+  </style>
+  <script is:inline>
+    (function () {
+      function abrir(hash, suave) {
+        if (!hash || hash.length < 2) return false;
+        var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!el) return false;
+        var d = el.closest('details');
+        if (d) d.open = true;
+        el.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
+        return true;
+      }
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[data-abrir]');
+        if (!a) return;
+        var hash = a.getAttribute('href');
+        if (abrir(hash, true)) { ev.preventDefault(); history.replaceState(null, '', hash); }
+      });
+      window.addEventListener('hashchange', function () { abrir(location.hash, true); });
+      if (location.hash) abrir(location.hash, false);
+    })();
+  </script>
 </Base>
