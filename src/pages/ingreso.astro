@@ -14,9 +14,9 @@ const cup = contacto.cup;
 
 // Accesos directos a las tres modalidades (cada uno abre su desplegable).
 const accesos = [
-  { id: 'via-directo', sigla: 'Directo', nombre: 'Ingreso directo por excelencia', que: 'Si estás entre los 10 mejores bachilleres de tu promoción, entrás sin examen.' },
-  { id: 'via-cup', sigla: 'CUP', nombre: 'Curso Preuniversitario', que: 'Un curso corto antes de entrar: clases de nivelación y dos exámenes.' },
-  { id: 'via-psa', sigla: 'PSA', nombre: 'Prueba de Suficiencia Académica', que: 'Un solo examen, sin curso antes.' },
+  { id: 'via-directo', sigla: 'Directo', nombre: 'Ingreso directo por excelencia', que: '¿Estás entre los 10 mejores de tu promoción? Entrás sin examen.' },
+  { id: 'via-cup', sigla: 'CUP', nombre: 'Curso Preuniversitario', que: 'Unas semanas de clases para llegar con ventaja a tus exámenes.' },
+  { id: 'via-psa', sigla: 'PSA', nombre: 'Prueba de Suficiencia Académica', que: '¿Ya te sentís listo? Vas directo al examen.' },
 ];
 
 const inscripcion: { t: string; d: string; enlaces: { href: string; label: string; externo?: boolean; abrir?: boolean }[] }[] = [
@@ -123,8 +123,8 @@ const chevCls = 'ml-auto grid h-11 w-11 flex-none place-items-center rounded-ful
             <span class={chevCls}><Icon name="chevron" class="h-5 w-5" /></span>
           </summary>
           <div class="modalidad-body px-6 pb-8 sm:px-8">
-            <p class="max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">Los 10 mejores bachilleres de cada promoción, de cada colegio, tienen pase directo a la UAGRM: entran sin dar examen de admisión. Vale para colegios fiscales, particulares y de convenio.</p>
-            <p class="mt-4 max-w-[62ch] text-[1.1rem] font-semibold leading-relaxed text-green">Si es tu caso, Economía te espera sin examen.</p>
+            <p class="max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">Si terminaste entre los 10 mejores de tu promoción, tu esfuerzo ya habló por vos: entrás a la UAGRM sin examen de admisión. Vale para colegios fiscales, particulares y de convenio.</p>
+            <p class="mt-4 max-w-[62ch] text-[1.1rem] font-semibold leading-relaxed text-green">Si es tu caso, Economía te espera.</p>
             <a href={waAdmision('Hola, estoy entre los 10 mejores bachilleres de mi promoción. ¿Cómo hago el trámite de ingreso directo?')} target="_blank" rel="noopener" class="btn btn-navy mt-6" data-ev="whatsapp_click" data-origen="ingreso" data-destino="admision"><Icon name="whatsapp" />Pregunta cómo hacer el trámite</a>
           </div>
         </details>
@@ -137,21 +137,13 @@ const chevCls = 'ml-auto grid h-11 w-11 flex-none place-items-center rounded-ful
             <span class={chevCls}><Icon name="chevron" class="h-5 w-5" /></span>
           </summary>
           <div class="modalidad-body px-6 pb-8 sm:px-8">
-            <dl class="grid gap-4 md:grid-cols-3">
-              <div class="rounded-[1.4rem] bg-white p-6">
-                <dt class="text-lg font-bold text-navy">Qué es</dt>
-                <dd class="mt-2 text-[1.05rem] leading-relaxed text-slate">Un curso de 4 a 6 semanas antes de entrar a la universidad. Pasás clases de nivelación en Matemáticas, Lenguaje, Psicología e Historia.</dd>
-              </div>
-              <div class="rounded-[1.4rem] bg-white p-6">
-                <dt class="text-lg font-bold text-navy">Cómo entrás</dt>
-                <dd class="mt-2 text-[1.05rem] leading-relaxed text-slate">Durante el curso rendís dos exámenes. Si los aprobás, entrás a la carrera que te corresponde según tu nota y tus opciones.</dd>
-              </div>
-              <div class="rounded-[1.4rem] bg-lime p-6">
-                <dt class="text-lg font-bold text-navy">En qué se diferencia de la PSA</dt>
-                <dd class="mt-2 text-[1.05rem] leading-relaxed text-navy">En el CUP pasás clases y rendís dos exámenes. En la PSA no hay clases: rendís un solo examen sobre las mismas cuatro materias.</dd>
-              </div>
-            </dl>
-            <p class="mt-4 text-[1.05rem] font-semibold text-green">Consejo: toma en serio Matemáticas. Es la base de tu primer año.</p>
+            <p class="max-w-[60ch] text-[1.15rem] leading-relaxed text-navy">El CUP es entrar con preparación incluida. Durante unas semanas repasás con docentes de la facultad las materias que te toman y rendís dos exámenes en lugar de jugártela en uno solo.</p>
+            <ul class="mt-6 flex flex-wrap gap-3" aria-label="El CUP en tres datos">
+              <li class="rounded-full bg-white px-5 py-2.5 text-[1.02rem] font-semibold text-navy ring-1 ring-navy/10">4 a 6 semanas</li>
+              <li class="rounded-full bg-white px-5 py-2.5 text-[1.02rem] font-semibold text-navy ring-1 ring-navy/10">Matemáticas, Lenguaje, Psicología e Historia</li>
+              <li class="rounded-full bg-lime px-5 py-2.5 text-[1.02rem] font-semibold text-navy">2 exámenes, no uno</li>
+            </ul>
+            <p class="mt-6 max-w-[60ch] text-[1.05rem] leading-relaxed text-slate"><strong class="font-bold text-navy">¿Y la diferencia con la PSA?</strong> En el CUP te preparás antes de rendir. En la PSA vas directo al examen.</p>
 
             <!-- Inscripción CUP 1-2027 -->
             <div class="mt-14 scroll-mt-24" id="inscripcion">
@@ -223,8 +215,8 @@ const chevCls = 'ml-auto grid h-11 w-11 flex-none place-items-center rounded-ful
             <span class={chevCls}><Icon name="chevron" class="h-5 w-5" /></span>
           </summary>
           <div class="modalidad-body px-6 pb-8 sm:px-8">
-            <p class="max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">Es un solo examen de admisión, sin clases antes. Evalúa las mismas cuatro materias del CUP: Matemáticas, Lenguaje, Psicología e Historia. Es para quien se siente listo para rendir de una.</p>
-            <p class="mt-4 max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">Normalmente se habilita una vez que concluye el CUP. Las fechas salen en el grupo de Admisión.</p>
+            <p class="max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">La PSA es para quien ya se siente listo. Sin curso previo: rendís un solo examen de Matemáticas, Lenguaje, Psicología e Historia, y con ese resultado definís tu ingreso.</p>
+            <p class="mt-4 max-w-[62ch] text-[1.1rem] leading-relaxed text-slate">Suele abrirse cuando termina el CUP. En el grupo de Admisión te enterás apenas salga la fecha.</p>
             <a href={contacto.grupo_admision} target="_blank" rel="noopener" class="btn btn-navy mt-6" data-ev="grupo_click" data-origen="ingreso"><Icon name="users" />Únete al grupo de Admisión</a>
           </div>
         </details>
