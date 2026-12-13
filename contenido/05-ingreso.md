@@ -21,7 +21,7 @@ El trámite explicado simple. Nunca se mencionan montos ni pagos: todo eso se de
 **Titular:** Elige tu camino.
 
 ### Ingreso directo
-**Para quién:** si estás entre los 10 mejores promedios de tu promoción, en colegio fiscal, particular o de convenio.
+**Para quién:** si estás entre los 10 mejores promedios de tu promoción.
 **Cómo es:** entrás sin examen a la carrera que elijas.
 **Mensaje:** Si es tu caso, Economía te espera sin examen.
 
