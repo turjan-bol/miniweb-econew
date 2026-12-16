@@ -38,7 +38,7 @@ Persuasión: el sitio tiene que convencer y emocionar sin dejar de ser claro. Es
 ## Reglas de contenido (no negociables)
 
 1. Voseo moderado para bachilleres, sin exagerarlo: verbos conjugados en voseo ("podés", "vas a"), pero botones e indicaciones en forma de tú ("Escríbenos", "Únete", "Haz el test"). Tono neutro en `/preguntas/familias`. "Con Economía Vos Podés" y "¿Es para vos?" se mantienen.
-2. Nunca precios, costos, montos ni la palabra "arancel".
+2. Nunca precios, costos, montos ni la palabra "arancel". Única excepción, aprobada por Leonardo el 13/12/2026: el costo de la matrícula del CUP (data/contacto.json, cup.costo_matricula), solo en el paso del pago en /ingreso.
 3. Nunca guion largo (raya). Solo coma, punto, dos puntos, punto medio o guion simple.
 4. Sin superlativos vacíos ("la mejor carrera", "excelencia académica"). Excepción: "Excelencia académica" como nombre oficial de una modalidad de titulación.
 5. No comparar por nombre con otras carreras de la FCEE.

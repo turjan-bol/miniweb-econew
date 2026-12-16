@@ -11,6 +11,9 @@ export const SITE = {
 /** Fecha en la que la franja deja de anunciar el webinar. Fuente: data/contacto.json */
 export const FIN_AVISO_WEBINAR = contacto.webinar.fin_aviso;
 
+/** Cierre de inscripciones del CUP: la franja y el aviso cambian solos después de esta fecha. Fuente: data/contacto.json */
+export const FIN_INSCRIPCION_CUP = contacto.cup.inscripcion_fin;
+
 export type Pagina = 'inicio' | 'elegir' | 'carrera' | 'campo' | 'ingreso' | 'preguntas' | 'familias' | '404';
 
 export const MENSAJES: Record<Pagina, string> = {

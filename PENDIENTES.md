@@ -4,7 +4,7 @@ Nada de esta lista bloquea la publicación: cada punto tiene un comportamiento p
 
 | Pendiente | Por defecto mientras tanto | Cómo se activa |
 | --- | --- | --- |
-| Fecha oficial del CUP 1-2027 | "fecha por confirmar" | Completar `cup.fecha` en `data/contacto.json` |
+| Inicio de clases del CUP 1-2027 | Inscripciones del CUP 1-2027 publicadas (hasta el 8 de enero, 5 pasos); la franja y el aviso de /ingreso pasan solos a "inscripciones cerradas" después de `cup.inscripcion_fin` | Agregar la fecha de clases cuando Admisión FCEE la anuncie |
 | Fotos o videos de egresados | Tarjetas solo con texto e iniciales | Completar `foto` o `video` en `data/egresados.json` y mostrarlos en `src/components/Historias.astro` (todavía no los lee) |
 | Videos de los sectores financiero y público | "Este video llega pronto." | Completar el ID de YouTube en `data/sectores.json` y `data/test.json` |
 | Becas y apoyo estudiantil (datos por confirmar) | Sección oculta | Confirmar con la carrera y mostrar la sección en `/preguntas` |

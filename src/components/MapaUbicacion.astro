@@ -1,0 +1,27 @@
+---
+/** Ventana de Google Maps incrustada (sin clave) y botón para abrir la ubicación en Google Maps. */
+import Icon from './Icon.astro';
+interface Props { id: string; paso: number; titulo: string; detalle: string; coord: string; enlace: string; }
+const { id, paso, titulo, detalle, coord, enlace } = Astro.props;
+const src = `https://maps.google.com/maps?q=${encodeURIComponent(coord)}&z=17&hl=es&output=embed`;
+---
+<figure class="flex scroll-mt-24 flex-col overflow-hidden rounded-[1.8rem] bg-white ring-1 ring-navy/8" id={id}>
+  <div class="aspect-[4/3] w-full bg-paper-deep sm:aspect-[16/10]">
+    <iframe
+      src={src}
+      title={`Mapa: ${titulo}`}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+      class="h-full w-full border-0"
+    ></iframe>
+  </div>
+  <figcaption class="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-sm font-semibold text-green">Paso {paso}</p>
+      <p class="text-lg font-bold leading-snug text-navy">{titulo}</p>
+      <p class="text-[1.02rem] leading-snug text-slate">{detalle}</p>
+    </div>
+    <a href={enlace} target="_blank" rel="noopener" class="btn btn-navy flex-none" data-ev="mapa_click" data-origen="ingreso" data-paso={paso}><Icon name="pin" />Abrir en Google Maps</a>
+  </figcaption>
+</figure>

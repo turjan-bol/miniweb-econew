@@ -21,13 +21,13 @@ El trámite explicado simple. Nunca se mencionan montos ni pagos: todo eso se de
 **Titular:** Elige tu camino.
 
 ### Ingreso directo
-**Para quién:** si estás entre los 10 mejores promedios de tu promoción, en colegio fiscal, particular o de convenio.
+**Para quién:** si estás entre los 10 mejores promedios de tu promoción.
 **Cómo es:** entrás sin examen a la carrera que elijas.
 **Mensaje:** Si es tu caso, Economía te espera sin examen.
 
 ### CUP · Curso Preuniversitario
 **Para quién:** para quien quiere prepararse antes de entrar.
-**Cómo es:** clases presenciales con docentes de la facultad, donde nivelás Matemáticas, Lenguaje y Realidad Social. Al aprobar, entrás a la carrera que te corresponda según tu nota y tus opciones.
+**Cómo es:** un curso preuniversitario de 4 a 6 semanas donde te preparás para rendir 2 exámenes. (El CUP no lo dictan docentes de la facultad.)
 **Consejo:** toma en serio Matemáticas. Es la base de tu primer año.
 
 ### PSA · Prueba de Suficiencia Académica

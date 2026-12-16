@@ -1,11 +1,12 @@
 ---
+// Guía de inscripción CUP I/2027 de la FCEE
 const docs = [
+  'Libreta de notas del último curso',
   'Título de bachiller',
-  'Cédula de identidad',
-  'Certificado de nacimiento',
-  'Fotografías',
-  'Lo que te indique Admisión FCEE al inscribirte',
-  'Fólder amarillo, con tus apellidos y nombres completos escritos al frente',
+  'Carnet de identidad',
+  'Formulario de preinscripción',
+  'Recibo del pago de matrícula del CUP',
+  'Fólder amarillo, con todo en original y dos copias',
 ];
 ---
 <div data-docs>
@@ -26,7 +27,7 @@ const docs = [
 </div>
 
 <script>
-  const KEY = 'eco-docs-v1';
+  const KEY = 'eco-docs-v2';
   document.querySelectorAll<HTMLElement>('[data-docs]').forEach((root) => {
     const boxes = [...root.querySelectorAll<HTMLInputElement>('[data-doc]')];
     const count = root.querySelector<HTMLElement>('[data-docs-count]')!;

@@ -8,5 +8,20 @@
   "instagram": "https://www.instagram.com/carrera_de_economia_uagrm",
   "tiktok": "https://www.tiktok.com/@carreraeconomiafcee",
   "webinar": { "titulo": "Webinar Admite Rumbo al CUP 1-2027", "fecha": "2026-12-11T17:00:00-04:00", "fin_aviso": "2026-12-11T18:00:00-04:00", "modalidad": "Virtual, Google Meet o Zoom" },
-  "cup": { "nombre": "CUP 1-2027", "fecha": null, "texto_sin_fecha": "muy pronto conocerás la fecha oficial" }
+  "cup": {
+    "nombre": "CUP 1-2027",
+    "costo_matricula": "700 Bs",
+    "fecha": null,
+    "texto_sin_fecha": "muy pronto conocerás la fecha oficial",
+    "inscripcion_fin": "2027-01-08T23:59:00-04:00",
+    "inscripcion_fin_texto": "8 de enero",
+    "preinscripcion": "https://admision.uagrm.edu.bo/convocatoria/982",
+    "formulario": "https://forms.gle/WU89vnBA1LPN6wMt5",
+    "mapa_pago": "https://maps.app.goo.gl/x4aB74Q12qwMZ7Pd7",
+    "coord_pago": "-17.7755045,-63.1954304",
+    "pago_en_linea": "https://caja.uagrm.edu.bo/consultas_externos/HabilitarExternos/Ver_PagosHabilitados",
+    "citas": "https://atencion.uagrm.edu.bo/reservas",
+    "mapa_inscripcion": "https://maps.app.goo.gl/o1wvjtTbZEv99QFh9",
+    "coord_inscripcion": "-17.7788125,-63.1905625"
+  }
 }
