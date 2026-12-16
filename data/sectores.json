@@ -6,8 +6,8 @@
     { "id": "agropecuario", "nombre": "Agropecuario", "decides": "Decidís qué sembrar, cuándo vender y cómo financiar la campaña.", "donde": "Agroindustria, productores, ganadería, gremios del sector.", "video": "ec0PAVtnYls" },
     { "id": "marketing", "nombre": "Marketing", "decides": "Decidís a quién venderle, a qué precio y qué dicen los datos del cliente.", "donde": "Áreas comerciales, investigación de mercados, agencias.", "video": "zB7jbJX2JcQ" },
     { "id": "comercio", "nombre": "Comercio internacional", "decides": "Decidís qué exportar, a qué mercado y con cuánto riesgo cambiario.", "donde": "Exportadoras, importadoras, cámaras de comercio, logística.", "video": "s3gwuKmLH3g" },
-    { "id": "financiero", "nombre": "Financiero", "decides": "Decidís a quién prestar, cuánto riesgo asumir y dónde invertir.", "donde": "Bancos, cooperativas, aseguradoras, fondos de inversión.", "video": null },
-    { "id": "publico", "nombre": "Público", "decides": "Decidís cómo se usan los recursos de un municipio, un departamento o el país.", "donde": "Ministerios, gobernaciones, municipios, entidades de estadística y banca central.", "video": null }
+    { "id": "financiero", "nombre": "Financiero", "decides": "Decidís a quién prestar, cuánto riesgo asumir y dónde invertir.", "donde": "Bancos, cooperativas, aseguradoras, fondos de inversión.", "video": "qtSILDzimhU" },
+    { "id": "publico", "nombre": "Público", "decides": "Decidís cómo se usan los recursos de un municipio, un departamento o el país.", "donde": "Ministerios, gobernaciones, municipios, entidades de estadística y banca central.", "video": "2DTmk99fBFU" }
   ],
   "video_institucional": "XTQKOhmNpzk"
 }
